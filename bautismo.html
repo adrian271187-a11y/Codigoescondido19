@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bautismo en las Aguas Azules — CE19</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:#000; overflow:hidden; font-family:'Lato',sans-serif; }
+    canvas { display:block; }
+
+    #ui {
+      position:fixed; top:0; left:0; right:0; z-index:10;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:.7rem 1.2rem;
+      background:linear-gradient(to bottom,rgba(0,0,0,.55),transparent);
+    }
+    #ui a { color:#fff; text-decoration:none; font-size:.82rem; letter-spacing:.1em; opacity:.85; }
+    #ui a:hover { opacity:1; }
+    #titulo {
+      font-family:'Cinzel',serif; color:#fff;
+      font-size:clamp(.55rem,2vw,1rem); letter-spacing:.08em;
+      text-shadow:0 2px 8px rgba(0,0,0,.6);
+      text-align:center;
+    }
+    @media(max-width:480px){
+      #titulo { font-size:.6rem; letter-spacing:.04em; }
+      #ui a { font-size:.7rem; }
+    }
+    #panel {
+      position:fixed; bottom:0; left:0; right:0; z-index:10;
+      padding:1rem 1.4rem 1.2rem;
+      background:linear-gradient(to top,rgba(0,10,30,.75),transparent);
+      display:flex; flex-direction:column; align-items:center; gap:.6rem;
+    }
+    #versiculo {
+      text-align:center; color:#e8f4ff;
+      font-size:clamp(.78rem,2vw,.95rem); line-height:1.65;
+      max-width:600px; font-style:italic; font-weight:700;
+      text-shadow:0 1px 6px rgba(0,0,0,.8);
+    }
+    #ref { font-family:'Cinzel',serif; color:#7dd3fc; font-size:.7rem; letter-spacing:.2em; font-style:normal; }
+    #controles { display:flex; gap:.8rem; flex-wrap:wrap; justify-content:center; }
+    .btn {
+      background: rgba(160,0,0,.7);
+      color: #fff;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: .08em;
+      padding: .85rem 1.8rem;
+      border: 1px solid #ff4444;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+      text-shadow:0 0 8px rgba(255,80,80,.7);
+      animation: pulse-rojo 1.5s ease-in-out infinite;
+    }
+    .btn:hover { background: rgba(200,0,0,.85); }
+    .btn.active { background: rgba(160,0,0,.7); border-color:#ff4444; color:#fff; }
+    @keyframes pulse-rojo {
+      0%,100%{box-shadow:0 0 0 0 rgba(255,0,0,0);opacity:1;}
+      50%{box-shadow:0 0 20px 6px rgba(255,60,60,.5);opacity:.85;}
+    }
+  </style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="ui">
+  <a href="index.html">⌂ Inicio</a>
+  <div id="titulo">BAUTISMO EN LAS AGUAS AZULES</div>
+  <a href="estudios.html">Revelaciones →</a>
+</div>
+
+<div id="panel">
+  <div id="versiculo">
+    «Respondió Jesús: De cierto, de cierto te digo, que el que no naciere de agua y del Espíritu, no puede entrar en el reino de Dios.»
+  </div>
+  <div id="ref" style="display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;justify-content:center;">
+    <span>— JUAN 3 : 5</span>
+    <span style="border:2px solid #cc0000;color:#cc0000;font-weight:900;font-family:'Lato',sans-serif;font-size:.78rem;padding:.25rem .7rem;letter-spacing:.05em;background:rgba(255,255,255,.95);">Para la paga del pecado en la carne</span>
+  </div>
+  <div id="versiculo" style="margin-top:.6rem;">
+    «Que si confesares con tu boca que Jesús es el Señor, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo.»
+  </div>
+  <div id="ref" style="display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;justify-content:center;">
+    <span>— ROMANOS 10 : 9</span>
+  </div>
+  <div id="controles">
+    <button class="btn active" onclick="setEscena('rio')">🏞️ Río</button>
+    <button class="btn" onclick="setEscena('playa')">🌊 Playa</button>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+let t = 0;
+let escena = 'rio';
+let ondas = [];
+
+let fase = 0;
+let faseT = 0;
+let bautizando = false;
+
+const paletas = {
+  rio: {
+    cielo1:'#1a6fba', cielo2:'#87ceeb', cielo3:'#c8e8ff',
+    solBrillo:'#ffe066',
+    agua1:'#1565a0', agua2:'#1e88e5', agua3:'#64b5f6',
+    reflejo:'rgba(255,255,220,.18)',
+    tierra:'#5d4037', tierra2:'#4e342e', arbol:'#2e7d32'
+  },
+  playa: {
+    cielo1:'#0d47a1', cielo2:'#42a5f5', cielo3:'#b3e5fc',
+    solBrillo:'#ffd54f',
+    agua1:'#006994', agua2:'#0288d1', agua3:'#4fc3f7',
+    reflejo:'rgba(255,255,180,.22)',
+    tierra:'#d2a679', tierra2:'#c49a6c', arbol:'#388e3c'
+  }
+};
+function p() { return paletas[escena]; }
+
+let particulas = [];
+for (let i = 0; i < 60; i++) {
+  particulas.push({ x:Math.random(), y:Math.random(), r:Math.random()*1.8+.3, spd:Math.random()*.0002+.0001, phase:Math.random()*Math.PI*2 });
+}
+
+let burbujas = [];
+
+function horizonte() { return H * .52; }
+
+/* helper: forma de onda animada */
+function wv(x, phase) {
+  return Math.sin(x * .011 + t * .012 + phase) * 15
+       + Math.sin(x * .020 + t * .008 + phase * 1.4) * 7;
+}
+
+function drawCielo() {
+  const nh = horizonte();
+
+  /* ── 3er Cielo: blanco/crema (arriba de todo) ── */
+  ctx.fillStyle = '#f5f6fa';
+  ctx.fillRect(0, 0, W, nh);
+
+  /* ── Banda azul marino oscura (2do Cielo / firmamento) ── */
+  const dkTop = H * .07;   // borde superior de la banda
+  const dkBot = H * .30;   // borde inferior de la banda
+
+  ctx.fillStyle = '#1535cc';
+  ctx.beginPath();
+  ctx.moveTo(-2, dkTop + wv(0, 0));
+  for(let x = 0; x <= W + 2; x += 5) ctx.lineTo(x, dkTop + wv(x, 0));
+  for(let x = W + 2; x >= -2; x -= 5) ctx.lineTo(x, dkBot + wv(x, Math.PI));
+  ctx.closePath(); ctx.fill();
+
+  /* Gradiente interior: más oscuro en el centro */
+  const dg = ctx.createLinearGradient(0, dkTop, 0, dkBot);
+  dg.addColorStop(0, 'rgba(10,20,120,.0)');
+  dg.addColorStop(.4, 'rgba(0,0,80,.25)');
+  dg.addColorStop(1, 'rgba(10,20,120,.0)');
+  ctx.fillStyle = dg;
+  ctx.beginPath();
+  ctx.moveTo(-2, dkTop + wv(0, 0));
+  for(let x = 0; x <= W + 2; x += 5) ctx.lineTo(x, dkTop + wv(x, 0));
+  for(let x = W + 2; x >= -2; x -= 5) ctx.lineTo(x, dkBot + wv(x, Math.PI));
+  ctx.closePath(); ctx.fill();
+
+  /* ── Banda celeste clara (1er Cielo / atmósfera) ── */
+  ctx.fillStyle = '#5ec8f4';
+  ctx.beginPath();
+  ctx.moveTo(-2, dkBot + wv(0, Math.PI));
+  for(let x = 0; x <= W + 2; x += 5) ctx.lineTo(x, dkBot + wv(x, Math.PI));
+  ctx.lineTo(W + 2, nh + 5);
+  ctx.lineTo(-2, nh + 5);
+  ctx.closePath(); ctx.fill();
+
+  /* Degradado en la banda celeste (más claro arriba) */
+  const lg = ctx.createLinearGradient(0, dkBot, 0, nh);
+  lg.addColorStop(0, 'rgba(255,255,255,.30)');
+  lg.addColorStop(1, 'rgba(80,160,220,.10)');
+  ctx.fillStyle = lg;
+  ctx.beginPath();
+  ctx.moveTo(-2, dkBot + wv(0, Math.PI));
+  for(let x = 0; x <= W + 2; x += 5) ctx.lineTo(x, dkBot + wv(x, Math.PI));
+  ctx.lineTo(W + 2, nh + 5);
+  ctx.lineTo(-2, nh + 5);
+  ctx.closePath(); ctx.fill();
+}
+
+function drawSol() {
+  const pal = p();
+  const sx = W*.84, sy = H*.055, r = Math.min(W,H)*.065;
+  const nRayos = 18;
+  for (let i = 0; i < nRayos; i++) {
+    const ang = (i/nRayos)*Math.PI*2 + t*.003;
+    if (i%2===0) {
+      const gr = ctx.createLinearGradient(sx,sy, sx+Math.cos(ang)*W, sy+Math.sin(ang)*H);
+      gr.addColorStop(0,`rgba(255,255,180,${.1+Math.sin(t*.03+i)*.04})`);
+      gr.addColorStop(1,'rgba(255,255,180,0)');
+      ctx.beginPath();
+      ctx.moveTo(sx,sy);
+      const sp=.06;
+      ctx.lineTo(sx+Math.cos(ang-sp)*W*1.5, sy+Math.sin(ang-sp)*H*1.5);
+      ctx.lineTo(sx+Math.cos(ang+sp)*W*1.5, sy+Math.sin(ang+sp)*H*1.5);
+      ctx.closePath(); ctx.fillStyle=gr; ctx.fill();
+    }
+    const len1=r*1.3+Math.sin(t*.04+i)*r*.15;
+    const len2=r*(2.4+Math.sin(t*.025+i*.7)*.6);
+    ctx.beginPath();
+    ctx.moveTo(sx+Math.cos(ang)*len1, sy+Math.sin(ang)*len1);
+    ctx.lineTo(sx+Math.cos(ang)*len2, sy+Math.sin(ang)*len2);
+    ctx.strokeStyle=`rgba(255,245,150,${.12+Math.sin(t*.03+i)*.05})`;
+    ctx.lineWidth=1.5; ctx.stroke();
+  }
+  const halo=ctx.createRadialGradient(sx,sy,r*.8,sx,sy,r*3.5);
+  halo.addColorStop(0,'rgba(255,240,100,.22)');
+  halo.addColorStop(1,'rgba(255,240,100,0)');
+  ctx.fillStyle=halo; ctx.beginPath(); ctx.arc(sx,sy,r*3.5,0,Math.PI*2); ctx.fill();
+  const sg=ctx.createRadialGradient(sx-r*.2,sy-r*.2,0,sx,sy,r);
+  sg.addColorStop(0,'#fffde7'); sg.addColorStop(.6,pal.solBrillo); sg.addColorStop(1,'#fff9c4');
+  ctx.beginPath(); ctx.arc(sx,sy,r,0,Math.PI*2); ctx.fillStyle=sg; ctx.fill();
+}
+
+function drawNubes() {
+  ctx.fillStyle='rgba(255,255,255,.55)';
+  [[.12,.08,80,22],[.35,.05,110,18],[.08,.18,60,14]].forEach(([fx,fy,rw,rh]) => {
+    const x=W*fx+Math.sin(t*.0004+fx*10)*8, y=H*fy;
+    ctx.beginPath(); ctx.ellipse(x,y,rw,rh,0,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x+rw*.5,y-rh*.3,rw*.7,rh*.8,0,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x-rw*.4,y-rh*.2,rw*.6,rh*.7,0,0,Math.PI*2); ctx.fill();
+  });
+}
+
+/* ══════════════════════════════════════════════
+   RAYOS DIAGONALES (amarillo en cielo → azul en agua)
+══════════════════════════════════════════════ */
+function drawRayosDiagonales() {
+  const nh = horizonte();
+  const dkBot = H * .30; // límite inferior banda azul marino
+
+  ctx.save();
+  const ang = Math.PI * 1.28;
+  const cos = Math.cos(ang), sin = Math.sin(ang);
+
+  for(let i = 0; i < 30; i++) {
+    const ox = W * (.10 + i * .034) + Math.sin(t * .006 + i * .5) * 3;
+    const oy = -10;
+    const len = H * 2.4;
+    const ex = ox + cos * len;
+    const ey = oy + sin * len;
+
+    // Punto donde cruza el límite banda-celeste / agua
+    const tHoriz = sin !== 0 ? (nh - oy) / sin : 999;
+    const hx = ox + cos * tHoriz;
+
+    const pulse = .22 + Math.sin(t * .014 + i * .6) * .08;
+    ctx.lineWidth = 1.5;
+    ctx.lineCap = 'round';
+
+    // ── Segmento en zona BLANCA y BANDA AZUL → amarillo dorado ──
+    if(tHoriz > 0) {
+      ctx.beginPath();
+      ctx.moveTo(ox, oy);
+      ctx.lineTo(hx, nh);
+      ctx.strokeStyle = `rgba(255,210,0,${pulse})`;
+      ctx.stroke();
+    }
+
+    // ── Segmento en zona CELESTE (1er Cielo) → azul ──
+    const tCeleste = sin !== 0 ? (dkBot - oy) / sin : 999;
+    const cx2 = ox + cos * tCeleste;
+    if(tCeleste > 0 && tHoriz > tCeleste) {
+      ctx.beginPath();
+      ctx.moveTo(cx2, dkBot);
+      ctx.lineTo(hx, nh);
+      ctx.strokeStyle = `rgba(60,140,255,${pulse * .85})`;
+      ctx.stroke();
+    }
+
+    // ── Segmento bajo el AGUA → azul ──
+    if(ey > nh) {
+      ctx.beginPath();
+      ctx.moveTo(hx, nh);
+      ctx.lineTo(ex, Math.min(ey, H));
+      ctx.strokeStyle = `rgba(80,180,255,${pulse * .65})`;
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+/* ══════════════════════════════════════════════
+   ETIQUETAS CIELOS + PAGA DEL PECADO
+══════════════════════════════════════════════ */
+function drawLabels() {
+  const nh = horizonte();
+  ctx.save();
+  ctx.textAlign = 'left';
+
+  const szBase = Math.max(14, Math.round(H * .032));
+  ctx.font = `900 ${szBase}px Lato,sans-serif`;
+
+  /* posiciones centradas en cada banda:
+     3er Cielo: banda blanca  → ~H*0.055
+     2do Cielo: banda azul marina → ~H*0.195  (centro entre H*0.07 y H*0.30)
+     1er Cielo: banda celeste → ~H*0.42        (centro entre H*0.30 y H*0.52) */
+
+  const capas = [
+    { txt:'3er Cielo', y: H*.055, bg:'rgba(255,255,255,.82)', border:'#ff7700', col:'#ff7700' },
+    { txt:'2do Cielo', y: H*.20,  bg:'rgba(255,119,0,.88)',   border:'#fff',    col:'#fff'    },
+    { txt:'1er Cielo', y: H*.38,  bg:'rgba(255,119,0,.88)',   border:'#fff',    col:'#fff'    },
+  ];
+
+  capas.forEach(c => {
+    const tw = ctx.measureText(c.txt).width;
+    const pad = szBase * .45;
+    const bx = W*.04 - pad;
+    const by = c.y - szBase * .82;
+    const bw = tw + pad * 2;
+    const bh = szBase + pad * 1.1;
+    const r  = 5;
+
+    // badge background
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = c.bg;
+    ctx.strokeStyle = c.border;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(bx, by, bw, bh, r);
+    else ctx.rect(bx, by, bw, bh);
+    ctx.fill(); ctx.stroke();
+
+    // label text
+    ctx.fillStyle = c.col;
+    ctx.fillText(c.txt, W*.04, c.y);
+
+    // línea punteada horizontal
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,120,0,.55)'; ctx.lineWidth = 1.3;
+    ctx.setLineDash([6,5]);
+    ctx.beginPath();
+    ctx.moveTo(bx + bw + 8, c.y - szBase * .28);
+    ctx.lineTo(W*.64, c.y - szBase * .28);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  });
+
+
+  // Texto bautizo — aparece en fase 2 (pausa) y se queda permanente
+  if(bautizando && fase >= 2) {
+    const alpha = Math.min(1, fase===2 ? faseT/20 : 1) * (.9 + Math.sin(t*.05)*.1);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    const fontSize = Math.round(H*.026);
+    ctx.font = `bold ${fontSize}px Cinzel,serif`;
+    ctx.textAlign = 'center';
+    const ty = H * .30;   // sobre las figuras, zona despejada
+    ctx.fillStyle = 'rgba(0,10,30,.65)';
+    ctx.fillRect(W*.5 - W*.38, ty - fontSize - 6, W*.76, fontSize + 18);
+    ctx.fillStyle = '#ff7700';
+    ctx.shadowColor = '#ff9500'; ctx.shadowBlur = 28;
+    ctx.fillText('✝  Te bautizo en nombre de Jesucristo  ✝', W*.5, ty);
+    ctx.restore();
+  }
+
+  ctx.restore();
+}
+
+function drawOrilla() {
+  const pal = p(), nh = horizonte();
+  if (escena==='playa') {
+    const gr=ctx.createLinearGradient(0,nh-30,0,nh+20);
+    gr.addColorStop(0,pal.tierra); gr.addColorStop(1,pal.tierra2);
+    ctx.fillStyle=gr;
+    ctx.beginPath(); ctx.moveTo(0,nh);
+    for (let x=0;x<=W;x+=8) ctx.lineTo(x, nh-10+Math.sin(x*.02+1)*6);
+    ctx.lineTo(W,nh-60); ctx.lineTo(0,nh-60); ctx.closePath(); ctx.fill();
+  } else {
+    const gr=ctx.createLinearGradient(0,nh-40,0,nh);
+    gr.addColorStop(0,pal.tierra2); gr.addColorStop(1,pal.tierra);
+    ctx.fillStyle=gr;
+    ctx.beginPath(); ctx.moveTo(0,nh);
+    for (let x=0;x<=W;x+=8) ctx.lineTo(x, nh-18+Math.sin(x*.018+.5)*8);
+    ctx.lineTo(W,H*.3); ctx.lineTo(0,H*.3); ctx.closePath(); ctx.fill();
+    [[.08,.44],[.14,.42],[.82,.43],[.88,.41]].forEach(([fx,fy]) => drawArbol(W*fx,H*fy,pal.arbol));
+    ctx.fillStyle=`${pal.arbol}99`;
+    for (let x=0;x<W;x+=12) {
+      const base=nh-15+Math.sin(x*.018+.5)*8;
+      ctx.fillRect(x, base-(8+Math.sin(x*.3+t*.02)*3), 2, 8+Math.sin(x*.3+t*.02)*3);
+    }
+  }
+}
+
+function drawArbol(x,y,color) {
+  ctx.fillStyle='#5d4037';
+  ctx.fillRect(x-4,y-10,8,30);
+  const gr=ctx.createRadialGradient(x,y-25,5,x,y-20,35);
+  gr.addColorStop(0,color+'ff'); gr.addColorStop(1,color+'88');
+  ctx.fillStyle=gr;
+  ctx.beginPath(); ctx.arc(x,y-25,30,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x-18,y-15,22,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x+18,y-15,22,0,Math.PI*2); ctx.fill();
+}
+
+function drawAgua() {
+  const pal = p(), nh = horizonte();
+  const gr=ctx.createLinearGradient(0,nh,0,H);
+  gr.addColorStop(0,pal.agua2); gr.addColorStop(.4,pal.agua1); gr.addColorStop(1,'#001a33');
+  ctx.fillStyle=gr; ctx.fillRect(0,nh,W,H-nh);
+
+  ctx.beginPath(); ctx.moveTo(0,nh);
+  for (let x=0;x<=W;x+=4) {
+    const y=nh+Math.sin(x*.015+t*.04)*4+Math.sin(x*.025-t*.03)*2.5+Math.sin(x*.008+t*.02)*6;
+    ctx.lineTo(x,y);
+  }
+  ctx.lineTo(W,H); ctx.lineTo(0,H); ctx.closePath();
+  const gr2=ctx.createLinearGradient(0,nh,0,H);
+  gr2.addColorStop(0,pal.agua3); gr2.addColorStop(.15,pal.agua2); gr2.addColorStop(1,pal.agua1);
+  ctx.fillStyle=gr2; ctx.fill();
+
+  for (let i=0;i<8;i++) {
+    const rx=W*(.3+i*.06)+Math.sin(t*.02+i*1.3)*20;
+    const ry=nh;
+    const rh2=H*.35+Math.sin(t*.015+i)*.05*H;
+    const rw=18+Math.sin(t*.04+i*2)*6;
+    const gr3=ctx.createLinearGradient(rx,ry,rx,ry+rh2);
+    gr3.addColorStop(0,`rgba(180,230,255,${.12+Math.sin(t*.04+i)*.05})`);
+    gr3.addColorStop(1,'rgba(180,230,255,0)');
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(rx-rw*.5, ry); ctx.lineTo(rx+rw*.5, ry);
+    ctx.lineTo(rx+rw*.15, ry+rh2); ctx.lineTo(rx-rw*.15, ry+rh2);
+    ctx.closePath();
+    ctx.fillStyle=gr3; ctx.fill();
+    ctx.restore();
+  }
+
+  for (let i=0;i<12;i++) {
+    const rx=W*.4+Math.sin(t*.02+i*1.3)*W*.25;
+    const ry=nh+H*(.08+i*.04)+Math.sin(t*.05+i)*5;
+    ctx.beginPath();
+    ctx.ellipse(rx,ry,60-i*3,3+Math.sin(t*.04+i)*1.5,0,0,Math.PI*2);
+    ctx.fillStyle=pal.reflejo; ctx.fill();
+  }
+
+  ondas=ondas.filter(o=>o.r<200);
+  ondas.forEach(o => {
+    o.r+=1.8; o.alpha-=.007;
+    if(o.alpha<=0)return;
+    ctx.beginPath(); ctx.arc(o.x,o.y,o.r,0,Math.PI*2);
+    ctx.strokeStyle=`rgba(255,255,255,${o.alpha})`; ctx.lineWidth=1.5; ctx.stroke();
+  });
+}
+
+function tickBurbujas() {
+  burbujas=burbujas.filter(b=>b.y>horizonte());
+  burbujas.forEach(b => { b.y-=b.spd; b.x+=Math.sin(b.t++*.05)*0.6; b.alpha*=.995; });
+}
+function drawBurbujas() {
+  burbujas.forEach(b => {
+    if(b.y<horizonte())return;
+    ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+    ctx.strokeStyle=`rgba(200,240,255,${b.alpha})`; ctx.lineWidth=1; ctx.stroke();
+  });
+}
+function addBurbujas(cx, cy, n=6) {
+  for(let i=0;i<n;i++) {
+    burbujas.push({x:cx+(Math.random()-.5)*50, y:cy, r:Math.random()*5+2, spd:Math.random()*1.5+.8, alpha:.7, t:Math.random()*100});
+  }
+}
+
+function personaY2() {
+  const nh = horizonte();
+  const sc = Math.min(W,H) * .0014;
+  const figH = 200 * sc;
+  const enAgua    = nh + H*.04;       // mitad sumergido (nivel del sacerdote)
+  const sumergido = nh + figH * 1.1;  // completamente bajo el agua
+  const arriba    = nh - H*.08;       // posición inicial sobre el agua
+
+  // fase 1: entra al agua (Y baja a nivel del sacerdote)
+  if(fase===0) return arriba;
+  if(fase===1) {
+    const prog = Math.min(1, faseT/90);
+    return arriba + (enAgua-arriba) * easeInOut(prog);
+  }
+  // fase 2: pausa junto al ministro — Y se queda en enAgua
+  if(fase===2) return enAgua;
+  // fase 3: se sumerge completamente
+  if(fase===3) {
+    const prog = Math.min(1, faseT/90);
+    return enAgua + (sumergido-enAgua) * easeInOut(prog);
+  }
+  // fase 4: bajo el agua
+  if(fase===4) return sumergido;
+  // fase 5: sube de vuelta al nivel del sacerdote
+  if(fase===5) {
+    const prog = Math.min(1, faseT/100);
+    return sumergido + (enAgua-sumergido) * easeInOut(prog);
+  }
+  // fase 6: queda a la par del ministro
+  return enAgua;
+}
+
+function personaX2() {
+  const cx = W*.5;
+  const xInicio = cx - W*.18;   // posición inicial (lejos)
+  const xFinal  = cx - W*.03;   // junto al ministro
+
+  if(fase===0) return xInicio;
+  // fase 1: camina hacia el ministro
+  if(fase===1) {
+    const prog = Math.min(1, faseT/90);
+    return xInicio + (xFinal-xInicio) * easeInOut(prog);
+  }
+  // fases 2 en adelante: se queda junto al ministro
+  return xFinal;
+}
+
+function easeInOut(t) { return t<.5 ? 2*t*t : -1+(4-2*t)*t; }
+
+// Datos compartidos entre los dos pases de dibujo de personas
+let _personasData = null;
+
+function prepPersonasData() {
+  if(!bautizando && fase===0) {
+    const nh = horizonte();
+    const cx = W*.5;
+    const sc = Math.min(W,H) * .0014;
+    _personasData = { nh, cx, sc, py2: nh - 100, bx2: cx - W*.18, sumergido: false, bajando: false, angBautizado: 0 };
+    return;
+  }
+  const nh = horizonte();
+  const cx = W*.5;
+  const sc = Math.min(W,H) * .0014;
+  const py2 = personaY2();
+  const bx2 = personaX2();
+  const sumergido = fase===4 || (fase===3 && faseT>50);
+  const bajando   = fase===3;
+  const angBautizado = fase===3 ? Math.min(.55, faseT/90*.55)
+                     : fase===4 ? .55
+                     : fase===5 ? Math.max(0, .55 - faseT/100*.55) : 0;
+  _personasData = { nh, cx, sc, py2, bx2, sumergido, bajando, angBautizado };
+}
+
+// PRIMER PASE: partes bajo el agua (se dibuja ANTES del agua)
+function drawPersonasUnderwater() {
+  if(!_personasData) return;
+  const { nh, cx, sc, py2, bx2, sumergido, bajando, angBautizado } = _personasData;
+
+  // Sacerdote: mitad inferior siempre sumergida
+  const p1x = cx + W*.10;
+  const p1y = nh + H*.04;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, nh+1, W, H); ctx.clip();
+  drawPersonaFigure(p1x, p1y, sc, 'sacerdote', 0, true);
+  ctx.restore();
+
+  // Bautizado: solo cuando está en el agua
+  if(py2 <= nh - 20) return;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, nh+1, W, H); ctx.clip();
+  drawPersonaFigure(bx2, py2, sc, 'bautizado', angBautizado, true);
+  ctx.restore();
+
+  if(t%8===0 && (sumergido || bajando)) addBurbujas(bx2, Math.min(py2, nh+H*.05), 3);
+}
+
+// SEGUNDO PASE: partes sobre el agua + texto (se dibuja DESPUÉS del agua)
+function drawPersonasAboveWater() {
+  if(!_personasData) return;
+  const { nh, cx, sc, py2, bx2, sumergido, bajando, angBautizado } = _personasData;
+
+  // Sacerdote: mitad superior sobre el agua
+  const p1x = cx + W*.10;
+  const p1y = nh + H*.04;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, 0, W, nh+2); ctx.clip();
+  drawPersonaFigure(p1x, p1y, sc, 'sacerdote', 0, false);
+  ctx.restore();
+
+  // Bautizado: parte sobre el agua
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, 0, W, nh+2); ctx.clip();
+  drawPersonaFigure(bx2, py2, sc, 'bautizado', angBautizado, false);
+  ctx.restore();
+
+}
+
+function drawPersonaFigure(x, y, sc, role, angExtra, underwater) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(sc, sc);
+  if(underwater) ctx.globalAlpha = .72;
+
+  const isSac = role === 'sacerdote';
+
+  // ── Paleta de colores ──
+  const skinBase  = isSac ? '#c8845a' : '#b8724a';
+  const skinLight = isSac ? '#e8b080' : '#d8906a';
+  const skinDark  = isSac ? '#8a5030' : '#7a4020';
+  const hairCol   = isSac ? '#1a0e06' : '#120a04';
+  const hairHigh  = isSac ? '#3a2010' : '#2a1808';
+  const robeBase  = '#f0eeeb';
+  const robeLight = '#ffffff';
+  const robeShadow= '#c8c0b8';
+  const robeDark  = '#a89888';
+  const beltCol   = '#5a3010';
+
+  // Escala de proporciones anatómicas (unidades internas)
+  const HEAD_R  = 24;    // radio cabeza
+  const NECK_H  = 14;    // altura cuello
+  const TORSO_W = 32;    // semiancho torso
+  const TORSO_H = 80;    // altura torso
+  const HIP_W   = 28;    // semiancho cadera
+  const LEG_H   = 90;    // altura piernas
+  const ARM_W   = 11;    // grosor brazo
+  const ARM_H   = 72;    // longitud brazo
+
+  // ── Sombra en el suelo ──
+  if(!underwater) {
+    ctx.save();
+    ctx.globalAlpha *= .18;
+    const shad = ctx.createRadialGradient(0, 10, 0, 0, 10, 60);
+    shad.addColorStop(0,'rgba(0,0,0,.8)');
+    shad.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle = shad;
+    ctx.beginPath(); ctx.ellipse(0, 10, 55, 12, 0, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+
+  ctx.save();
+  ctx.rotate(angExtra);
+
+  // ══════════════════
+  //  PIERNAS / FALDA
+  // ══════════════════
+  // Túnica completa que cae (manto exterior)
+  ctx.beginPath();
+  ctx.moveTo(-TORSO_W-4, -4);
+  ctx.bezierCurveTo(-TORSO_W-16, TORSO_H*.4, -HIP_W-14, LEG_H*.6, -HIP_W-8, LEG_H+8);
+  ctx.lineTo(HIP_W+8, LEG_H+8);
+  ctx.bezierCurveTo(HIP_W+14, LEG_H*.6, TORSO_W+16, TORSO_H*.4, TORSO_W+4, -4);
+  ctx.closePath();
+  const mantleGr = ctx.createLinearGradient(-TORSO_W-10, 0, TORSO_W+10, 0);
+  mantleGr.addColorStop(0, robeShadow);
+  mantleGr.addColorStop(.3, robeBase);
+  mantleGr.addColorStop(.7, robeLight);
+  mantleGr.addColorStop(1, robeShadow);
+  ctx.fillStyle = mantleGr;
+  ctx.fill();
+
+  // Pliegues del manto
+  ctx.strokeStyle = 'rgba(160,148,136,.5)'; ctx.lineWidth = 2;
+  [[-18, -4, -22, LEG_H*.4, -16, LEG_H*.8],
+   [ 10, -4,  12, LEG_H*.4,   8, LEG_H*.8],
+   [ 24, -4,  28, LEG_H*.5,  22, LEG_H*.9]].forEach(([x0,y0,x1,y1,x2,y2]) => {
+    ctx.beginPath(); ctx.moveTo(x0,y0); ctx.quadraticCurveTo(x1,y1,x2,y2); ctx.stroke();
+  });
+
+  // Dobladillo inferior
+  const hemGr = ctx.createLinearGradient(0, LEG_H+2, 0, LEG_H+10);
+  hemGr.addColorStop(0, robeDark); hemGr.addColorStop(1, robeShadow);
+  ctx.fillStyle = hemGr;
+  ctx.beginPath();
+  ctx.ellipse(0, LEG_H+6, HIP_W+10, 8, 0, 0, Math.PI*2); ctx.fill();
+
+  // ══════════════════
+  //  PIES (realistas)
+  // ══════════════════
+  [-1,1].forEach(side => {
+    const fx = side * 14;
+    const fy = LEG_H + 6;
+
+    // Tobillo / pierna visible
+    const ankleGr = ctx.createLinearGradient(fx-6,fy-10,fx+6,fy);
+    ankleGr.addColorStop(0, skinLight); ankleGr.addColorStop(1, skinDark);
+    ctx.fillStyle = ankleGr;
+    ctx.beginPath();
+    ctx.ellipse(fx, fy-6, 7, 11, 0, 0, Math.PI*2); ctx.fill();
+
+    // Pie - forma anatómica
+    ctx.save();
+    ctx.translate(fx, fy);
+
+    // Planta del pie (base)
+    const footGr = ctx.createLinearGradient(-6,0,14,0);
+    footGr.addColorStop(0, skinDark);
+    footGr.addColorStop(.3, skinBase);
+    footGr.addColorStop(.8, skinLight);
+    footGr.addColorStop(1, skinDark);
+    ctx.fillStyle = footGr;
+    ctx.beginPath();
+    ctx.moveTo(-6, -2);                              // talón izq
+    ctx.bezierCurveTo(-8, 2, -7, 10, -4, 12);        // talón curvo
+    ctx.bezierCurveTo(-1, 14, 4, 14, 8, 13);         // arco plantar
+    ctx.bezierCurveTo(14, 12, 18, 8, 18, 4);         // borde exterior
+    ctx.bezierCurveTo(18, 0, 15, -4, 12, -5);        // metatarso
+    ctx.bezierCurveTo(6, -7, -1, -6, -6, -2);        // empeine
+    ctx.closePath();
+    ctx.fill();
+
+    // Sombra del arco plantar
+    ctx.fillStyle = 'rgba(0,0,0,.18)';
+    ctx.beginPath();
+    ctx.ellipse(5, 10, 6, 3, 0, 0, Math.PI*2); ctx.fill();
+
+    // Dedos del pie
+    const dxArr = [1, 4, 7, 10, 12.5];
+    const dyArr = [-6, -7, -6, -5, -4];
+    const drArr = [3.5, 3, 2.6, 2.2, 1.8];
+    dxArr.forEach((dx, i) => {
+      const dGr = ctx.createRadialGradient(dx-0.5, dyArr[i]-0.5, 0.2, dx, dyArr[i], drArr[i]);
+      dGr.addColorStop(0, skinLight); dGr.addColorStop(1, skinDark);
+      ctx.fillStyle = dGr;
+      ctx.beginPath(); ctx.ellipse(dx, dyArr[i], drArr[i], drArr[i]*1.15, 0, 0, Math.PI*2); ctx.fill();
+      // Uña
+      ctx.fillStyle = 'rgba(255,220,200,.6)';
+      ctx.beginPath(); ctx.ellipse(dx, dyArr[i]-drArr[i]*.4, drArr[i]*.7, drArr[i]*.4, 0, 0, Math.PI*2); ctx.fill();
+    });
+
+    // Brillo empeine
+    ctx.fillStyle = 'rgba(255,200,160,.22)';
+    ctx.beginPath(); ctx.ellipse(5, -1, 7, 4, -0.3, 0, Math.PI*2); ctx.fill();
+
+    ctx.restore();
+
+    // Sombra del pie en el suelo
+    if(!underwater) {
+      ctx.fillStyle = 'rgba(0,0,0,.12)';
+      ctx.beginPath(); ctx.ellipse(fx+6, fy+13, 14, 4, 0, 0, Math.PI*2); ctx.fill();
+    }
+  });
+
+  // ══════════════════
+  //  TORSO
+  // ══════════════════
+  // Base torso
+  const torsoGr = ctx.createLinearGradient(-TORSO_W, -TORSO_H, TORSO_W, 0);
+  torsoGr.addColorStop(0, robeShadow);
+  torsoGr.addColorStop(.25, robeLight);
+  torsoGr.addColorStop(.75, robeBase);
+  torsoGr.addColorStop(1, robeShadow);
+  ctx.fillStyle = torsoGr;
+  ctx.beginPath();
+  ctx.moveTo(-TORSO_W, -TORSO_H+10);
+  ctx.bezierCurveTo(-TORSO_W-4, -TORSO_H*.5, -TORSO_W-6, 0, -TORSO_W+2, 4);
+  ctx.lineTo(TORSO_W-2, 4);
+  ctx.bezierCurveTo(TORSO_W+6, 0, TORSO_W+4, -TORSO_H*.5, TORSO_W, -TORSO_H+10);
+  ctx.bezierCurveTo(TORSO_W*.6, -TORSO_H-2, -TORSO_W*.6, -TORSO_H-2, -TORSO_W, -TORSO_H+10);
+  ctx.closePath(); ctx.fill();
+
+  // Pliegues torso
+  ctx.strokeStyle = 'rgba(150,138,126,.4)'; ctx.lineWidth = 2.5;
+  [[-8,-TORSO_H+5,-10,-TORSO_H*.3,-6,2],
+   [ 6,-TORSO_H+5,  8,-TORSO_H*.3, 5,2]].forEach(([x0,y0,x1,y1,x2,y2]) => {
+    ctx.beginPath(); ctx.moveTo(x0,y0); ctx.quadraticCurveTo(x1,y1,x2,y2); ctx.stroke();
+  });
+
+  // Cinturón/faja
+  const beltGr = ctx.createLinearGradient(0,-10,0,8);
+  beltGr.addColorStop(0, beltCol); beltGr.addColorStop(1, '#3a1a08');
+  ctx.fillStyle = beltGr;
+  ctx.beginPath();
+  ctx.moveTo(-TORSO_W+2, -6); ctx.lineTo(TORSO_W-2, -6);
+  ctx.lineTo(TORSO_W-2, 5);  ctx.lineTo(-TORSO_W+2, 5); ctx.closePath(); ctx.fill();
+  // Hebilla
+  ctx.fillStyle = '#c8a040';
+  ctx.beginPath(); ctx.rect(-7,-4,14,7); ctx.fill();
+  ctx.fillStyle = '#a07820';
+  ctx.beginPath(); ctx.rect(-4,-2,8,4); ctx.fill();
+
+  // ══════════════════
+  //  BRAZOS
+  // ══════════════════
+  if(isSac) {
+    // Sacerdote: brazo izq levantado (en el bautizando), brazo der extendido
+    drawBrazo3D(-TORSO_W+4, -TORSO_H+12, -TORSO_W-38, -TORSO_H-26, skinBase, skinLight, skinDark, robeBase, robeShadow, ARM_W);
+    drawBrazo3D( TORSO_W-4, -TORSO_H+12,  TORSO_W+55,  -TORSO_H*.4, skinBase, skinLight, skinDark, robeBase, robeShadow, ARM_W);
+  } else {
+    // Bautizado: brazos cruzados al pecho
+    drawBrazo3D(-TORSO_W+4, -TORSO_H+16, -TORSO_W+10, -TORSO_H*.55, skinBase, skinLight, skinDark, robeBase, robeShadow, ARM_W);
+    drawBrazo3D( TORSO_W-4, -TORSO_H+16,  TORSO_W-10, -TORSO_H*.55, skinBase, skinLight, skinDark, robeBase, robeShadow, ARM_W);
+  }
+
+  // ══════════════════
+  //  CUELLO
+  // ══════════════════
+  const neckGr = ctx.createLinearGradient(-8, -TORSO_H-NECK_H, 8, -TORSO_H);
+  neckGr.addColorStop(0, skinLight); neckGr.addColorStop(1, skinDark);
+  ctx.fillStyle = neckGr;
+  ctx.beginPath();
+  ctx.ellipse(0, -TORSO_H-NECK_H*.5, 9, NECK_H*.6, 0, 0, Math.PI*2); ctx.fill();
+
+  // Cuello sombra
+  ctx.fillStyle = 'rgba(0,0,0,.12)';
+  ctx.beginPath(); ctx.ellipse(0,-TORSO_H+2,TORSO_W*.35,6,0,0,Math.PI*2); ctx.fill();
+
+  // ══════════════════
+  //  CABEZA
+  // ══════════════════
+  const hy = -TORSO_H - NECK_H - HEAD_R + 2;
+
+  // Sombra bajo la cabeza
+  ctx.fillStyle = 'rgba(0,0,0,.15)';
+  ctx.beginPath(); ctx.ellipse(2, hy+HEAD_R-2, HEAD_R*.7, HEAD_R*.2, 0, 0, Math.PI*2); ctx.fill();
+
+  // Cabello trasero
+  ctx.fillStyle = hairCol;
+  ctx.beginPath(); ctx.ellipse(0, hy, HEAD_R+5, HEAD_R+8, 0, 0, Math.PI*2); ctx.fill();
+
+  // Cara: gradiente radial 3D
+  const faceGr = ctx.createRadialGradient(-HEAD_R*.3, hy-HEAD_R*.25, HEAD_R*.05,
+                                            0, hy, HEAD_R);
+  faceGr.addColorStop(0, skinLight);
+  faceGr.addColorStop(.5, skinBase);
+  faceGr.addColorStop(1, skinDark);
+  ctx.fillStyle = faceGr;
+  ctx.beginPath(); ctx.ellipse(0, hy, HEAD_R, HEAD_R+2, 0, 0, Math.PI*2); ctx.fill();
+
+  // Mejillas rosadas
+  ctx.fillStyle = 'rgba(220,100,80,.18)';
+  [-11, 11].forEach(ox => {
+    ctx.beginPath(); ctx.ellipse(ox, hy+5, 8, 5, 0, 0, Math.PI*2); ctx.fill();
+  });
+
+  // Cabello delantero
+  ctx.fillStyle = hairCol;
+  ctx.beginPath();
+  ctx.moveTo(-HEAD_R-2, hy-5);
+  ctx.bezierCurveTo(-HEAD_R+2, hy-HEAD_R*1.1, HEAD_R-2, hy-HEAD_R*1.1, HEAD_R+2, hy-5);
+  ctx.bezierCurveTo(HEAD_R*.6, hy-HEAD_R*.4, -HEAD_R*.6, hy-HEAD_R*.4, -HEAD_R-2, hy-5);
+  ctx.fill();
+  // Mechones
+  ctx.fillStyle = hairHigh;
+  ctx.beginPath();
+  ctx.moveTo(-10, hy-HEAD_R*.9);
+  ctx.bezierCurveTo(-6, hy-HEAD_R*.5, -4, hy-HEAD_R*.3, -8, hy-HEAD_R*.1);
+  ctx.bezierCurveTo(-12, hy-HEAD_R*.3, -14, hy-HEAD_R*.5, -10, hy-HEAD_R*.9);
+  ctx.fill();
+
+  // Ojos
+  [-8, 8].forEach(ox => {
+    // Blanco del ojo
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.ellipse(ox, hy-2, 5.5, 4, 0, 0, Math.PI*2); ctx.fill();
+    // Iris
+    const irisGr = ctx.createRadialGradient(ox, hy-2, 0, ox, hy-2, 3.5);
+    irisGr.addColorStop(0,'#5a3010'); irisGr.addColorStop(1,'#1a0a04');
+    ctx.fillStyle = irisGr;
+    ctx.beginPath(); ctx.ellipse(ox, hy-2, 3, 3.2, 0, 0, Math.PI*2); ctx.fill();
+    // Pupila
+    ctx.fillStyle = '#000';
+    ctx.beginPath(); ctx.arc(ox, hy-2, 1.5, 0, Math.PI*2); ctx.fill();
+    // Brillo
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    ctx.beginPath(); ctx.arc(ox+1.2, hy-3, 1.2, 0, Math.PI*2); ctx.fill();
+    // Párpado superior
+    ctx.strokeStyle = hairCol; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(ox, hy-2, 5, Math.PI+.4, -0.4); ctx.stroke();
+  });
+
+  // Nariz
+  ctx.strokeStyle = skinDark; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(0, hy-1); ctx.lineTo(2, hy+6); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-3, hy+6); ctx.quadraticCurveTo(0, hy+8, 3, hy+6);
+  ctx.stroke();
+
+  // Boca
+  if(isSac) {
+    // Sacerdote: boca seria
+    ctx.strokeStyle = '#8a4030'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-6, hy+12); ctx.quadraticCurveTo(0, hy+14, 6, hy+12); ctx.stroke();
+  } else {
+    // Bautizado: boca tranquila/cerrada
+    ctx.strokeStyle = '#8a4030'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-5, hy+12); ctx.lineTo(5, hy+12); ctx.stroke();
+  }
+
+  // Oreja
+  [-1,1].forEach(side => {
+    ctx.fillStyle = skinBase;
+    ctx.beginPath(); ctx.ellipse(side*(HEAD_R+1), hy+1, 5, 7, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = skinDark;
+    ctx.beginPath(); ctx.ellipse(side*(HEAD_R+1), hy+1, 2.5, 4, 0, 0, Math.PI*2); ctx.fill();
+  });
+
+  // Barba (sacerdote)
+  if(isSac) {
+    ctx.fillStyle = hairCol + 'cc';
+    ctx.beginPath();
+    ctx.moveTo(-10, hy+13);
+    ctx.bezierCurveTo(-12, hy+22, -6, hy+28, 0, hy+28);
+    ctx.bezierCurveTo(6, hy+28, 12, hy+22, 10, hy+13);
+    ctx.bezierCurveTo(5, hy+17, -5, hy+17, -10, hy+13);
+    ctx.fill();
+    // bigote
+    ctx.fillStyle = hairHigh + 'aa';
+    ctx.beginPath(); ctx.ellipse(0, hy+10, 8, 3, 0, 0, Math.PI*2); ctx.fill();
+  }
+
+  // Brillo en frente
+  ctx.fillStyle = 'rgba(255,255,220,.18)';
+  ctx.beginPath(); ctx.ellipse(-5, hy-8, 9, 7, -0.4, 0, Math.PI*2); ctx.fill();
+
+  ctx.restore(); // rotate angExtra
+
+  // ── Efecto bajo el agua ──
+  if(underwater) {
+    const uw = ctx.createRadialGradient(0,-TORSO_H*.5,10,0,-TORSO_H*.5,120);
+    uw.addColorStop(0,'rgba(60,160,255,.30)');
+    uw.addColorStop(1,'rgba(60,160,255,0)');
+    ctx.fillStyle = uw;
+    ctx.beginPath(); ctx.arc(0,-TORSO_H*.5,120,0,Math.PI*2); ctx.fill();
+    // Distorsión óptica del agua
+    ctx.strokeStyle='rgba(180,230,255,.25)'; ctx.lineWidth=2;
+    for(let w=0;w<4;w++){
+      ctx.beginPath();
+      ctx.ellipse(0,-TORSO_H*(w*.2), 60-w*8, 6, 0, 0, Math.PI*2);
+      ctx.stroke();
+    }
+  }
+
+  ctx.restore();
+}
+
+function drawBrazo3D(x1,y1,x2,y2,skin,skinL,skinD,robe,robeSh,aw) {
+  const mx = (x1+x2)*.5, my = (y1+y2)*.5;
+  const ang = Math.atan2(y2-y1,x2-x1);
+  const len = Math.hypot(x2-x1,y2-y1);
+
+  // Manga (tela)
+  const sleevGr = ctx.createLinearGradient(x1,y1,x2,y2);
+  sleevGr.addColorStop(0, robeSh); sleevGr.addColorStop(.5, robe); sleevGr.addColorStop(1, robeSh);
+  ctx.strokeStyle = sleevGr; ctx.lineWidth = aw*2+4; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.quadraticCurveTo(mx-(y2-y1)*.12,my+(x2-x1)*.12,x2,y2); ctx.stroke();
+  // Sombreado manga
+  ctx.strokeStyle='rgba(0,0,0,.12)'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.quadraticCurveTo(mx-(y2-y1)*.12,my+(x2-x1)*.12,x2,y2); ctx.stroke();
+
+  // Mano
+  const hGr = ctx.createRadialGradient(x2,y2,0,x2,y2,10);
+  hGr.addColorStop(0,skinL); hGr.addColorStop(1,skinD);
+  ctx.fillStyle = hGr;
+  ctx.beginPath(); ctx.ellipse(x2,y2,11,8,ang,0,Math.PI*2); ctx.fill();
+  // Dedos sugeridos
+  ctx.strokeStyle=skinD; ctx.lineWidth=1.5;
+  for(let f=-1;f<=1;f++){
+    const fx=x2+Math.cos(ang+Math.PI*.5)*f*3+Math.cos(ang)*8;
+    const fy=y2+Math.sin(ang+Math.PI*.5)*f*3+Math.sin(ang)*8;
+    ctx.beginPath(); ctx.moveTo(x2+Math.cos(ang+Math.PI*.5)*f*3, y2+Math.sin(ang+Math.PI*.5)*f*3);
+    ctx.lineTo(fx,fy); ctx.stroke();
+  }
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.lineTo(x+w-r, y);
+  ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+  ctx.lineTo(x+w, y+h-r);
+  ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+  ctx.lineTo(x+r, y+h);
+  ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+  ctx.lineTo(x, y+r);
+  ctx.quadraticCurveTo(x, y, x+r, y);
+  ctx.closePath();
+}
+
+function drawParticulasLuz() {
+  particulas.forEach(p => {
+    const x=(p.x+t*p.spd*.3)%1;
+    const y=(p.y+t*p.spd)%.52;
+    const alpha=(.4+Math.sin(t*.05+p.phase)*.3)*.6;
+    ctx.beginPath(); ctx.arc(x*W,y*H,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,255,220,${alpha})`; ctx.fill();
+  });
+}
+
+function tickFase() {
+  if(!bautizando) return;
+  faseT++;
+
+  // fase 0: espera inicial
+  if(fase===0 && faseT>40) { fase=1; faseT=0; }
+
+  // fase 1: entra al agua y camina hacia el ministro (Y baja + X se acerca)
+  if(fase===1 && faseT>=150) { fase=2; faseT=0; }
+
+  // fase 2: PAUSA junto al ministro — texto aparece, se queda 200 frames (~3s)
+  if(fase===2 && faseT>=200) {
+    fase=3; faseT=0;
+    const nh=horizonte();
+    for(let i=0;i<6;i++) ondas.push({x:personaX2()+(Math.random()-.5)*50, y:nh, r:5, alpha:.8});
+    addBurbujas(personaX2(), nh+H*.04, 12);
+  }
+
+  // fase 3: se sumerge completamente
+  if(fase===3 && faseT>=95) {
+    fase=4; faseT=0;
+    addBurbujas(personaX2(), horizonte()+H*.05, 18);
+  }
+
+  // fase 4: bajo el agua
+  if(fase===4 && faseT>120) { fase=5; faseT=0; }
+
+  // fase 5: sube de vuelta al nivel del ministro
+  if(fase===5 && faseT>=110) {
+    fase=6; faseT=0;
+    const nh=horizonte();
+    for(let i=0;i<8;i++) ondas.push({x:personaX2()+(Math.random()-.5)*50, y:nh, r:5, alpha:.9});
+    addBurbujas(personaX2(), nh, 20);
+  }
+
+  // fase 6: queda a la par del ministro, texto permanece
+  if(fase===6 && faseT>200) {
+    fase=0; faseT=0;
+    setTimeout(() => { toggleBautizo(); }, 2000);
+  }
+}
+
+setTimeout(() => { toggleBautizo(); }, 1500);
+
+function loop() {
+  t++;
+  ctx.clearRect(0,0,W,H);
+  drawCielo();
+  drawNubes();
+  drawSol();
+  drawRayosDiagonales();
+  drawOrilla();
+  prepPersonasData();         // calcula datos compartidos
+  drawPersonasUnderwater();   // bautizado bajo el agua → ANTES del agua
+  drawAgua();                 // agua renderiza encima del sumergido
+  drawBurbujas();
+  drawParticulasLuz();
+  tickBurbujas();
+  tickFase();
+  drawPersonasAboveWater();   // sacerdote + parte sobre el agua → DESPUÉS del agua
+  drawLabels();
+  requestAnimationFrame(loop);
+}
+
+function setEscena(e) {
+  escena=e;
+  document.querySelectorAll('.btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.toLowerCase().includes(e.substring(0,3)));
+  });
+}
+
+function toggleBautizo() {
+  if(fase!==0||bautizando) return;
+  bautizando=true; fase=0; faseT=0;
+}
+
+loop();
+</script>
+</body>
+</html>

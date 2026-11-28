@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagrama Bíblico — Arenas y Estrellas</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: #d8d8d8;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px;
+    min-height: 100vh;
+  }
+  .wrapper {
+    background: white;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+<svg width="1200" height="790"
+     viewBox="0 0 1200 790"
+     xmlns="http://www.w3.org/2000/svg"
+     font-family="'Segoe UI', Arial, sans-serif">
+
+<defs>
+
+  <!-- Gradients -->
+  <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="#b8daf5"/>
+    <stop offset="100%" stop-color="#e8f5ff"/>
+  </linearGradient>
+  <linearGradient id="gSurface" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="#b87040"/>
+    <stop offset="100%" stop-color="#8C4E20"/>
+  </linearGradient>
+  <linearGradient id="gEarth" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="#8B5230"/>
+    <stop offset="45%"  stop-color="#6A3418"/>
+    <stop offset="100%" stop-color="#3A1808"/>
+  </linearGradient>
+  <linearGradient id="gPit" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="#C88050"/>
+    <stop offset="100%" stop-color="#A06030"/>
+  </linearGradient>
+  <linearGradient id="gYellow" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%"   stop-color="#FFE033"/>
+    <stop offset="50%"  stop-color="#FFC200"/>
+    <stop offset="100%" stop-color="#FFE033"/>
+  </linearGradient>
+  <linearGradient id="gYellowV" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="#FFE033"/>
+    <stop offset="50%"  stop-color="#FFC200"/>
+    <stop offset="100%" stop-color="#FFE033"/>
+  </linearGradient>
+
+  <!-- Drop shadow -->
+  <filter id="fShadow" x="-10%" y="-10%" width="130%" height="130%">
+    <feDropShadow dx="1" dy="2" stdDeviation="3" flood-opacity="0.22"/>
+  </filter>
+  <filter id="fGlow" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="3" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+  <!-- Reusable: flying bird/angel (wings spread, side view) -->
+  <symbol id="bird" viewBox="0 0 36 20" width="30" height="15">
+    <path d="M18,10 C12,3 3,7 1,10 C6,8.5 12,10 18,10Z"
+          fill="#FFD700" stroke="#e65c00" stroke-width="0.4"/>
+    <path d="M18,10 C24,3 33,7 35,10 C30,8.5 24,10 18,10Z"
+          fill="#FFD700" stroke="#e65c00" stroke-width="0.4"/>
+    <ellipse cx="18" cy="10" rx="4"   ry="2.4" fill="#ff8c00"/>
+    <ellipse cx="22" cy="9"  rx="2.3" ry="2.1" fill="#ff8c00"/>
+    <path d="M24,9 L27.5,10 L24,11Z" fill="#FFD700"/>
+  </symbol>
+
+  <!-- Gold star 5-pointed -->
+  <symbol id="star5" viewBox="-24 -24 48 48" width="50" height="50">
+    <path d="M0,-22 L6.5,-8.5 L21,-6.8 L10.5,3.4 L13,18 L0,10.8 L-13,18 L-10.5,3.4 L-21,-6.8 L-6.5,-8.5Z"
+          fill="#FFD700" stroke="#C9A000" stroke-width="1.5"/>
+  </symbol>
+
+  <!-- Earth rock texture pattern -->
+  <pattern id="pEarth" width="600" height="28" patternUnits="userSpaceOnUse">
+    <rect width="600" height="28" fill="transparent"/>
+    <line x1="0" y1="8"  x2="600" y2="8"  stroke="#2A1008" stroke-width="1.5" opacity="0.3"/>
+    <line x1="0" y1="20" x2="600" y2="20" stroke="#200800" stroke-width="2.5" opacity="0.25"/>
+  </pattern>
+
+  <!-- Pit texture -->
+  <pattern id="pPit" width="300" height="22" patternUnits="userSpaceOnUse">
+    <rect width="300" height="22" fill="transparent"/>
+    <line x1="0" y1="8"  x2="300" y2="8"  stroke="#8A4820" stroke-width="1" opacity="0.35"/>
+    <line x1="0" y1="17" x2="300" y2="17" stroke="#7A3810" stroke-width="1.5" opacity="0.3"/>
+  </pattern>
+
+</defs>
+
+<!-- ══════════════ SKY ══════════════ -->
+<rect x="0" y="0" width="1200" height="384" fill="url(#gSky)"/>
+
+<!-- ══════════════ EARTH SURFACE STRIPE ══════════════ -->
+<rect x="0" y="381" width="1200" height="18" fill="url(#gSurface)"/>
+
+<!-- ══════════════ DEEP EARTH ══════════════ -->
+<rect x="0" y="399" width="1200" height="391" fill="url(#gEarth)"/>
+<rect x="0" y="399" width="1200" height="391" fill="url(#pEarth)"/>
+
+<!-- Earth strata accent lines -->
+<line x1="0" y1="445" x2="1200" y2="445" stroke="#1E0800" stroke-width="2.5" opacity="0.28"/>
+<line x1="0" y1="502" x2="1200" y2="502" stroke="#1E0800" stroke-width="2"   opacity="0.22"/>
+<line x1="0" y1="562" x2="1200" y2="562" stroke="#150500" stroke-width="3"   opacity="0.25"/>
+<line x1="0" y1="628" x2="1200" y2="628" stroke="#150500" stroke-width="2"   opacity="0.2"/>
+<line x1="0" y1="695" x2="1200" y2="695" stroke="#100300" stroke-width="2.5" opacity="0.18"/>
+
+<!-- ══════════════ CAOS PIT (excavation, lighter brown) ══════════════ -->
+<rect x="0" y="399" width="440" height="156" fill="url(#gPit)"/>
+<rect x="0" y="399" width="440" height="156" fill="url(#pPit)"/>
+<!-- Pit right wall shadow -->
+<rect x="436" y="399" width="4" height="156" fill="rgba(0,0,0,0.3)"/>
+<!-- Pit bottom shadow -->
+<rect x="0" y="551" width="440" height="4" fill="rgba(0,0,0,0.25)"/>
+
+<!-- ══════════════ VERTICAL ERA LINES (green) ══════════════ -->
+<line x1="22"  y1="22" x2="22"  y2="750" stroke="#2e7d32" stroke-width="2.2"/>
+<line x1="440"  y1="22" x2="440"  y2="750" stroke="#2e7d32" stroke-width="2.2"/>
+<line x1="808"  y1="22" x2="808"  y2="750" stroke="#2e7d32" stroke-width="2.2"/>
+<line x1="1185" y1="22" x2="1185" y2="750" stroke="#2e7d32" stroke-width="2.2"/>
+
+<!-- ══════════════ YELLOW U-PATH (ÁNGELES ENCARCELADOS) ══════════════ -->
+
+<!-- Left descending arm -->
+<rect x="330" y="399" width="66" height="208"
+      fill="url(#gYellowV)" stroke="#C9A000" stroke-width="2.5"/>
+<!-- Bottom horizontal tunnel -->
+<rect x="330" y="560" width="502" height="47"
+      fill="url(#gYellow)" stroke="#C9A000" stroke-width="2.5"/>
+<!-- Right ascending arm -->
+<rect x="832" y="352" width="66" height="255"
+      fill="url(#gYellowV)" stroke="#C9A000" stroke-width="2.5"/>
+<!-- Upward arrowhead on right arm -->
+<polygon points="865,328 832,358 898,358"
+         fill="#FFD700" stroke="#C9A000" stroke-width="2.5"/>
+
+<!-- Inner light sheen on yellow path -->
+<rect x="334" y="402" width="58" height="202" fill="rgba(255,255,255,0.14)"/>
+<rect x="334" y="563" width="494" height="41"  fill="rgba(255,255,255,0.14)"/>
+<rect x="836" y="355" width="58" height="249"  fill="rgba(255,255,255,0.14)"/>
+
+<!-- ══════════════ ANGELS / BIRDS ON THE PATH ══════════════ -->
+<!-- Left arm — 4 birds going down -->
+<use href="#bird" x="338" y="412"/>
+<use href="#bird" x="338" y="445"/>
+<use href="#bird" x="338" y="478"/>
+<use href="#bird" x="338" y="511"/>
+
+<!-- Bottom — 10 birds going right -->
+<use href="#bird" x="338" y="568"/>
+<use href="#bird" x="383" y="568"/>
+<use href="#bird" x="428" y="568"/>
+<use href="#bird" x="473" y="568"/>
+<use href="#bird" x="518" y="568"/>
+<use href="#bird" x="563" y="568"/>
+<use href="#bird" x="608" y="568"/>
+<use href="#bird" x="653" y="568"/>
+<use href="#bird" x="698" y="568"/>
+<use href="#bird" x="743" y="568"/>
+
+<!-- Right arm — 6 birds going up -->
+<use href="#bird" x="840" y="570"/>
+<use href="#bird" x="840" y="537"/>
+<use href="#bird" x="840" y="504"/>
+<use href="#bird" x="840" y="471"/>
+<use href="#bird" x="840" y="438"/>
+<use href="#bird" x="840" y="405"/>
+
+<!-- ══════════════ SUBEN LABEL (red box, right arm) ══════════════ -->
+<rect x="902" y="400" width="40" height="156" fill="#c62828" rx="4" filter="url(#fShadow)"/>
+<text transform="translate(922,480) rotate(-90)"
+      fill="white" font-size="13.5" font-weight="bold"
+      letter-spacing="3" text-anchor="middle">SUBEN</text>
+
+<!-- ══════════════ DESCIENDEN arrow (debajo del muñequito, va hacia abajo) ══════════════ -->
+<!-- Arrow body going down — empieza debajo del muñequito -->
+<line x1="865" y1="5" x2="865" y2="167" stroke="#2e7d32" stroke-width="2.5"/>
+<!-- Arrowhead pointing down -->
+<polygon points="865,172 855,155 875,155" fill="#2e7d32"/>
+<!-- Label vertical -->
+<text transform="translate(880,85) rotate(90)"
+      fill="#2e7d32" font-size="13" font-weight="bold" text-anchor="middle"
+      letter-spacing="1.5">Descienden</text>
+
+<!-- ══════════════ GOLD STARS ══════════════ -->
+<use href="#star5" x="807" y="192"/>
+<text transform="translate(832,100) rotate(-90)" fill="#c62828" font-size="13" font-weight="bold" text-anchor="middle">Estrella de Belén</text>
+<use href="#star5" x="1148" y="190"/>
+
+<!-- ══════════════ FIGURA (imagen de Jesús) ══════════════ -->
+<image href="data:image/png;base64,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" x="930" y="310" width="58" height="72"/>
+
+<!-- ══════════════ ABOVE-GROUND TEXT LABELS ══════════════ -->
+
+<!-- Verse list box top-left -->
+<rect x="8" y="8" width="258" height="162" fill="white" stroke="#c0c0c0"
+      stroke-width="1.5" rx="5" filter="url(#fShadow)"/>
+<text fill="#c62828" font-size="10.5" font-weight="600">
+  <tspan x="18" y="26">ISAÍAS 63:1-6</tspan>
+  <tspan x="18" dy="16">MATEO 12:37 POR TUS PALABRAS</tspan>
+  <tspan x="18" dy="16">APOL. 11:6 MULTIPLICAR LA VIS...</tspan>
+  <tspan x="18" dy="16">JUAN 19:26-27 NO VAN MI TIEMPO F...</tspan>
+  <tspan x="18" dy="16">JUAN 5:8</tspan>
+  <tspan x="18" dy="16">ISAÍAS 63:11</tspan>
+  <tspan x="18" dy="16">VAMOS SIGUI AMASA VUESTRAS</tspan>
+  <tspan x="18" dy="16">JUAN 4:33  |  1 PEDRO 13:1</tspan>
+</text>
+
+<!-- ADÁN label (vertical, red) — al inicio absoluto -->
+<text transform="translate(14,345) rotate(-90)"
+      fill="#c62828" font-size="13" font-weight="bold" text-anchor="middle">ADÁN</text>
+
+<!-- ABRAM label (vertical, red) -->
+<text transform="translate(424,330) rotate(-90)"
+      fill="#c62828" font-size="13" font-weight="bold" text-anchor="middle">ABRAM</text>
+
+<!-- Apophis label above right star -->
+<text transform="translate(1173,100) rotate(-90)" fill="#c62828" font-size="13" font-weight="bold" text-anchor="middle">Apophis</text>
+
+<!-- 4000 marker -->
+<text x="760" y="150" fill="#c62828" font-size="17" font-weight="bold" text-anchor="middle">4000</text>
+
+<!-- CAOS -->
+<text x="231" y="280" fill="#c62828" font-size="24" font-weight="800" text-anchor="middle"
+      letter-spacing="2">CAOS</text>
+
+<!-- HOMBRES / ÁNGELES -->
+<text x="220" y="418" fill="#2e7d32" font-size="12" font-weight="bold" text-anchor="middle">
+  HOMBRES / <tspan fill="#c62828" font-weight="800">ÁNGELES</tspan>
+</text>
+
+<!-- Arenas -->
+<text x="624" y="280" fill="#c62828" font-size="24" font-weight="800" text-anchor="middle">Arenas</text>
+<!-- Escritura (Obediencia) -->
+<text x="624" y="305" fill="#c62828" font-size="13" text-anchor="middle">Escritura (Obediencia)</text>
+
+<!-- ★ Estrellas ★ -->
+<text x="997" y="280" fill="#c62828" font-size="17" font-weight="bold" text-anchor="middle">★ Estrellas ★</text>
+<!-- Gracia -->
+<text x="997" y="305" fill="#c62828" font-size="15" font-style="italic" text-anchor="middle">Gracia</text>
+
+<!-- Bible refs top-right -->
+<text fill="#c62828" font-size="12" font-weight="bold">
+  <tspan x="930" y="200">Mateo 18:10-11</tspan>
+  <tspan x="930" dy="20">1 Pedro 3:19</tspan>
+  <tspan x="930" dy="20">Hebreos 13:1-2</tspan>
+</text>
+
+<!-- ══════════════ UNDERGROUND TEXT LABELS ══════════════ -->
+
+<!-- 2000 green — left (CAOS era) -->
+<text x="85" y="470" fill="#2e7d32" font-size="22" font-weight="bold">2000</text>
+
+<!-- 2000 green — center (Arenas era) -->
+<text x="618" y="470" fill="#2e7d32" font-size="22" font-weight="bold" text-anchor="middle">2000</text>
+
+<!-- 6000 green — right (Estrellas era) -->
+<text x="1080" y="440" fill="#2e7d32" font-size="22" font-weight="bold" text-anchor="middle">6000</text>
+
+<!-- JUAN 1:51 -->
+<text x="1080" y="470" fill="#c62828" font-size="13" font-weight="bold" text-anchor="middle">JUAN 1:51</text>
+
+<!-- ISAÍAS 13:3 — on the bottom of the U-path -->
+<text x="618" y="622" fill="#c62828" font-size="14" font-weight="bold"
+      text-anchor="middle" font-style="italic">ISAÍAS 13:3</text>
+
+<!-- Efesios 4:8 underground right -->
+<text x="1080" y="510" fill="#c62828" font-size="13" font-weight="bold" text-anchor="middle">Efesios 4:8</text>
+
+<!-- ══════════════ BOTTOM REFERENCE BOXES ══════════════ -->
+<!-- Left ref box -->
+<rect x="8" y="652" width="215" height="128" fill="white" stroke="#c0c0c0"
+      stroke-width="1.5" rx="5" filter="url(#fShadow)"/>
+<text font-size="11.5" fill="#c62828">
+  <tspan x="22" y="672">Génesis 13:16</tspan>
+  <tspan x="22" dy="20">Efesios 4:8</tspan>
+  <tspan x="22" dy="20">Hebreos 13:2</tspan>
+  <tspan x="22" dy="20">Isaías 13:3, 13:18</tspan>
+  <tspan x="22" dy="20">1 Pedro 3:19</tspan>
+</text>
+
+<!-- Center bottom refs -->
+<text fill="#c62828" font-size="13.5" font-weight="bold">
+  <tspan x="600" y="672" text-anchor="middle">Marcos 2:28</tspan>
+  <tspan x="600" y="705" text-anchor="middle">1 Pedro 12:1</tspan>
+</text>
+
+<!-- Right bottom ref -->
+<text x="980" y="672" fill="#c62828" font-size="13.5" font-weight="bold" text-anchor="middle">Efesios 4:8</text>
+
+<!-- ══════════════ BOTTOM BORDER LINE ══════════════ -->
+<line x1="0" y1="750" x2="1200" y2="750" stroke="#888" stroke-width="1" opacity="0.4"/>
+
+</svg>
+</div>
+</body>
+</html>

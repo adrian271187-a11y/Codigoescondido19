@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Los Dos Testigos — Fuego y Agua | Código Escondido 19</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cafe:#5c3010;
+    --cafe-claro:#f5ebe0;
+    --rojo:#cc1100;
+    --rojo2:#ff2200;
+    --naranja:#e05a00;
+    --naranja2:#ff7700;
+    --amarillo:#c47d00;
+    --amarillo2:#ffaa00;
+    --lila:#c89aee;
+    --lila2:#ead5ff;
+    --blanco:#fffaf4;
+    --texto:#2a1200;
+    --texto2:#5a3010;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--blanco);color:var(--texto);font-family:'Lato',sans-serif;overflow-x:hidden;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;justify-content:center;gap:clamp(.4rem,2vw,2rem);
+    padding:.75rem clamp(.5rem,2vw,2rem);
+    background:rgba(255,250,244,.97);
+    border-bottom:2px solid var(--naranja);
+    box-shadow:0 2px 16px rgba(180,80,0,.15);
+  }
+  nav a{
+    font-family:'Cinzel',serif;font-size:clamp(.48rem,1.5vw,.65rem);
+    letter-spacing:.08em;color:var(--cafe);text-decoration:none;
+    text-transform:uppercase;transition:color .3s;white-space:nowrap;font-weight:700;
+  }
+  nav a:hover{color:var(--rojo);}
+
+  /* HERO */
+  #hero{
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:6rem 2rem 4rem;
+    background:
+      radial-gradient(ellipse at 30% 50%,rgba(255,120,0,.12) 0%,transparent 60%),
+      radial-gradient(ellipse at 70% 50%,rgba(155,89,182,.1) 0%,transparent 60%),
+      linear-gradient(to bottom,#fff5e8,#ffecd4);
+    position:relative;overflow:hidden;
+  }
+  #hero::before{
+    content:'';position:absolute;inset:0;
+    background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c47d00' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .testigos-titulo{
+    font-family:'Cinzel',serif;
+    font-size:clamp(1.4rem,5.5vw,5rem);
+    font-weight:900;letter-spacing:.08em;
+    text-transform:uppercase;line-height:1.1;
+    margin-bottom:1rem;
+    white-space:nowrap;
+  }
+  .t-fuego{color:var(--rojo);text-shadow:0 2px 16px rgba(255,80,0,.25);}
+  .t-agua{color:var(--lila);text-shadow:0 2px 16px rgba(155,89,182,.25);}
+  .t-sep{color:var(--amarillo2);margin:0 .5rem;}
+
+  .apocalipsis-box{
+    background:rgba(180,80,0,.07);
+    border-left:4px solid var(--naranja2);
+    border-radius:4px;padding:1.5rem 2rem;max-width:750px;
+    font-style:italic;font-size:clamp(.9rem,1.8vw,1.1rem);
+    line-height:1.9;color:var(--texto);
+    margin-bottom:1rem;text-align:left;
+  }
+  .apocalipsis-ref{
+    font-family:'Cinzel',serif;font-size:.85rem;
+    letter-spacing:.1em;color:var(--amarillo);
+    text-align:center;margin-bottom:3rem;font-weight:700;
+  }
+
+  /* SECCIÓN */
+  section.bloque{padding:5rem 2rem;position:relative;z-index:1;}
+  .sec-titulo{
+    font-family:'Cinzel',serif;font-size:clamp(1.4rem,4vw,2.5rem);
+    font-weight:700;letter-spacing:.1em;text-align:center;
+    text-transform:uppercase;margin-bottom:.5rem;
+    color:var(--cafe);
+  }
+  .sec-linea{width:80px;height:3px;margin:0 auto 3rem;border-radius:2px;}
+  .linea-fuego{background:linear-gradient(to right,var(--rojo),var(--naranja2));}
+  .linea-lila{background:linear-gradient(to right,#c89aee,#ead5ff);}
+  .linea-dual{background:linear-gradient(to right,var(--naranja),var(--lila));}
+  .linea-oro{background:linear-gradient(to right,var(--amarillo),var(--naranja2));}
+
+  /* CARDS */
+  .testigos-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:2rem;
+    max-width:1100px;margin:0 auto;
+  }
+  @media(max-width:700px){.testigos-grid{grid-template-columns:1fr;}}
+
+  .testigo-card{
+    border-radius:8px;padding:2.5rem 2rem;text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .card-fuego{
+    background:linear-gradient(135deg,#fff0e0,#ffe0c0);
+    border:2px solid rgba(220,80,0,.3);
+    box-shadow:0 4px 24px rgba(220,80,0,.12);
+  }
+  .card-lila{
+    background:linear-gradient(135deg,#f5eeff,#ead5ff);
+    border:2px solid rgba(123,63,160,.3);
+    box-shadow:0 4px 24px rgba(123,63,160,.12);
+  }
+  .testigo-icono{font-size:4rem;margin-bottom:1rem;display:block;}
+  .testigo-nombre{
+    font-family:'Cinzel',serif;font-size:1.8rem;font-weight:900;
+    letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem;
+  }
+  .nombre-fuego{color:var(--rojo);}
+  .nombre-lila{color:var(--lila);}
+  .testigo-desc{font-size:.95rem;color:var(--texto2);line-height:1.8;margin-bottom:1.5rem;}
+  .testigo-vers{
+    font-style:italic;font-size:.85rem;
+    color:var(--cafe);border-top:1px solid rgba(92,48,16,.15);
+    padding-top:1rem;line-height:1.6;
+  }
+
+  /* VIDEO */
+  .video-wrap{
+    max-width:900px;margin:0 auto;
+    position:relative;border-radius:8px;overflow:hidden;
+    border:2px solid var(--naranja);
+    box-shadow:0 8px 40px rgba(180,80,0,.2);
+  }
+  .video-wrap iframe{width:100%;aspect-ratio:16/9;border:none;display:block;}
+
+  /* GRÁFICAS */
+  .graficas-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;
+    max-width:1100px;margin:0 auto;
+  }
+  @media(max-width:800px){.graficas-grid{grid-template-columns:1fr;}}
+  .grafica-box{
+    background:#fff;border-radius:8px;
+    padding:2rem;border:2px solid rgba(180,80,0,.15);
+    box-shadow:0 2px 16px rgba(92,48,16,.08);
+  }
+  .grafica-titulo{
+    font-family:'Cinzel',serif;font-size:1rem;
+    letter-spacing:.08em;text-transform:uppercase;
+    text-align:center;margin-bottom:1.5rem;color:var(--cafe);
+  }
+  .gt-fuego{color:var(--rojo);}
+  .gt-lila{color:var(--lila);}
+
+  .barras{display:flex;flex-direction:column;gap:.6rem;}
+  .barra-row{display:flex;align-items:center;gap:.8rem;}
+  .barra-label{font-size:.8rem;color:var(--texto2);width:36px;text-align:right;flex-shrink:0;font-weight:700;}
+  .barra-track{flex:1;height:28px;background:rgba(92,48,16,.08);border-radius:3px;overflow:hidden;}
+  .barra-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding:0 8px;
+    font-size:.75rem;font-weight:700;color:#fff;white-space:nowrap;}
+  .barra-fuego{background:linear-gradient(to right,var(--rojo),var(--naranja2));}
+  .barra-lila{background:linear-gradient(to right,#c89aee,#ead5ff);color:#5a1a00;}
+  .barra-nota{font-size:.7rem;color:rgba(92,48,16,.4);text-align:right;margin-top:.5rem;}
+
+  /* EVENTOS */
+  .eventos-lista{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:1.2rem;}
+  .evento{
+    display:grid;grid-template-columns:60px 1fr;gap:1rem;
+    background:#fff;border-radius:6px;
+    padding:1.2rem 1.5rem;border-left:4px solid;align-items:start;
+    box-shadow:0 2px 12px rgba(92,48,16,.07);
+  }
+  .evento-fuego{border-color:var(--naranja);}
+  .evento-lila{border-color:var(--lila);}
+  .evento-año{
+    font-family:'Cinzel',serif;font-size:1.1rem;font-weight:700;
+    text-align:center;line-height:1;padding-top:.2rem;
+    color:var(--cafe);
+  }
+  .año-fuego{color:var(--rojo);}
+  .año-lila{color:var(--lila);}
+  .evento-titulo{font-weight:700;font-size:.95rem;margin-bottom:.3rem;color:var(--cafe);}
+  .evento-desc{font-size:.85rem;color:var(--texto2);line-height:1.6;}
+  .evento-fuente{display:inline-flex;align-items:center;gap:.35rem;margin-top:.6rem;font-size:.68rem;font-weight:700;letter-spacing:.06em;padding:.22rem .65rem;text-decoration:none;opacity:.85;transition:opacity .2s;border-radius:2px;}
+  .evento-fuente:hover{opacity:1;text-decoration:underline;}
+  .fuente-fuego{background:#fff0e0;color:#7a2800;border:1px solid #cc6600;}
+  .fuente-lila{background:#f5eeff;color:#5a1a00;border:1px solid #c89aee;}
+
+  /* STATS */
+  .stats-row{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:1.5rem;max-width:1100px;margin:0 auto 4rem;
+  }
+  .stat-box{text-align:center;padding:2rem 1rem;border-radius:8px;}
+  .stat-fuego{background:linear-gradient(135deg,#fff0e0,#ffe4c4);border:2px solid rgba(220,80,0,.2);}
+  .stat-lila{background:linear-gradient(135deg,#f8eeff,#ead5ff);border:2px solid rgba(123,63,160,.2);}
+  .stat-num{
+    font-family:'Cinzel',serif;font-size:2.5rem;font-weight:900;
+    line-height:1;margin-bottom:.4rem;
+  }
+  .num-fuego{color:var(--rojo);}
+  .num-lila{color:var(--lila);}
+  .stat-desc{font-size:.85rem;color:var(--texto2);line-height:1.5;}
+
+  /* CIERRE */
+  .cierre-box{
+    background:linear-gradient(135deg,#fff5e0,#fff0d4);
+    border:2px solid var(--naranja);
+    border-radius:8px;max-width:750px;margin:0 auto;
+    padding:3rem 2.5rem;text-align:center;
+    box-shadow:0 8px 40px rgba(180,80,0,.15);
+  }
+
+  /* FOOTER */
+  footer{
+    text-align:center;padding:3rem 2rem;
+    background:#f5ebe0;
+    font-size:.8rem;color:var(--texto2);
+    border-top:2px solid rgba(180,80,0,.15);
+  }
+  footer a{color:var(--cafe);text-decoration:none;font-weight:700;}
+  footer a:hover{color:var(--rojo);}
+
+  @keyframes pulso-fuego{
+    0%,100%{text-shadow:0 2px 16px rgba(255,80,0,.2);}
+    50%{text-shadow:0 2px 32px rgba(255,120,0,.5),0 0 60px rgba(255,80,0,.15);}
+  }
+  @keyframes pulso-lila{
+    0%,100%{text-shadow:0 2px 16px rgba(155,89,182,.2);}
+    50%{text-shadow:0 2px 32px rgba(168,85,200,.5),0 0 60px rgba(155,89,182,.15);}
+  }
+  .t-fuego{animation:pulso-fuego 3s ease-in-out infinite;}
+  .t-agua{animation:pulso-lila 3s ease-in-out infinite 1.5s;}
+
+  /* BG secciones alternadas */
+  .bg-crema{background:#fff9f0;}
+  .bg-blanco{background:#fffaf4;}
+  .bg-suave{background:linear-gradient(to bottom,#fff9f0,#fff5e8);}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">🏠 Inicio</a>
+  <a href="#testigos">Los Testigos</a>
+  <a href="#fuego">Fuego</a>
+  <a href="#agua">Agua</a>
+  <a href="#eventos">Eventos</a>
+  <a href="apophis.html">☄️ Apophis</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p style="font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.2em;color:var(--amarillo);text-transform:uppercase;margin-bottom:1.5rem;font-weight:700;">Apocalipsis 11 · Señales de los Tiempos</p>
+  <h1 class="testigos-titulo">
+    <span class="t-fuego">🔥 FUEGO</span>
+    <span class="t-sep">&amp;</span>
+    <span class="t-agua"><svg width="1em" height="1em" viewBox="0 0 48 48" fill="none" style="vertical-align:middle;margin-right:.3em"><path d="M24 6C24 6 10 22 10 31c0 8.3 6.3 14 14 14s14-5.7 14-14C38 22 24 6 24 6Z" fill="#d8a8ff"/><path d="M24 14C24 14 15 26 15 31c0 5 4 8 8 8" stroke="#e0c0ff" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/></svg> AGUA</span>
+  </h1>
+  <h2 style="font-family:'Cinzel',serif;font-size:clamp(.9rem,2vw,1.2rem);letter-spacing:.2em;color:var(--cafe);text-transform:uppercase;margin-bottom:2rem;">Los Dos Testigos</h2>
+
+  <div class="apocalipsis-box">
+    «Estos tienen poder para cerrar el cielo, a fin de que no llueva en los días de su profecía;
+    y tienen poder sobre las aguas para convertirlas en sangre, y para herir la tierra con toda plaga,
+    cuantas veces quieran.»
+  </div>
+  <p class="apocalipsis-ref">— APOCALIPSIS 11 : 6</p>
+
+  <div class="apocalipsis-box">
+    «Y si alguno quiere dañarlos, sale fuego de la boca de ellos,
+    y devora a sus enemigos; y si alguno quiere hacerles daño,
+    debe morir él de la misma manera.»
+  </div>
+  <p class="apocalipsis-ref">— APOCALIPSIS 11 : 5</p>
+
+  <div class="apocalipsis-box" style="border-left-color:var(--lila);margin-top:1.5rem;text-align:left;max-width:680px;margin-left:auto;margin-right:auto;">
+    <p style="margin:0 0 .7rem;"><span style="color:var(--lila);font-weight:700;font-size:.75rem;">7</span> &nbsp;«Porque tres son los que dan testimonio en el cielo: el Padre, el Verbo y el Espíritu Santo; y estos tres son uno.</p>
+    <p style="margin:0 0 .7rem;"><span style="color:var(--lila);font-weight:700;font-size:.75rem;">8</span> &nbsp;Y tres son los que dan testimonio en la tierra: el Espíritu, el agua y la sangre; y estos tres concuerdan.</p>
+    <p style="margin:0 0 .7rem;"><span style="color:var(--lila);font-weight:700;font-size:.75rem;">9</span> &nbsp;Si recibimos el testimonio de los hombres, mayor es el testimonio de Dios; porque este es el testimonio con que Dios ha testificado acerca de su Hijo.</p>
+    <p style="margin:0 0 .7rem;"><span style="color:var(--lila);font-weight:700;font-size:.75rem;">10</span> &nbsp;El que cree en el Hijo de Dios, tiene el testimonio en sí mismo; el que no cree a Dios, le ha hecho mentiroso, porque no ha creído en el testimonio que Dios ha dado acerca de su Hijo.</p>
+    <p style="margin:0 0 .7rem;"><span style="color:var(--lila);font-weight:700;font-size:.75rem;">11</span> &nbsp;Y este es el testimonio: que Dios nos ha dado vida eterna; y esta vida está en su Hijo.</p>
+    <p style="margin:0;"><span style="color:var(--lila);font-weight:700;font-size:.75rem;">12</span> &nbsp;El que tiene al Hijo, tiene la vida; el que no tiene al Hijo de Dios no tiene la vida.»</p>
+  </div>
+  <p class="apocalipsis-ref" style="color:var(--lila);">— 1 JUAN 5 : 7 – 12</p>
+
+  <div class="apocalipsis-box" style="border-left-color:var(--rojo);margin-top:1.5rem;text-align:left;max-width:680px;margin-left:auto;margin-right:auto;">
+    <p style="margin:0;"><span style="color:var(--rojo);font-weight:700;font-size:.75rem;">3</span> &nbsp;«Y daré a mis dos testigos que profeticen por mil doscientos sesenta días, vestidos de cilicio.»</p>
+  </div>
+  <p class="apocalipsis-ref" style="color:var(--rojo);">— APOCALIPSIS 11 : 3</p>
+</section>
+
+<!-- LOS DOS TESTIGOS -->
+<section id="testigos" class="bloque bg-crema">
+  <h2 class="sec-titulo">Los Dos Testigos Ya Están Actuando</h2>
+  <div class="sec-linea linea-dual"></div>
+
+  <div class="testigos-grid">
+    <div class="testigo-card card-fuego">
+      <span class="testigo-icono">🔥</span>
+      <h3 class="testigo-nombre nombre-fuego">El Testigo del Fuego</h3>
+      <p class="testigo-desc">
+        Se le ha dado poder sobre el fuego de la tierra. Incendios forestales que devoran millones de hectáreas,
+        volcanes en erupción, sequías extremas — el fuego atormentando a los moradores de la tierra
+        con una intensidad nunca antes vista en la historia registrada.
+      </p>
+      <p class="testigo-vers">
+        «Sale fuego de la boca de ellos, y devora a sus enemigos»
+        <br/>— Apocalipsis 11:5
+      </p>
+    </div>
+
+    <div class="testigo-card card-lila">
+      <span class="testigo-icono"><svg width="64" height="64" viewBox="0 0 48 48" fill="none"><path d="M4 28 Q12 16 24 28 Q36 40 44 28" stroke="#d8a8ff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M4 38 Q12 26 24 38 Q36 50 44 38" stroke="#e0c0ff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M4 18 Q12 6 24 18 Q36 30 44 18" stroke="#c89aee" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></svg></span>
+      <h3 class="testigo-nombre nombre-lila">El Testigo del Agua</h3>
+      <p class="testigo-desc">
+        Se le ha dado poder sobre las aguas. Inundaciones históricas en Nepal, Tibet, Pakistán, Europa,
+        Libia — desplazando decenas de millones de personas cada año. Las aguas se vuelven
+        instrumento de juicio sobre la tierra.
+      </p>
+      <p class="testigo-vers">
+        «Tienen poder sobre las aguas... y para herir la tierra con toda plaga»
+        <br/>— Apocalipsis 11:6
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="bloque bg-blanco" style="padding-top:3rem;">
+  <h2 class="sec-titulo">Explicación — Código Escondido 19</h2>
+  <div class="sec-linea linea-oro"></div>
+  <div class="video-wrap">
+    <iframe src="https://www.youtube.com/embed/47nu7dR5HpA"
+      title="Los Dos Testigos — Código Escondido 19"
+      allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"
+      allowfullscreen></iframe>
+  </div>
+</section>
+
+<!-- ESTADÍSTICAS -->
+<section class="bloque bg-crema">
+  <h2 class="sec-titulo">Números que Hablan</h2>
+  <div class="sec-linea linea-dual"></div>
+
+  <div class="stats-row">
+    <div class="stat-box stat-fuego">
+      <div class="stat-num num-fuego">150M</div>
+      <div class="stat-desc">hectáreas quemadas solo en<br/>ene–abr 2026 · <span style="color:var(--rojo);font-size:.75rem;font-weight:700;">récord histórico</span></div>
+    </div>
+    <div class="stat-box stat-fuego">
+      <div class="stat-num num-fuego">13.5M</div>
+      <div class="stat-desc">hectáreas de bosque quemadas en 2024<br/>anterior récord mundial</div>
+    </div>
+    <div class="stat-box stat-lila">
+      <div class="stat-num num-lila">90M+</div>
+      <div class="stat-desc">personas desplazadas por desastres<br/><span style="color:var(--lila);font-size:.75rem;font-weight:700;">récord mundial 2026 — ACNUR</span></div>
+    </div>
+    <div class="stat-box stat-lila">
+      <div class="stat-num num-lila">62M</div>
+      <div class="stat-desc">movimientos de desplazamiento<br/>registrados en 2025 — IDMC</div>
+    </div>
+  </div>
+
+  <div class="graficas-grid">
+    <!-- FUEGO -->
+    <div id="fuego" class="grafica-box">
+      <h3 class="grafica-titulo"><span class="gt-fuego">🔥 Incendios Forestales Globales</span><br/><span style="font-size:.75rem;color:var(--texto2);font-family:'Lato',sans-serif;letter-spacing:0;text-transform:none;font-style:italic;">Millones de hectáreas de bosque quemadas</span></h3>
+      <div class="barras">
+        <div class="barra-row"><span class="barra-label">2019</span><div class="barra-track"><div class="barra-fill barra-fuego" style="width:35%">5.3 Mha</div></div></div>
+        <div class="barra-row"><span class="barra-label">2020</span><div class="barra-track"><div class="barra-fill barra-fuego" style="width:47%">7.1 Mha</div></div></div>
+        <div class="barra-row"><span class="barra-label">2021</span><div class="barra-track"><div class="barra-fill barra-fuego" style="width:50%">7.6 Mha</div></div></div>
+        <div class="barra-row"><span class="barra-label">2022</span><div class="barra-track"><div class="barra-fill barra-fuego" style="width:43%">6.4 Mha</div></div></div>
+        <div class="barra-row"><span class="barra-label">2023</span><div class="barra-track"><div class="barra-fill barra-fuego" style="width:79%">11.9 Mha</div></div></div>
+        <div class="barra-row"><span class="barra-label">2024</span><div class="barra-track"><div class="barra-fill barra-fuego" style="width:90%">13.5 Mha ⚠</div></div></div>
+        <div class="barra-row"><span class="barra-label">2025</span><div class="barra-track"><div class="barra-fill barra-fuego" style="width:67%">10 Mha</div></div></div>
+        <div class="barra-row"><span class="barra-label">2026</span><div class="barra-track"><div class="barra-fill barra-fuego" style="width:100%">+15 Mha 🔴 récord</div></div></div>
+      </div>
+      <p class="barra-nota">Fuente: World Resources Institute / GWIS / World Weather Attribution</p>
+    </div>
+
+    <!-- AGUA -->
+    <div id="agua" class="grafica-box">
+      <h3 class="grafica-titulo"><span class="gt-lila"><svg width="22" height="22" viewBox="0 0 48 48" fill="none"><path d="M4 28 Q12 16 24 28 Q36 40 44 28" stroke="#d8a8ff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M4 38 Q12 26 24 38 Q36 50 44 38" stroke="#e0c0ff" stroke-width="5" fill="none" stroke-linecap="round"/></svg> Inundaciones — Desplazados</span><br/><span style="font-size:.75rem;color:var(--texto2);font-family:'Lato',sans-serif;letter-spacing:0;text-transform:none;font-style:italic;">Millones de personas afectadas por año</span></h3>
+      <div class="barras">
+        <div class="barra-row"><span class="barra-label">2019</span><div class="barra-track"><div class="barra-fill barra-lila" style="width:28%">24.9M</div></div></div>
+        <div class="barra-row"><span class="barra-label">2020</span><div class="barra-track"><div class="barra-fill barra-lila" style="width:8%">7M</div></div></div>
+        <div class="barra-row"><span class="barra-label">2021</span><div class="barra-track"><div class="barra-fill barra-lila" style="width:26%">23.7M</div></div></div>
+        <div class="barra-row"><span class="barra-label">2022</span><div class="barra-track"><div class="barra-fill barra-lila" style="width:36%">32M</div></div></div>
+        <div class="barra-row"><span class="barra-label">2023</span><div class="barra-track"><div class="barra-fill barra-lila" style="width:29%">26M</div></div></div>
+        <div class="barra-row"><span class="barra-label">2024</span><div class="barra-track"><div class="barra-fill barra-lila" style="width:56%">+50M</div></div></div>
+        <div class="barra-row"><span class="barra-label">2025</span><div class="barra-track"><div class="barra-fill barra-lila" style="width:69%">62M ⚠</div></div></div>
+        <div class="barra-row"><span class="barra-label">2026</span><div class="barra-track"><div class="barra-fill barra-lila" style="width:100%">90M+ 🔴 récord</div></div></div>
+      </div>
+      <p class="barra-nota">Fuente: IDMC / ACNUR / OIM — Nov 2026</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN VOLCANES/TERREMOTOS -->
+<section class="bloque bg-crema">
+  <h2 class="sec-titulo">Fuego Desde las Entrañas</h2>
+  <p style="text-align:center;font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.12em;color:var(--amarillo);font-weight:700;margin-top:-.5rem;margin-bottom:.5rem;">VOLCANES Y TERREMOTOS 2025–2026</p>
+  <div class="sec-linea linea-fuego"></div>
+
+  <div class="apocalipsis-box" style="max-width:750px;margin:0 auto 2.5rem;border-left-color:var(--rojo);">
+    «Y si alguno quiere dañarlos, sale fuego de la boca de ellos, y devora a sus enemigos»
+    <br/><span style="font-size:.8rem;font-style:normal;color:var(--amarillo);font-weight:700;">— Apocalipsis 11:5</span>
+  </div>
+
+  <div class="stats-row" style="margin-bottom:2.5rem;">
+    <div class="stat-box stat-fuego">
+      <div class="stat-num num-fuego">906</div>
+      <div class="stat-desc">terremotos M5.0+ registrados<br/>solo en el primer semestre de 2026</div>
+    </div>
+    <div class="stat-box stat-fuego">
+      <div class="stat-num num-fuego">50</div>
+      <div class="stat-desc">volcanes en erupción<br/>simultáneamente en 2026 — USGS</div>
+    </div>
+    <div class="stat-box stat-fuego">
+      <div class="stat-num num-fuego">500</div>
+      <div class="stat-desc">años dormido estaba el volcán<br/>Krasheninnikov antes de despertar en 2025</div>
+    </div>
+  </div>
+
+  <div class="eventos-lista">
+
+    <div class="evento evento-fuego">
+      <div class="evento-año año-fuego">2025<div style="font-size:1.3rem">🌋</div></div>
+      <div>
+        <div class="evento-titulo">Kamchatka M8.8 — Despertó Volcán Dormido 500 Años</div>
+        <div class="evento-desc">El 30 de julio de 2025, un megaterremoto de magnitud 8.8 sacudió la Península de Kamchatka, Rusia. Pocos días después, el volcán Krasheninnikov entró en erupción por primera vez en aproximadamente 500 años. Investigadores de la Universidad de Exeter confirmaron la conexión: el sismo alteró el sistema volcánico en lo que llaman un "estado crítico oculto".</div>
+        <a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000pg3h/executive" target="_blank" rel="noopener" class="evento-fuente fuente-fuego">📡 USGS — Earthquake Hazards Program</a>
+      </div>
+    </div>
+
+    <div class="evento evento-fuego">
+      <div class="evento-año año-fuego">2026<div style="font-size:1.3rem">🌋</div></div>
+      <div>
+        <div class="evento-titulo">Campi Flegrei — El Sismo Más Fuerte en 40 Años</div>
+        <div class="evento-desc">El 31 de julio de 2026, una caldera volcánica bajo la ciudad de Pozzuoli (Nápoles) registró un sismo de magnitud 4.7 — el más fuerte en aproximadamente 40 años. El suelo sigue elevándose (bradísismo) y los sismos se intensifican. Edificios dañados, 21 heridos. Millones de personas viven sobre esta caldera activa.</div>
+        <a href="https://www.ingv.it/it/campi-flegrei" target="_blank" rel="noopener" class="evento-fuente fuente-fuego">📡 INGV — Istituto Nazionale di Geofisica e Vulcanologia</a>
+      </div>
+    </div>
+
+    <div class="evento evento-fuego">
+      <div class="evento-año año-fuego">2026<div style="font-size:1.3rem">🔥</div></div>
+      <div>
+        <div class="evento-titulo">Volcán de Fuego, Guatemala — 50 Horas de Furia</div>
+        <div class="evento-desc">En agosto de 2026 el Volcán de Fuego registró una nueva fase eruptiva de 50 horas continuas, con flujos piroclásticos, caída de ceniza y acumulación de materiales volcánicos. Comunidades evacuadas en los alrededores.</div>
+        <a href="https://insivumeh.gob.gt/" target="_blank" rel="noopener" class="evento-fuente fuente-fuego">📡 INSIVUMEH — Instituto Nacional de Sismología y Vulcanología de Guatemala</a>
+      </div>
+    </div>
+
+    <div class="evento evento-fuego">
+      <div class="evento-año año-fuego">2026<div style="font-size:1.3rem">🌋</div></div>
+      <div>
+        <div class="evento-titulo">Indonesia — Krakatoa en Erupción + Terremoto M7.7</div>
+        <div class="evento-desc">El volcán Ibu (Halmahera) erupcionó con una columna de ceniza de 5 km. Horas después, un terremoto de magnitud 7.7 sacudió la isla de Flores activando alertas de tsunami. El Krakatoa también registró actividad eruptiva en 2026.</div>
+        <a href="https://magma.esdm.go.id/" target="_blank" rel="noopener" class="evento-fuente fuente-fuego">📡 MAGMA Indonesia — PVMBG Badan Geologi</a>
+      </div>
+    </div>
+
+    <div class="evento evento-fuego">
+      <div class="evento-año año-fuego">2025<div style="font-size:1.3rem">🌋</div></div>
+      <div>
+        <div class="evento-titulo">Myanmar — Terremoto M7.7 · 5,456 Muertos</div>
+        <div class="evento-desc">El 28 de marzo de 2025, el terremoto más mortal del año sacudió la región de Sagaing en Myanmar. 5,456 muertos confirmados. El más letal registrado en ese país en décadas.</div>
+        <a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000n9h1/executive" target="_blank" rel="noopener" class="evento-fuente fuente-fuego">📡 USGS — Earthquake Hazards Program</a>
+      </div>
+    </div>
+
+    <div class="evento evento-fuego">
+      <div class="evento-año año-fuego">2025<div style="font-size:1.3rem">🌋</div></div>
+      <div>
+        <div class="evento-titulo">Tíbet — Terremoto M7.1 · Cientos de Muertos</div>
+        <div class="evento-desc">El 7 de enero de 2025 un terremoto de magnitud 7.1 destruyó comunidades enteras en el Tíbet, China. Entre 126 y 400 muertos. Miles de personas evacuadas en pleno invierno.</div>
+        <a href="https://earthquake.usgs.gov/earthquakes/eventpage/us7000n647/executive" target="_blank" rel="noopener" class="evento-fuente fuente-fuego">📡 USGS — Earthquake Hazards Program</a>
+      </div>
+    </div>
+
+    <div class="evento evento-fuego">
+      <div class="evento-año año-fuego">2025<div style="font-size:1.3rem">🌋</div></div>
+      <div>
+        <div class="evento-titulo">Galápagos — Enjambre Sísmico en Volcán La Cumbre</div>
+        <div class="evento-desc">El 17 de noviembre de 2025 comenzó un enjambre de sismos en el volcán Fernandina (La Cumbre) en las Islas Galápagos. Los datos mostraron una importante deformación del volcán, señal de movimiento de magma en su interior.</div>
+        <a href="https://www.igepn.edu.ec/" target="_blank" rel="noopener" class="evento-fuente fuente-fuego">📡 IGEPN — Instituto Geofísico, Escuela Politécnica Nacional Ecuador</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EVENTOS -->
+<section id="eventos" class="bloque bg-blanco">
+  <h2 class="sec-titulo">Eventos Recientes</h2>
+  <div class="sec-linea linea-dual"></div>
+
+  <div class="eventos-lista">
+
+    <div class="evento evento-fuego">
+      <div class="evento-año año-fuego">2026<div style="font-size:1.3rem">🔥</div></div>
+      <div><div class="evento-titulo">Incendios Globales — Nuevo Récord Absoluto</div>
+      <div class="evento-desc">Más de 150 millones de hectáreas quemadas solo entre enero y abril de 2026 — el mayor registro en la historia. África concentra el 55% del total. Congo, Australia y Angola lideran las pérdidas.</div>
+      <a href="https://gwis.jrc.ec.europa.eu/" target="_blank" rel="noopener" class="evento-fuente fuente-fuego">📡 GWIS — Global Wildfire Information System (Copernicus/JRC)</a></div>
+    </div>
+
+    <div class="evento evento-lila">
+      <div class="evento-año año-lila">2026<div style="font-size:1.3rem"><svg width="22" height="22" viewBox="0 0 48 48" fill="none"><path d="M4 28 Q12 16 24 28 Q36 40 44 28" stroke="#d8a8ff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M4 38 Q12 26 24 38 Q36 50 44 38" stroke="#e0c0ff" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div></div>
+      <div><div class="evento-titulo">Nepal–Tíbet — Colapso Glaciar y Avalancha</div>
+      <div class="evento-desc">El 26 de agosto de 2026 una inundación súbita provocada por el colapso de un glaciar golpeó la frontera entre Nepal y el Tíbet. Decenas de muertos y cientos de desaparecidos.</div>
+      <a href="https://reliefweb.int/disasters" target="_blank" rel="noopener" class="evento-fuente fuente-lila">📡 ReliefWeb — OCHA Disaster Reports</a></div>
+    </div>
+
+    <div class="evento evento-lila">
+      <div class="evento-año año-lila">2026<div style="font-size:1.3rem"><svg width="22" height="22" viewBox="0 0 48 48" fill="none"><path d="M4 28 Q12 16 24 28 Q36 40 44 28" stroke="#d8a8ff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M4 38 Q12 26 24 38 Q36 50 44 38" stroke="#e0c0ff" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div></div>
+      <div><div class="evento-titulo">Bangladesh — Inundaciones Cox's Bazar</div>
+      <div class="evento-desc">Las lluvias monzónicas de julio de 2026 afectaron a más de 52,000 refugiados en Cox's Bazar. Marruecos, Afganistán (92K afectados) y Malawi (160K) también sufrieron inundaciones severas.</div>
+      <a href="https://www.unhcr.org/emergencies/bangladesh-emergency" target="_blank" rel="noopener" class="evento-fuente fuente-lila">📡 UNHCR — Agencia de la ONU para los Refugiados</a></div>
+    </div>
+
+    <div class="evento evento-fuego">
+      <div class="evento-año año-fuego">2025<div style="font-size:1.3rem">🔥</div></div>
+      <div><div class="evento-titulo">Corea del Sur — Incendio Más Mortal de su Historia</div>
+      <div class="evento-desc">32 muertos, más de 37,000 personas desplazadas. El mayor brote de incendios forestales registrado en la historia del país. Pérdidas en infraestructura sin precedentes.</div>
+      <a href="https://www.bbc.com/news/articles/cy4dellklrro" target="_blank" rel="noopener" class="evento-fuente fuente-fuego">📡 BBC News — South Korea Wildfire Report</a></div>
+    </div>
+
+    <div class="evento evento-lila">
+      <div class="evento-año año-lila">2025<div style="font-size:1.3rem"><svg width="22" height="22" viewBox="0 0 48 48" fill="none"><path d="M4 28 Q12 16 24 28 Q36 40 44 28" stroke="#d8a8ff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M4 38 Q12 26 24 38 Q36 50 44 38" stroke="#e0c0ff" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div></div>
+      <div><div class="evento-titulo">Sudeste Asiático — Inundaciones y Deslizamientos</div>
+      <div class="evento-desc">Una cadena de inundaciones y deslizamientos masivos devastó Indonesia, Malasia, Tailandia, Vietnam y Filipinas entre septiembre y diciembre de 2025. Considerado uno de los desastres más mortales de la región en años.</div>
+      <a href="https://www.unocha.org/asia-and-pacific" target="_blank" rel="noopener" class="evento-fuente fuente-lila">📡 UN OCHA — Oficina de Coordinación de Asuntos Humanitarios</a></div>
+    </div>
+
+    <div class="evento evento-fuego">
+      <div class="evento-año año-fuego">2025<div style="font-size:1.3rem">🔥</div></div>
+      <div><div class="evento-titulo">Francia — Mayor Incendio Desde 1949</div>
+      <div class="evento-desc">El incendio de Corbières-Massif quemó 17,000 hectáreas en Aude — el mayor incendio en Francia en más de 75 años. El Reino Unido registró su primer "megaincendio" histórico en Escocia.</div>
+      <a href="https://emergency.copernicus.eu/mapping/list-of-components/EMSR633" target="_blank" rel="noopener" class="evento-fuente fuente-fuego">📡 Copernicus EMS — European Emergency Management Service</a></div>
+    </div>
+
+    <div class="evento evento-fuego">
+      <div class="evento-año año-fuego">2024<div style="font-size:1.3rem">🔥</div></div>
+      <div><div class="evento-titulo">Incendios Globales — Récord Anterior</div>
+      <div class="evento-desc">13.5 millones de hectáreas de bosque quemadas — el peor año registrado hasta entonces. Canadá, Rusia, Brasil, California y Australia entre los más afectados.</div>
+      <a href="https://gwis.jrc.ec.europa.eu/" target="_blank" rel="noopener" class="evento-fuente fuente-fuego">📡 GWIS — Global Wildfire Information System (Copernicus/JRC)</a></div>
+    </div>
+
+    <div class="evento evento-lila">
+      <div class="evento-año año-lila">2024<div style="font-size:1.3rem"><svg width="22" height="22" viewBox="0 0 48 48" fill="none"><path d="M4 28 Q12 16 24 28 Q36 40 44 28" stroke="#d8a8ff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M4 38 Q12 26 24 38 Q36 50 44 38" stroke="#e0c0ff" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div></div>
+      <div><div class="evento-titulo">Inundaciones — Nepal, Tibet, Bangladesh</div>
+      <div class="evento-desc">Lluvias históricas en el Himalaya destruyeron aldeas enteras. Bangladesh sufrió las peores inundaciones en décadas con millones de desplazados.</div>
+      <a href="https://reliefweb.int/disasters" target="_blank" rel="noopener" class="evento-fuente fuente-lila">📡 ReliefWeb — OCHA Disaster Reports</a></div>
+    </div>
+
+    <div class="evento evento-fuego">
+      <div class="evento-año año-fuego">2023<div style="font-size:1.3rem">🔥</div></div>
+      <div><div class="evento-titulo">Canadá — 18 Millones de Hectáreas</div>
+      <div class="evento-desc">La temporada de incendios más devastadora en la historia de Canadá. Más de 6 veces el promedio histórico del país. El humo cubrió ciudades de EE.UU. y Europa.</div>
+      <a href="https://ciffc.ca/statistics" target="_blank" rel="noopener" class="evento-fuente fuente-fuego">📡 CIFFC — Canadian Interagency Forest Fire Centre</a></div>
+    </div>
+
+    <div class="evento evento-lila">
+      <div class="evento-año año-lila">2023<div style="font-size:1.3rem"><svg width="22" height="22" viewBox="0 0 48 48" fill="none"><path d="M4 28 Q12 16 24 28 Q36 40 44 28" stroke="#d8a8ff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M4 38 Q12 26 24 38 Q36 50 44 38" stroke="#e0c0ff" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div></div>
+      <div><div class="evento-titulo">Libia — 11,000 Muertos en Una Noche</div>
+      <div class="evento-desc">Las inundaciones del ciclón Daniel destruyeron dos represas en Derna. Miles de personas arrastradas al mar en horas. Una de las mayores catástrofes del siglo.</div>
+      <a href="https://www.unocha.org/libya" target="_blank" rel="noopener" class="evento-fuente fuente-lila">📡 UN OCHA — Libya Flood Emergency Response</a></div>
+    </div>
+
+    <div class="evento evento-fuego">
+      <div class="evento-año año-fuego">2023<div style="font-size:1.3rem">🌋</div></div>
+      <div><div class="evento-titulo">Maui, Hawái — Pueblo Destruido</div>
+      <div class="evento-desc">La ciudad de Lahaina fue completamente arrasada. El incendio más mortal de EE.UU. en más de 100 años. 115 muertos, miles sin hogar.</div>
+      <a href="https://www.nifc.gov/fire-information/nfn" target="_blank" rel="noopener" class="evento-fuente fuente-fuego">📡 NIFC — National Interagency Fire Center (EE.UU.)</a></div>
+    </div>
+
+    <div class="evento evento-lila">
+      <div class="evento-año año-lila">2022<div style="font-size:1.3rem"><svg width="22" height="22" viewBox="0 0 48 48" fill="none"><path d="M4 28 Q12 16 24 28 Q36 40 44 28" stroke="#d8a8ff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M4 38 Q12 26 24 38 Q36 50 44 38" stroke="#e0c0ff" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div></div>
+      <div><div class="evento-titulo">Pakistán — 1/3 del País Bajo el Agua</div>
+      <div class="evento-desc">Las inundaciones más severas en la historia de Pakistán. 1,700 muertos, 33 millones de afectados y 30 mil millones en daños.</div>
+      <a href="https://www.ndma.gov.pk/" target="_blank" rel="noopener" class="evento-fuente fuente-lila">📡 NDMA — National Disaster Management Authority Pakistan</a></div>
+    </div>
+
+    <div class="evento evento-fuego">
+      <div class="evento-año año-fuego">2022<div style="font-size:1.3rem">🌋</div></div>
+      <div><div class="evento-titulo">Tonga — Erupción Submarina Histórica</div>
+      <div class="evento-desc">La erupción del volcán Hunga Tonga fue la explosión más grande registrada en la era moderna. La onda de choque dio vuelta al planeta dos veces.</div>
+      <a href="https://volcano.si.edu/volcano.cfm?vn=243040" target="_blank" rel="noopener" class="evento-fuente fuente-fuego">📡 Smithsonian GVP — Global Volcanism Program</a></div>
+    </div>
+
+    <div class="evento evento-fuego">
+      <div class="evento-año año-fuego">2019<div style="font-size:1.3rem">🔥</div></div>
+      <div><div class="evento-titulo">Australia — "Black Summer" 18.6M Hectáreas</div>
+      <div class="evento-desc">La temporada 2019-2020 en Australia quemó 18.6 millones de hectáreas, mató a 3 mil millones de animales y destruyó más de 5,900 edificios.</div>
+      <a href="https://www.bnhcrc.com.au/hazardnotes/60" target="_blank" rel="noopener" class="evento-fuente fuente-fuego">📡 BNHCRC — Bushfire & Natural Hazards CRC Australia</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="bloque bg-suave" style="text-align:center;">
+  <h2 class="sec-titulo">La Tierra Clama</h2>
+  <div class="sec-linea linea-oro"></div>
+
+  <div class="cierre-box">
+    <div class="apocalipsis-box" style="margin-bottom:1.5rem;border-left-color:var(--rojo);">
+      «Y cuando hayan acabado su testimonio, la bestia que sube del abismo hará guerra contra ellos,
+      y los vencerá, y los matará.»
+    </div>
+    <p class="apocalipsis-ref" style="margin-bottom:1.5rem;">— APOCALIPSIS 11 : 7</p>
+
+    <p style="font-size:1rem;color:var(--texto2);line-height:1.9;margin-bottom:2rem;">
+      Los datos son reales. Los eventos son verificables. Las Escrituras fueron escritas hace 2,000 años
+      describiendo exactamente lo que el mundo está viviendo hoy. El fuego y el agua atormentan la tierra —
+      cumplimiento profético ante nuestros ojos.
+    </p>
+
+    <a href="apophis.html" style="display:inline-block;font-family:'Cinzel',serif;font-size:.85rem;
+      letter-spacing:.12em;color:#fff;font-weight:700;background:var(--rojo);
+      border:2px solid var(--naranja);padding:.8rem 2rem;text-decoration:none;
+      border-radius:4px;box-shadow:0 4px 16px rgba(180,0,0,.25);">
+      ☄️ VER CUENTA REGRESIVA APOPHIS
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 Código Escondido 19 · <a href="index.html">Inicio</a> · <a href="apophis.html">Apophis</a> · <a href="bautismo.html">Bautismo</a></p>
+  <p style="margin-top:.5rem;">Datos: World Resources Institute · IFRC · IDMC · NIFC · EM-DAT</p>
+</footer>
+
+</body>
+</html>

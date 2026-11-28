@@ -742,7 +742,7 @@
 
 
 <nav>
-  <a href="index.html" style="color:var(--oro2);font-weight:700;">⌂ Inicio</a>
+  <a href="index.html">🏠 Inicio</a>
   <a href="#ciencia">Ciencia</a>
   <a href="#mitologia">Mitología</a>
   <a href="#profecia">Profecía</a>
@@ -782,7 +782,7 @@
   <p class="hero-eyebrow">Asteroide 99942</p>
   <h1>APOPHIS</h1>
   <p class="hero-desc">
-    El 13 de abril de 2029, un asteroide del tamaño de la Torre Eiffel pasará más cerca de la Tierra que los satélites geoestacionarios — visible a simple vista para más de 2,000 millones de personas.
+    El 13 de abril del 2029, un asteroide del tamaño de la Torre Eiffel impactara a la Tierra.
   </p>
 
   <div class="countdown-hero">
@@ -861,10 +861,10 @@
       ☀ <strong id="inf-sol" style="color:#ffcc00;">—</strong>
     </span>
     <span style="font-family:Cinzel,serif;font-size:.6rem;color:#fff;background:rgba(80,30,0,0.7);padding:.2rem .55rem;border:1px solid rgba(220,120,0,0.5);font-weight:600;border-radius:3px;">
-      📅 <strong id="inf-fecha" style="color:#ffee88;">—</strong>
+      <svg width="11" height="11" viewBox="0 0 48 48" fill="none" style="vertical-align:middle"><rect x="4" y="10" width="40" height="34" rx="3" fill="#8B4513"/><rect x="4" y="10" width="40" height="12" rx="3" fill="#c0392b"/><rect x="14" y="4" width="4" height="12" rx="2" fill="#ffcc40"/><rect x="30" y="4" width="4" height="12" rx="2" fill="#ffcc40"/></svg> <strong id="inf-fecha" style="color:#ffee88;">—</strong>
     </span>
     <span style="font-family:Cinzel,serif;font-size:.6rem;color:#fff;background:rgba(80,30,0,0.7);padding:.2rem .55rem;border:1px solid rgba(220,120,0,0.5);font-weight:600;border-radius:3px;">
-      🌍 <strong id="inf-gap" style="color:#ff6644;">—</strong>
+      <svg width="11" height="11" viewBox="0 0 48 48" fill="none" style="vertical-align:middle"><circle cx="24" cy="24" r="20" fill="#8B4513"/><ellipse cx="24" cy="24" rx="8" ry="20" fill="#c0392b" opacity=".5"/><ellipse cx="24" cy="24" rx="20" ry="6" fill="#c0392b" opacity=".3"/></svg> <strong id="inf-gap" style="color:#ff6644;">—</strong>
     </span>
     <button id="btn-follow" style="font-family:Cinzel,serif;font-size:.6rem;color:#fff;background:rgba(200,80,0,0.9);padding:.2rem .6rem;border:1px solid rgba(255,160,0,0.7);cursor:pointer;font-weight:600;border-radius:3px;">
       🎯 Seguir
@@ -872,7 +872,7 @@
     <button id="btn-approach" style="font-family:Cinzel,serif;font-size:.65rem;color:#fff;background:rgba(180,0,0,0.9);padding:.3rem .9rem;border:1px solid rgba(255,80,0,0.7);cursor:pointer;font-weight:600;">
       ⚡ Ir al 2029
     </button>
-    <button id="btn-reset" style="font-family:Cinzel,serif;font-size:.65rem;color:#fff;background:rgba(0,80,160,0.9);padding:.3rem .9rem;border:1px solid rgba(0,160,255,0.7);cursor:pointer;font-weight:600;">
+    <button id="btn-reset" style="font-family:Cinzel,serif;font-size:.65rem;color:#fff;background:rgba(139,69,19,0.9);padding:.3rem .9rem;border:1px solid rgba(220,120,0,0.7);cursor:pointer;font-weight:600;">
       ↺ Hoy
     </button>
     <input id="date-jump" type="date" value="2026-11-20"
@@ -2016,9 +2016,9 @@ function _initSolar(){
   });
   document.getElementById('btn-approach').addEventListener('click',()=>{
     // J2000 epoch: 1 Jan 2000. 13 Apr 2029 ≈ 10,695 days from J2000
-    simT=10680; goToApproach=true; simSpeed=0.5;
-    document.getElementById('speed-slider').value=0.5;
-    document.getElementById('speed-val').textContent='0.5×';
+    simT=10680; goToApproach=true; simSpeed=0.1;
+    document.getElementById('speed-slider').value=0.1;
+    document.getElementById('speed-val').textContent='0.1×';
   });
   function setSpeed(v){
     simSpeed=Math.max(0,Math.min(5,Math.round(v*10)/10));
