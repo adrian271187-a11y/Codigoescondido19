@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consecuencias del Impacto Apophis 2029 — Código Escondido 19</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cafe:#8b3a0f;
+    --cafe2:#a04010;
+    --naranja:#e85d04;
+    --amarillo:#ffcc40;
+    --blanco:#fff8f0;
+    --rojo:#cc0000;
+    --lila:#cc55ff;
+    --verde:#88cc44;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--cafe);color:var(--blanco);font-family:'Crimson Text',serif;min-height:100vh;}
+
+  /* NAV */
+  nav{background:rgba(100,30,0,.92);border-bottom:1px solid rgba(232,93,4,.4);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
+  nav a{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.15em;color:var(--amarillo);text-decoration:none;font-weight:700;}
+  nav a:hover{color:#fff;}
+  nav span{color:rgba(255,180,80,.4);font-size:.8rem;}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,var(--cafe),var(--cafe2),var(--naranja));padding:3rem 1.5rem 2.5rem;text-align:center;border-bottom:3px solid rgba(255,180,0,.3);}
+  .hero-label{display:inline-block;font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.3em;color:var(--amarillo);font-weight:700;background:rgba(255,180,0,.12);border:1px solid rgba(255,180,0,.4);padding:.35rem 1rem;border-radius:2px;margin-bottom:1rem;}
+  .hero h1{font-family:'Cinzel',serif;font-size:clamp(1.4rem,5vw,2.6rem);color:#fff;font-weight:900;letter-spacing:.06em;line-height:1.2;margin-bottom:.7rem;}
+  .hero p{color:rgba(255,220,160,.85);font-size:1rem;max-width:54ch;margin:0 auto;}
+
+  /* STATS */
+  .stats{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;padding:2rem 1.5rem;background:linear-gradient(to bottom,var(--cafe2),var(--cafe));}
+  .stat{flex:1;min-width:140px;max-width:180px;background:rgba(255,120,0,.15);border:1px solid rgba(255,150,0,.4);border-radius:.5rem;padding:1rem .8rem;text-align:center;}
+  .stat-n{font-family:'Cinzel',serif;font-size:1.5rem;color:var(--naranja);font-weight:700;}
+  .stat-l{font-size:.78rem;color:#fff;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:.3rem;}
+
+  /* TABS */
+  .tabs-wrap{background:var(--cafe);padding:0 1.5rem;}
+  .tabs{display:flex;flex-wrap:wrap;gap:.4rem;border-bottom:2px solid rgba(255,150,0,.35);max-width:1100px;margin:0 auto;padding-top:2rem;}
+  .tab-btn{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.12em;color:#fff;font-weight:700;background:rgba(100,40,0,.4);border:1px solid rgba(200,80,0,.4);border-bottom:none;padding:.6rem 1.2rem;cursor:pointer;transition:background .2s;}
+  .tab-btn.active{background:rgba(232,93,4,.5);border-color:rgba(255,150,0,.7);color:var(--amarillo);}
+
+  /* CONTENT */
+  .content{background:linear-gradient(to bottom,var(--cafe),var(--cafe2));padding:2rem 1.5rem 4rem;}
+  .tab-panel{display:none;max-width:1100px;margin:0 auto;}
+  .tab-panel.active{display:block;}
+
+  .sec-title{font-family:'Cinzel',serif;font-size:.9rem;color:var(--naranja);letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid rgba(255,120,0,.4);padding-bottom:.5rem;margin:1.5rem 0 1.2rem;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.9rem;}
+
+  .card{background:rgba(180,70,0,.3);border:1px solid rgba(255,120,0,.35);border-radius:.5rem;padding:1rem 1.1rem;border-left:4px solid;}
+  .card-name{font-family:'Cinzel',serif;font-size:1rem;color:#fff;font-weight:700;margin-bottom:.5rem;}
+  .card-row{display:flex;justify-content:space-between;font-size:.88rem;margin:.2rem 0;}
+  .card-label{color:rgba(255,220,160,.75);font-weight:600;}
+  .card-val{color:#fff;font-weight:700;}
+  .card-vic{color:var(--amarillo);font-weight:700;}
+  .card-desc{font-size:.84rem;color:#fff;font-weight:600;margin-top:.6rem;line-height:1.6;}
+
+  /* Consecuencias/Atmo cards (sin rows) */
+  .card-name-col{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;margin-bottom:.5rem;}
+
+  /* Bíblico */
+  .biblica{max-width:700px;margin:3rem auto 0;border-top:1px solid rgba(255,150,0,.3);padding-top:2rem;text-align:center;font-family:'Cinzel',serif;font-size:clamp(.88rem,2vw,1.05rem);color:#fff;font-weight:600;font-style:italic;line-height:2;letter-spacing:.04em;}
+  .biblica span{color:var(--amarillo);font-size:1.1em;}
+
+  /* FOOTER */
+  footer{background:rgba(80,20,0,.7);border-top:1px solid rgba(232,93,4,.3);padding:1.5rem;text-align:center;font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.12em;color:rgba(255,200,120,.6);}
+  footer a{color:var(--naranja);text-decoration:none;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="apophis.html">← APOPHIS</a>
+  <span>|</span>
+  <a href="impacto.html">💥 SIMULADOR</a>
+  <span>|</span>
+  <a href="index.html">INICIO</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-label">SIMULACIÓN · CÓDIGO ESCONDIDO 19</div>
+  <h1>Consecuencias del Impacto<br>Apophis 2029</h1>
+  <p>Proyecciones completas — Escenario Babilonia / Pacífico Sur · 880 megatones + 400 megatones</p>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-n">~250 M</div><div class="stat-l">Víctimas directas</div></div>
+  <div class="stat"><div class="stat-n">2×400 MT</div><div class="stat-l">Energía liberada</div></div>
+  <div class="stat"><div class="stat-n">1,200 km</div><div class="stat-l">Radio destrucción</div></div>
+  <div class="stat"><div class="stat-n">800 km/h</div><div class="stat-l">Vel. tsunamis</div></div>
+  <div class="stat"><div class="stat-n">500 m</div><div class="stat-l">Altura máx. olas</div></div>
+  <div class="stat"><div class="stat-n">6–18 m</div><div class="stat-l">Invierno impacto</div></div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('tsunami')">🌊 TSUNAMI PACÍFICO</button>
+    <button class="tab-btn" onclick="showTab('directo')">💥 IMPACTO DIRECTO</button>
+    <button class="tab-btn" onclick="showTab('global')">🌍 CONSECUENCIAS</button>
+    <button class="tab-btn" onclick="showTab('atmo')">🌫️ ATMÓSFERA</button>
+  </div>
+</div>
+
+<div class="content">
+  <!-- TSUNAMI -->
+  <div id="tab-tsunami" class="tab-panel active">
+    <div class="sec-title">🌊 Impacto Tsunami — Pacífico Sur (400 megatones)</div>
+    <div class="sec-title" style="font-size:.75rem;color:#ffaa44;margin-top:1.5rem;">🏝️ OCEANÍA E ISLAS DEL PACÍFICO</div>
+    <div class="grid" id="grid-oceania"></div>
+    <div class="sec-title" style="font-size:.75rem;color:#ffaa44;margin-top:1.5rem;">🌏 ASIA — OCÉANO ÍNDICO Y PACÍFICO</div>
+    <div class="grid" id="grid-asia"></div>
+    <div class="sec-title" style="font-size:.75rem;color:#ffaa44;margin-top:1.5rem;">🌎 AMÉRICA DEL SUR — PACÍFICO Y ATLÁNTICO</div>
+    <div class="grid" id="grid-sudamerica"></div>
+    <div class="sec-title" style="font-size:.75rem;color:#ffaa44;margin-top:1.5rem;">🌎 CENTROAMÉRICA Y MÉXICO</div>
+    <div class="grid" id="grid-centroamerica"></div>
+    <div class="sec-title" style="font-size:.75rem;color:#ffaa44;margin-top:1.5rem;">🌎 NORTE AMERICA</div>
+    <div class="grid" id="grid-norteamerica"></div>
+    <div class="sec-title" style="font-size:.75rem;color:#ffaa44;margin-top:1.5rem;">🏝️ CARIBE Y ATLÁNTICO</div>
+    <div class="grid" id="grid-caribe"></div>
+  </div>
+
+  <!-- DIRECTO -->
+  <div id="tab-directo" class="tab-panel">
+    <div class="sec-title">💥 Impacto Directo — Babilonia, Iraq (880 megatones)</div>
+    <div class="grid" id="grid-directo"></div>
+  </div>
+
+  <!-- GLOBAL -->
+  <div id="tab-global" class="tab-panel">
+    <div class="sec-title">🌍 Consecuencias Planetarias</div>
+    <div class="grid" id="grid-global"></div>
+  </div>
+
+  <!-- ATMO -->
+  <div id="tab-atmo" class="tab-panel">
+    <div class="sec-title">🌫️ Consecuencias en la Atmósfera y el Cielo</div>
+    <div class="grid" id="grid-atmo"></div>
+  </div>
+
+  <div class="biblica">
+    "Y el segundo ángel derramó su copa sobre el mar, y se convirtió en sangre como de muerto;<br>y murió todo ser vivo que había en el mar."<br>
+    <span>— Apocalipsis 16:3</span><br><br>
+    "...y los hombres se escondieron en las cuevas y entre las peñas de los montes,<br>y decían a los montes y a las peñas: Caed sobre nosotros."<br>
+    <span>— Apocalipsis 6:15–16</span>
+  </div>
+</div>
+
+<footer>
+  <p>CÓDIGO ESCONDIDO 19 · <a href="apophis.html">Volver a Apophis</a> · <a href="impacto.html">Simulador 3D</a></p>
+</footer>
+
+<script>
+var pacData=[
+  {name:'TONGA',flag:'🇹🇴',col:'#ff5500',eta:'1h',vic:'80,000',dest:'97%',ola:'500 m',desc:'Nukualofa borrada del mapa. Con solo 1 hora de margen, la evacuación es imposible. Desaparece como nación.'},
+  {name:'GUAM / CNMI',flag:'🇬🇺',col:'#ff5500',eta:'1h',vic:'220,000',dest:'96%',ola:'510 m',desc:'Hagåtña borrada. Las islas Marianas están entre las primeras en recibir el tsunami. Las bases militares de EEUU arrasadas completamente.'},
+  {name:'SAMOA',flag:'🇼🇸',col:'#ff5500',eta:'1h 30m',vic:'120,000',dest:'95%',ola:'490 m',desc:'Apia destruida en minutos. La cultura polinesia milenaria desaparece casi por completo.'},
+  {name:'ISLAS SALOMÓN',flag:'🇸🇧',col:'#ff5500',eta:'2h',vic:'380,000',dest:'95%',ola:'470 m',desc:'Las islas bajas son completamente sumergidas. Solo los picos más altos quedan sobre el agua. Extinción casi total.'},
+  {name:'VANUATU',flag:'🇻🇺',col:'#ff5500',eta:'2h',vic:'250,000',dest:'93%',ola:'460 m',desc:'Port Vila destruida. Las 80 islas son barridas simultáneamente. Una de las culturas más diversas del mundo, perdida.'},
+  {name:'FIJI',flag:'🇫🇯',col:'#ff6600',eta:'2h',vic:'450,000',dest:'88%',ola:'440 m',desc:'Suva devastada. Las islas tienen elevaciones volcánicas que salvan a algunas comunidades del interior.'},
+  {name:'NUEVA CALEDONIA',flag:'🇳🇨',col:'#ff7700',eta:'2h',vic:'100,000',dest:'80%',ola:'410 m',desc:'Numea destruida. Los recursos de níquel quedan inutilizables por décadas.'},
+  {name:'AUSTRALIA',flag:'🦘',col:'#ff6600',eta:'2h',vic:'4,000,000',dest:'65%',ola:'380 m',desc:'Costa Este y Oeste devastadas. Sydney, Brisbane y Perth destruidas. El interior sobrevive pero queda incomunicado por meses.'},
+  {name:'HAWAII',flag:'🌺',col:'#ff5500',eta:'3h',vic:'1,500,000',dest:'98%',ola:'520 m',desc:'Archipiélago completamente sumergido. No hay supervivientes en zonas costeras. Las cumbres volcánicas son los únicos puntos sobre el agua.'},
+  {name:'N. ZELANDA',flag:'🥝',col:'#ff7700',eta:'3h',vic:'800,000',dest:'80%',ola:'310 m',desc:'Auckland y Wellington barridas. Ambas islas pierden el 40% de su territorio costero.'},
+  {name:'N. GUINEA',flag:'🌿',col:'#ff6600',eta:'3h',vic:'3,200,000',dest:'85%',ola:'420 m',desc:'Territorio casi completamente inundado. La selva tropical ralentiza el avance del agua pero no lo detiene.'},
+  {name:'TIMOR ESTE',flag:'🇹🇱',col:'#ff6600',eta:'3h',vic:'700,000',dest:'92%',ola:'440 m',desc:'Dili completamente destruida. Recibe el impacto apenas 3 horas después del asteroide. Evacuación prácticamente imposible.'},
+  {name:'PAPÚA N.G.',flag:'🇵🇬',col:'#ff6600',eta:'3h',vic:'4,500,000',dest:'80%',ola:'430 m',desc:'Port Moresby devastada. El país con la selva más biodiversa del mundo pierde su costa y toda su infraestructura.'},
+  {name:'INDONESIA',flag:'🇮🇩',col:'#ff4400',eta:'4h',vic:'62,000,000',dest:'90%',ola:'450 m',desc:'La nación más devastada. Sumatra, Java, Bali y Lombok destruidas. El archipiélago desaparece del mapa.'},
+  {name:'FILIPINAS (S)',flag:'🇵🇭',col:'#ff5500',eta:'4h',vic:'15,000,000',dest:'85%',ola:'420 m',desc:'Mindanao y las islas del sur reciben el primer impacto. La segunda ola arremete mientras el país intenta recuperarse de la primera.'},
+  {name:'SRI LANKA',flag:'🇱🇰',col:'#ff4400',eta:'5h',vic:'8,000,000',dest:'85%',ola:'380 m',desc:'Colombo y toda la isla devastadas. Sin montañas suficientemente altas, la mayor parte de la población no tiene escape.'},
+  {name:'MYANMAR',flag:'🇲🇲',col:'#ff6600',eta:'5h',vic:'12,000,000',dest:'65%',ola:'340 m',desc:'Rangún devastada. El delta del Irrawaddy concentra millones de personas en zonas de riesgo.'},
+  {name:'TAILANDIA',flag:'🇹🇭',col:'#ff6600',eta:'5h',vic:'15,000,000',dest:'70%',ola:'350 m',desc:'Bangkok y toda la costa oeste destruidas. Phuket desaparece completamente.'},
+  {name:'VIETNAM',flag:'🇻🇳',col:'#ff7700',eta:'5h',vic:'22,000,000',dest:'68%',ola:'330 m',desc:'Ho Chi Minh, Da Nang y Hanói costera destruidas. El Mekong amplifica las inundaciones.'},
+  {name:'FILIPINAS',flag:'🇵🇭',col:'#ff5500',eta:'5h',vic:'42,000,000',dest:'88%',ola:'400 m',desc:'Manila y todas las ciudades costeras destruidas en minutos. Las 7,000+ islas son golpeadas simultáneamente.'},
+  {name:'JAPÓN',flag:'🇯🇵',col:'#ff8800',eta:'5h',vic:'28,000,000',dest:'70%',ola:'350 m',desc:'Tokio, Osaka y toda la costa del Pacífico devastadas. Magnitud comparable a 10 eventos 3/11 simultáneos.'},
+  {name:'INDIA (W)',flag:'🇮🇳',col:'#ff5500',eta:'6h',vic:'35,000,000',dest:'55%',ola:'320 m',desc:'Mumbai, Chennai y toda la costa oeste devastadas. El subcontinente recibe olas del Océano Índico.'},
+  {name:'CHINA (S)',flag:'🇨🇳',col:'#ff8800',eta:'6h',vic:'40,000,000',dest:'45%',ola:'270 m',desc:'Shanghái, Guangzhou y Shenzhen devastadas. Las costas del Mar de China reciben el impacto.'},
+  {name:'COREA DEL S.',flag:'🇰🇷',col:'#ff9900',eta:'6h',vic:'9,000,000',dest:'55%',ola:'295 m',desc:'Seúl recibe la ola a través del Mar Amarillo. Busan completamente destruida.'},
+  {name:'JAPÓN (W)',flag:'🇯🇵',col:'#ffaa00',eta:'6h',vic:'8,000,000',dest:'50%',ola:'280 m',desc:'La costa del Mar del Japón recibe olas secundarias. El país sufre desde dos flancos simultáneamente.'},
+  {name:'BANGLADESH',flag:'🇧🇩',col:'#ff5500',eta:'7h',vic:'42,000,000',dest:'80%',ola:'300 m',desc:'Dhaka inundada. El delta del Ganges, habitado por 170 millones de personas, desaparece bajo el agua.'},
+  {name:'CHILE',flag:'🇨🇱',col:'#ffaa00',eta:'7h',vic:'5,500,000',dest:'75%',ola:'280 m',desc:'Valparaíso y Santiago costera destruidas. 7 horas permiten evacuación parcial.'},
+  {name:'PERÚ',flag:'🇵🇪',col:'#ffbb00',eta:'8h',vic:'9,000,000',dest:'60%',ola:'260 m',desc:'Lima y El Callao barridas. La costa desaparece 15 km hacia el interior.'},
+  {name:'ECUADOR',flag:'🇪🇨',col:'#ffbb00',eta:'8h',vic:'5,200,000',dest:'65%',ola:'270 m',desc:'Guayaquil destruida. Las Islas Galápagos desaparecen.'},
+  {name:'BOLIVIA',flag:'🇧🇴',col:'#ffaa00',eta:'8h',vic:'1,100,000',dest:'30%',ola:'200 m',desc:'Sin costa propia, recibe el impacto por el Lago Titicaca y los ríos. Cochabamba y La Paz bajo avalanchas de barro.'},
+  {name:'COLOMBIA',flag:'🇨🇴',col:'#ffcc33',eta:'9h',vic:'4,100,000',dest:'55%',ola:'240 m',desc:'Costa Pacífica completamente devastada. Buenaventura y Tumaco borradas del mapa.'},
+  {name:'GUATEMALA',flag:'🇬🇹',col:'#ffcc33',eta:'9h',vic:'4,500,000',dest:'70%',ola:'300 m',desc:'Costa Pacífica destruida totalmente. La ciudad capital a 1,500m de altitud sobrevive.'},
+  {name:'EL SALVADOR',flag:'🇸🇻',col:'#ffcc33',eta:'9h',vic:'2,100,000',dest:'80%',ola:'310 m',desc:'El país más pequeño de Centroamérica es el proporcionalmente más afectado. Las costas desaparecen completamente.'},
+  {name:'HONDURAS',flag:'🇭🇳',col:'#ffdd55',eta:'9h',vic:'2,300,000',dest:'65%',ola:'290 m',desc:'Tegucigalpa a salvo en el interior montañoso. Puerto Cortés y La Ceiba borradas.'},
+  {name:'NICARAGUA',flag:'🇳🇮',col:'#ffdd55',eta:'9h',vic:'2,000,000',dest:'68%',ola:'295 m',desc:'La costa Pacífica es barrida. Corinto y San Juan del Sur desaparecen.'},
+  {name:'BELICE',flag:'🇧🇿',col:'#ffcc33',eta:'9h',vic:'200,000',dest:'88%',ola:'305 m',desc:'Ciudad de Belice inundada completamente. El país tiene la elevación más baja de Centroamérica.'},
+  {name:'ALASKA',flag:'🏔️',col:'#ffdd55',eta:'10h',vic:'400,000',dest:'60%',ola:'280 m',desc:'Anchorage y Juneau devastadas. Las cadenas sísmicas previas amplifican la destrucción.'},
+  {name:'CUBA',flag:'🇨🇺',col:'#ff7733',eta:'10h',vic:'4,200,000',dest:'75%',ola:'270 m',desc:'La Habana devastada. Las partes montañosas de Santiago de Cuba y el Escambray salvan a algunas poblaciones.'},
+  {name:'HAITÍ',flag:'🇭🇹',col:'#ff6622',eta:'10h',vic:'5,500,000',dest:'90%',ola:'280 m',desc:'Puerto Príncipe completamente destruida. La falta de infraestructura hace imposible cualquier evacuación.'},
+  {name:'REP. DOM.',flag:'🇩🇴',col:'#ff7733',eta:'10h',vic:'4,000,000',dest:'80%',ola:'275 m',desc:'Santo Domingo barrida. La Cordillera Central es el único refugio viable.'},
+  {name:'PUERTO RICO',flag:'🇵🇷',col:'#ff8844',eta:'10h',vic:'1,500,000',dest:'82%',ola:'260 m',desc:'San Juan destruida. La isla sin salida continental para evacuar sufre pérdidas masivas.'},
+  {name:'JAMAICA',flag:'🇯🇲',col:'#ff7733',eta:'10h',vic:'1,100,000',dest:'78%',ola:'255 m',desc:'Kingston barrida. Las Blue Mountains son el único refugio para las partes más elevadas del país.'},
+  {name:'URUGUAY',flag:'🇺🇾',col:'#ffaa00',eta:'10h',vic:'1,200,000',dest:'85%',ola:'225 m',desc:'Montevideo completamente inundada. Prácticamente todo el territorio costero desaparece bajo las aguas.'},
+  {name:'PARAGUAY',flag:'🇵🇾',col:'#ffbb33',eta:'10h',vic:'900,000',dest:'25%',ola:'150 m',desc:'Sin costas oceánicas, recibe el impacto por el Río Paraná y el Río Paraguay. Asunción queda parcialmente bajo el agua.'},
+  {name:'COSTA RICA',flag:'🇨🇷',col:'#ffdd55',eta:'10h',vic:'1,200,000',dest:'60%',ola:'270 m',desc:'Puntarenas, Jacó y Quepos destruidas. 10 horas permiten evacuar el Valle Central. San José a 1,160m sobrevive pero queda incomunicado por semanas.'},
+  {name:'PANAMÁ',flag:'🇵🇦',col:'#ffee77',eta:'10h',vic:'900,000',dest:'55%',ola:'250 m',desc:'El Canal de Panamá queda destruido. La importancia estratégica del canal desaparece para siempre.'},
+  {name:'MÉXICO',flag:'🇲🇽',col:'#ffdd55',eta:'10h',vic:'11,000,000',dest:'50%',ola:'240 m',desc:'Acapulco, Manzanillo y Mazatlán destruidas. La Ciudad de México a 2,240m sobrevive.'},
+  {name:'VENEZUELA',flag:'🇻🇪',col:'#ff9933',eta:'11h',vic:'6,500,000',dest:'55%',ola:'230 m',desc:'Caracas, Maracaibo y La Guaira devastadas. Las costas del Caribe reciben olas secundarias.'},
+  {name:'GUYANA',flag:'🇬🇾',col:'#ffaa22',eta:'11h',vic:'500,000',dest:'70%',ola:'240 m',desc:'Georgetown destruida. El país tiene el 90% de su población en la franja costera.'},
+  {name:'SURINAM',flag:'🇸🇷',col:'#ffaa22',eta:'11h',vic:'350,000',dest:'65%',ola:'235 m',desc:'Paramaribo barrida. La franja costera plana y sin elevación no ofrece ningún refugio natural.'},
+  {name:'TRINIDAD Y T.',flag:'🇹🇹',col:'#ff8844',eta:'11h',vic:'650,000',dest:'70%',ola:'240 m',desc:'Puerto España devastada. Las refinerías de petróleo en llamas contaminan el Caribe por décadas.'},
+  {name:'EE.UU. (CA)',flag:'🇺🇸',col:'#ffee77',eta:'11h',vic:'7,000,000',dest:'45%',ola:'210 m',desc:'Los Ángeles, San Francisco y San Diego barridas. Silicon Valley inundado.'},
+  {name:'BRASIL',flag:'🇧🇷',col:'#ff8822',eta:'12h',vic:'18,000,000',dest:'40%',ola:'200 m',desc:'Río de Janeiro y São Paulo costera destruidas. 200 millones de personas en el interior sobreviven.'},
+  {name:'ARGENTINA',flag:'🇦🇷',col:'#ffbb00',eta:'9h',vic:'3,500,000',dest:'50%',ola:'220 m',desc:'Buenos Aires recibe una ola de 220 m. La pampa costera queda bajo 80 km de agua de mar.'},
+  {name:'CANADÁ (BC)',flag:'🇨🇦',col:'#ffee77',eta:'12h',vic:'1,800,000',dest:'40%',ola:'190 m',desc:'Vancouver y Victoria destruidas. Las Montañas Rocosas salvan millones de vidas.'}
+];
+
+var babData=[
+  {name:'IRAQ',flag:'🇮🇶',col:'#ff2200',efecto:'DESTRUCCIÓN TOTAL',radio:'0–300 km',vic:'18,000,000',desc:'Zona cero. Babilonia, Bagdad, Basra y Mosul vaporizadas. No quedan estructuras en pie. El territorio queda irreconocible durante siglos.'},
+  {name:'KUWAIT',flag:'🇰🇼',col:'#ff4400',efecto:'Destrucción total',radio:'300–400 km',vic:'3,200,000',desc:'Ciudad de Kuwait completamente destruida. El pequeño país desaparece como entidad política. Los pozos de petróleo incendian todo el golfo.'},
+  {name:'SIRIA',flag:'🇸🇾',col:'#ff5500',efecto:'Devastación extrema',radio:'400–600 km',vic:'9,000,000',desc:'Damasco y Alepo destruidas. La onda de choque atraviesa el desierto a 1,500 km/h. El polvo incandescente hace irrespirable el aire por semanas.'},
+  {name:'IRÁN',flag:'🇮🇷',col:'#ff7700',efecto:'Daño catastrófico',radio:'500–900 km',vic:'14,000,000',desc:'Teherán parcialmente destruida. La radiación de calor incendia todo lo combustible en 800 km.'},
+  {name:'JORDANIA',flag:'🇯🇴',col:'#ff6600',efecto:'Devastación severa',radio:'500–700 km',vic:'4,500,000',desc:'Ammán destruida por la onda de presión. El Mar Muerto se convierte en un infierno de agua evaporada y sal. Petra desaparece bajo el polvo.'},
+  {name:'ARABIA S.',flag:'🇸🇦',col:'#ff9900',efecto:'Daño masivo',radio:'700–1200 km',vic:'8,000,000',desc:'Riad recibe la onda de choque 15 minutos después del impacto. La Meca gravemente dañada. Los campos de petróleo en llamas durante años.'},
+  {name:'TURQUÍA',flag:'🇹🇷',col:'#ffaa00',efecto:'Daño severo',radio:'900–1400 km',vic:'6,000,000',desc:'Ankara y el sur del país devastados. Estambul recibe la onda atenuada pero aún letal. Cadenas sísmicas secundarias destruyen lo que el impacto dejó en pie.'},
+  {name:'EGIPTO',flag:'🇪🇬',col:'#ffcc00',efecto:'Polvo y calor',radio:'1000–1500 km',vic:'5,500,000',desc:'El Cairo recibe una lluvia de escombros incandescentes. Las pirámides sobreviven pero quedan sepultadas bajo polvo y ceniza.'},
+  {name:'PAKISTÁN',flag:'🇵🇰',col:'#ffdd44',efecto:'Oscuridad y polvo',radio:'1400–1800 km',vic:'12,000,000',desc:'Karachi recibe la onda de presión aún a 1,800 km. El cielo se oscurece durante 6 meses. Las cosechas colapsan iniciando la hambruna global.'}
+];
+
+var globalData=[
+  {name:'Invierno de Impacto',col:'#cc55ff',desc:'El polvo y el hollín bloquean el 60–80% de la luz solar durante 6–18 meses. Temperaturas globales caen 8–15°C. Las cosechas mundiales colapsan completamente en el primer año.'},
+  {name:'Hambruna Global',col:'#ff8844',desc:'La pérdida de cosechas provoca hambruna masiva. Se estima que 1,500–2,000 millones de personas mueren en los 2 años siguientes al impacto.'},
+  {name:'Colapso Económico',col:'#ffcc44',desc:'Los mercados financieros colapsan instantáneamente. Las cadenas de suministro globales se rompen. La moneda pierde significado. El mundo retrocede a economías de subsistencia regional.'},
+  {name:'Pandemias Secundarias',col:'#88cc44',desc:'El hacinamiento de refugiados, la falta de agua potable y el colapso sanitario desatan epidemias de cólera, tifus y enfermedades respiratorias. Los sistemas de salud son inexistentes.'},
+  {name:'Colapso Tecnológico',col:'#cc8833',desc:'La destrucción de infraestructura eléctrica, internet y comunicaciones crea una "edad oscura" tecnológica. La recuperación llevaría 50–100 años.'},
+  {name:'Cambio Climático Acelerado',col:'#ff4466',desc:'Las partículas en la atmósfera alteran el clima global por décadas. Los patrones de lluvia cambian permanentemente. Algunas regiones se convierten en desiertos, otras en zonas pantanosas.'}
+];
+
+var atmoData=[
+  {name:'🔥 Bola de Fuego Global',col:'#ff4400',desc:'En el momento del impacto, Apophis genera una bola de fuego de 1,000 km de diámetro visible desde todo el hemisferio. La temperatura en la atmósfera superior supera los 10,000°C localmente.'},
+  {name:'💨 Onda de Choque Atmosférica',col:'#ff7700',desc:'La onda de presión se propaga a 1,500 km/h rodeando el planeta completo. Los sismógrafos detectan la perturbación dando 3 vueltas completas a la Tierra. Ventanas rotas en un radio de 4,000 km.'},
+  {name:'☁️ Cortina de Polvo y Escombros',col:'#cc8833',desc:'Billones de toneladas de polvo son eyectados a la estratosfera. Los ejecta suborbitales caen sobre el Mediterráneo, Europa y Asia Central como lluvia incandescente durante las primeras 6 horas.'},
+  {name:'🌑 Oscurecimiento Solar',col:'#aa6622',desc:'Entre 24 y 72 horas después, el cielo pasa de azul a gris ceniza en todo el planeta. La luz solar útil cae un 60–80% durante los primeros 6 meses, provocando un invierno de impacto global.'},
+  {name:'🌈 Cielos Incandescentes',col:'#ff5522',desc:'El polvo atmosférico produce puestas de sol de color rojo sangre visibles en todo el mundo durante meses. Los atardeceres duran más de 2 horas. Las partículas crean halos y arcos de colores anómalos.'},
+  {name:'⚡ Tormentas Eléctricas Globales',col:'#ffcc00',desc:'La perturbación de la ionosfera genera tormentas eléctricas masivas. Rayos de hasta 10 veces la intensidad normal caen durante semanas. Los satélites y redes eléctricas quedan inutilizados a nivel global.'},
+  {name:'🟤 Lluvia Ácida de Nitrógeno',col:'#88cc44',desc:'Las temperaturas extremas fusionan nitrógeno y oxígeno formando ácido nítrico. La lluvia ácida destruye la capa de ozono y quema vegetación en un radio de 5,000 km.'},
+  {name:'🟢 Daño a la Capa de Ozono',col:'#aadd33',desc:'Los óxidos de nitrógeno destruyen entre el 40–70% de la capa de ozono. La radiación UV-B aumenta dramáticamente. La recuperación tomaría 10–20 años.'},
+  {name:'🌊 Vapor de Agua Oceánico',col:'#cc9944',desc:'El impacto evapora instantáneamente miles de km³ de agua marina. Este vapor forma nubes megaestructurales de 15–20 km de altura. Las precipitaciones anómalas generan inundaciones continentales.'},
+  {name:'🟠 Lluvia de Escombros Incandescentes',col:'#ff8833',desc:'Los fragmentos eyectados reingresan a la atmósfera como meteoritos secundarios durante las primeras 12 horas. Incendios espontáneos a miles de kilómetros del impacto. El cielo parece estar en llamas.'},
+  {name:'🌡️ Inversión Térmica Estratosférica',col:'#cc4400',desc:'El calor atrapado bajo la capa de polvo bloquea la convección normal, suprimiendo las lluvias en zonas interiores durante años. Los ecosistemas de interior colapsan por sequía extrema.'},
+  {name:'✨ Aurora Polar Global',col:'#cc55ff',desc:'La perturbación del campo magnético genera auroras polares visibles incluso en el ecuador durante semanas. Luces verdes, rojas y violetas en el cielo nocturno contrastan con el horror en tierra.'}
+];
+
+function buildCard(c, tipo){
+  var html='<div class="card" style="border-left-color:'+c.col+'">';
+  html+='<div class="card-name">'+c.flag+' '+c.name+'</div>';
+  if(tipo==='pac'){
+    html+='<div class="card-row"><span class="card-label">Llegada ola</span><span class="card-val">'+c.eta+'</span></div>';
+    html+='<div class="card-row"><span class="card-label">Altura ola</span><span class="card-val">'+c.ola+'</span></div>';
+    html+='<div class="card-row"><span class="card-label">Víctimas est.</span><span class="card-vic">'+c.vic+'</span></div>';
+    if(c.dest) html+='<div class="card-row"><span class="card-label">Destrucción</span><span class="card-val">'+c.dest+'</span></div>';
+  } else if(tipo==='bab'){
+    html+='<div class="card-row"><span class="card-label">Efecto</span><span style="color:'+c.col+';font-weight:700;">'+c.efecto+'</span></div>';
+    html+='<div class="card-row"><span class="card-label">Radio</span><span class="card-val">'+c.radio+'</span></div>';
+    html+='<div class="card-row"><span class="card-label">Víctimas est.</span><span class="card-vic">'+c.vic+'</span></div>';
+  } else {
+    html='<div class="card" style="border-left-color:'+c.col+'">';
+    html+='<div class="card-name" style="color:'+c.col+'">'+c.name+'</div>';
+  }
+  html+='<div class="card-desc">'+c.desc+'</div>';
+  html+='</div>';
+  return html;
+}
+
+var regiones={
+  oceania:['TONGA','GUAM / CNMI','SAMOA','ISLAS SALOMÓN','VANUATU','FIJI','NUEVA CALEDONIA','AUSTRALIA','HAWAII','N. ZELANDA','N. GUINEA','TIMOR ESTE','PAPÚA N.G.'],
+  asia:['INDONESIA','FILIPINAS (S)','SRI LANKA','MYANMAR','TAILANDIA','VIETNAM','FILIPINAS','JAPÓN','INDIA (W)','CHINA (S)','COREA DEL S.','JAPÓN (W)','BANGLADESH'],
+  sudamerica:['CHILE','PERÚ','ECUADOR','BOLIVIA','COLOMBIA','BRASIL','ARGENTINA','URUGUAY','PARAGUAY','GUYANA','SURINAM','VENEZUELA'],
+  centroamerica:['GUATEMALA','EL SALVADOR','HONDURAS','NICARAGUA','BELICE','COSTA RICA','PANAMÁ','MÉXICO'],
+  norteamerica:['ALASKA','EE.UU. (CA)','CANADÁ (BC)'],
+  caribe:['CUBA','HAITÍ','REP. DOM.','PUERTO RICO','JAMAICA','TRINIDAD Y T.']
+};
+
+function buildAll(){
+  var gD=document.getElementById('grid-directo');
+  var gG=document.getElementById('grid-global');
+  var gA=document.getElementById('grid-atmo');
+
+  // Poblar regiones del tsunami
+  Object.keys(regiones).forEach(function(reg){
+    var grid=document.getElementById('grid-'+reg);
+    if(!grid) return;
+    regiones[reg].forEach(function(nombre){
+      var c=pacData.find(function(x){ return x.name===nombre; });
+      if(c) grid.innerHTML+=buildCard(c,'pac');
+    });
+  });
+
+  babData.forEach(function(c){ gD.innerHTML+=buildCard(c,'bab'); });
+  globalData.forEach(function(c){ gG.innerHTML+=buildCard(c,'glob'); });
+  atmoData.forEach(function(c){ gA.innerHTML+=buildCard(c,'atmo'); });
+}
+
+function showTab(id){
+  document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById('tab-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+document.addEventListener('DOMContentLoaded', buildAll);
+</script>
+</body>
+</html>

@@ -53,24 +53,30 @@
     top: 0; left: 0; right: 0;
     z-index: 100;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: clamp(0.4rem, 2vw, 2rem);
-    padding: 0.75rem clamp(0.5rem, 2vw, 2rem);
-    background: linear-gradient(to bottom, rgba(60,20,0,0.97), rgba(80,30,0,0.85), transparent);
+    gap: .3rem .6rem;
+    padding: .5rem .8rem;
+    background: rgba(50,15,0,0.97);
     backdrop-filter: blur(4px);
   }
   nav a {
     font-family: 'Cinzel', serif;
-    font-size: clamp(0.48rem, 1.5vw, 0.65rem);
-    letter-spacing: 0.08em;
+    font-size: clamp(0.52rem, 2.2vw, 0.65rem);
+    letter-spacing: 0.06em;
     color: #ffffff;
     text-decoration: none;
     text-transform: uppercase;
     transition: color 0.3s;
     white-space: nowrap;
     font-weight: 600;
+    padding: .2rem .3rem;
   }
   nav a:hover { color: var(--oro2); }
+  @media(max-width:480px){
+    nav { gap:.25rem .5rem; padding:.4rem .5rem; }
+    nav a { font-size:.52rem; letter-spacing:.04em; }
+  }
 
   /* ── SECCIONES ── */
   section {
@@ -86,7 +92,7 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 6rem 2rem 4rem;
+    padding: 7rem 2rem 4rem;
     overflow: hidden;
   }
 
@@ -742,12 +748,13 @@
 
 
 <nav>
-  <a href="index.html">🏠 Inicio</a>
+  <a href="index.html" style="color:var(--oro2);font-weight:700;">⌂ Inicio</a>
   <a href="#ciencia">Ciencia</a>
   <a href="#mitologia">Mitología</a>
   <a href="#profecia">Profecía</a>
   <a href="#fecha">La Fecha</a>
   <a href="#misiones">Misiones</a>
+  <a href="consecuencias.html">🌍 Consecuencias</a>
   <style>@keyframes pulse-rojo{0%,100%{box-shadow:0 0 0 0 rgba(255,0,0,0);opacity:1}50%{box-shadow:0 0 24px 8px rgba(255,0,0,.8);opacity:.3}}</style>
 </nav>
 
@@ -782,7 +789,7 @@
   <p class="hero-eyebrow">Asteroide 99942</p>
   <h1>APOPHIS</h1>
   <p class="hero-desc">
-    El 13 de abril del 2029, un asteroide del tamaño de la Torre Eiffel impactara a la Tierra.
+    El 13 de abril de 2029, un asteroide del tamaño de la Torre Eiffel pasará más cerca de la Tierra que los satélites geoestacionarios — visible a simple vista para más de 2,000 millones de personas.
   </p>
 
   <div class="countdown-hero">
@@ -809,12 +816,12 @@
     </p>
     <p style="font-family:'Cinzel',serif;font-size:.82rem;color:var(--naranja);letter-spacing:.1em;">Apocalipsis 10:1</p>
     <div style="margin-top:2rem;">
-      <a href="impacto.html" style="display:inline-block;font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.12em;color:#ffffff;font-weight:700;background:#cc0000;border:2px solid #ff0000;padding:.6rem 1.4rem;border-radius:3px;text-decoration:none;text-shadow:0 0 8px rgba(255,0,0,.7);animation:pulse-rojo 1s ease-in-out infinite;">💥 SIMULACIÓN DE IMPACTO</a>
+      <a href="impacto.html" style="display:inline-block;font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.12em;color:#ffffff;font-weight:700;background:#cc0000;border:2px solid #ff0000;padding:.6rem 1.4rem;border-radius:3px;text-decoration:none;text-shadow:0 0 8px rgba(255,0,0,.7);animation:pulse-rojo 1s ease-in-out infinite;">💥 Impacto en pantalla completa</a>
     </div>
   </div>
 </section>
 
-<!-- ══ SISTEMA SOLAR 3D ══ -->
+<!-- ══ SIMULACIÓN DE IMPACTO EMBEBIDA ══ -->
 <section id="solar3d" style="position:relative; z-index:1;">
 
   <!-- Panel de distancia — idéntico al original apophis.html -->
@@ -861,10 +868,10 @@
       ☀ <strong id="inf-sol" style="color:#ffcc00;">—</strong>
     </span>
     <span style="font-family:Cinzel,serif;font-size:.6rem;color:#fff;background:rgba(80,30,0,0.7);padding:.2rem .55rem;border:1px solid rgba(220,120,0,0.5);font-weight:600;border-radius:3px;">
-      <svg width="11" height="11" viewBox="0 0 48 48" fill="none" style="vertical-align:middle"><rect x="4" y="10" width="40" height="34" rx="3" fill="#8B4513"/><rect x="4" y="10" width="40" height="12" rx="3" fill="#c0392b"/><rect x="14" y="4" width="4" height="12" rx="2" fill="#ffcc40"/><rect x="30" y="4" width="4" height="12" rx="2" fill="#ffcc40"/></svg> <strong id="inf-fecha" style="color:#ffee88;">—</strong>
+      📅 <strong id="inf-fecha" style="color:#ffee88;">—</strong>
     </span>
     <span style="font-family:Cinzel,serif;font-size:.6rem;color:#fff;background:rgba(80,30,0,0.7);padding:.2rem .55rem;border:1px solid rgba(220,120,0,0.5);font-weight:600;border-radius:3px;">
-      <svg width="11" height="11" viewBox="0 0 48 48" fill="none" style="vertical-align:middle"><circle cx="24" cy="24" r="20" fill="#8B4513"/><ellipse cx="24" cy="24" rx="8" ry="20" fill="#c0392b" opacity=".5"/><ellipse cx="24" cy="24" rx="20" ry="6" fill="#c0392b" opacity=".3"/></svg> <strong id="inf-gap" style="color:#ff6644;">—</strong>
+      🌍 <strong id="inf-gap" style="color:#ff6644;">—</strong>
     </span>
     <button id="btn-follow" style="font-family:Cinzel,serif;font-size:.6rem;color:#fff;background:rgba(200,80,0,0.9);padding:.2rem .6rem;border:1px solid rgba(255,160,0,0.7);cursor:pointer;font-weight:600;border-radius:3px;">
       🎯 Seguir
@@ -872,7 +879,7 @@
     <button id="btn-approach" style="font-family:Cinzel,serif;font-size:.65rem;color:#fff;background:rgba(180,0,0,0.9);padding:.3rem .9rem;border:1px solid rgba(255,80,0,0.7);cursor:pointer;font-weight:600;">
       ⚡ Ir al 2029
     </button>
-    <button id="btn-reset" style="font-family:Cinzel,serif;font-size:.65rem;color:#fff;background:rgba(139,69,19,0.9);padding:.3rem .9rem;border:1px solid rgba(220,120,0,0.7);cursor:pointer;font-weight:600;">
+    <button id="btn-reset" style="font-family:Cinzel,serif;font-size:.65rem;color:#fff;background:rgba(0,80,160,0.9);padding:.3rem .9rem;border:1px solid rgba(0,160,255,0.7);cursor:pointer;font-weight:600;">
       ↺ Hoy
     </button>
     <input id="date-jump" type="date" value="2026-11-20"
@@ -890,6 +897,72 @@
     </label>
   </div>
 </section>
+
+<!-- ══ SISTEMA SOLAR 3D ══ -->
+<section id="simulacion-impacto" style="position:relative;z-index:1;background:linear-gradient(to bottom,var(--cafe),var(--cafe2));padding:0;">
+  <div style="max-width:900px;margin:0 auto;padding:2rem 1rem 1rem;">
+    <div style="text-align:center;margin-bottom:1rem;">
+      <div style="display:inline-block;font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.25em;color:var(--naranja);font-weight:700;background:rgba(232,93,4,.15);border:1px solid rgba(232,93,4,.45);padding:.35rem .9rem;border-radius:2px;margin-bottom:.6rem;">SIMULACIÓN INTERACTIVA</div>
+      <h2 style="font-family:'Cinzel',serif;font-size:clamp(1.1rem,3.5vw,1.8rem);color:var(--blanco);letter-spacing:.08em;margin:0 0 .4rem;">Impacto Apophis 2029</h2>
+      <p style="color:var(--gris);font-size:.82rem;max-width:48ch;margin:0 auto;">Simulación 3D de doble impacto — Babilonia e Iraq / Pacífico Sur. Incluye tsunamis, zona de devastación y consecuencias globales.</p>
+    </div>
+  </div>
+  <div style="position:relative;width:100%;border-top:2px solid rgba(232,93,4,.5);border-bottom:2px solid rgba(232,93,4,.5);">
+    <iframe
+      src="impacto.html"
+      title="Simulación de Impacto Apophis"
+      style="width:100%;height:620px;border:none;display:block;"
+      loading="lazy"
+      allow="accelerometer; autoplay"
+    ></iframe>
+  </div>
+  <div style="max-width:900px;margin:0 auto;padding:.6rem 1rem 2rem;text-align:center;">
+    <a href="impacto.html" target="_blank" style="font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.1em;color:var(--naranja);text-decoration:none;">⛶ Pantalla completa →</a>
+  </div>
+</section>
+<section id="consecuencias" style="position:relative;z-index:1;background:linear-gradient(to bottom,var(--cafe),var(--cafe2));padding:2.5rem 0 2.5rem;">
+  <div style="max-width:960px;margin:0 auto;padding:0 1rem;text-align:center;">
+    <div style="display:inline-block;font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.25em;color:var(--naranja);font-weight:700;background:rgba(232,93,4,.15);border:1px solid rgba(232,93,4,.45);padding:.35rem .9rem;border-radius:2px;margin-bottom:.8rem;">PROYECCIONES COMPLETAS</div>
+    <h2 style="font-family:'Cinzel',serif;font-size:clamp(1.1rem,3.5vw,1.8rem);color:var(--blanco);letter-spacing:.08em;margin:0 0 .5rem;">Consecuencias del Impacto Apophis 2029</h2>
+    <p style="color:rgba(255,220,160,.85);font-size:.95rem;font-weight:600;max-width:52ch;margin:0 auto 1.5rem;">54 países afectados por tsunami · 9 por impacto directo · consecuencias planetarias y atmosféricas</p>
+
+    <button id="btn-consecuencias" onclick="toggleConsecuencias()" style="font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.18em;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--rojo),var(--naranja));border:none;border-radius:.4rem;padding:1rem 2.5rem;cursor:pointer;box-shadow:0 0 24px rgba(232,93,4,.5);transition:transform .2s,box-shadow .2s;" onmouseover="this.style.transform='scale(1.04)';this.style.boxShadow='0 0 36px rgba(232,93,4,.8)'" onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 0 24px rgba(232,93,4,.5)'">
+      🌍 VER CONSECUENCIAS COMPLETAS
+    </button>
+
+    <div id="consecuencias-wrap" style="display:none;margin-top:2rem;position:relative;">
+      <div style="display:flex;justify-content:flex-end;align-items:center;background:rgba(80,20,0,.9);padding:.5rem 1rem;border-radius:.6rem .6rem 0 0;border:2px solid rgba(232,93,4,.5);border-bottom:none;">
+        <span style="font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.15em;color:var(--amarillo);font-weight:700;">CONSECUENCIAS DEL IMPACTO</span>
+        <button onclick="toggleConsecuencias()" style="margin-left:auto;background:rgba(200,0,0,.7);border:1px solid rgba(255,80,80,.5);color:#fff;font-size:1.1rem;font-weight:700;width:32px;height:32px;border-radius:.3rem;cursor:pointer;line-height:1;padding:0;">✕</button>
+      </div>
+      <div style="border:2px solid rgba(232,93,4,.5);border-top:none;border-radius:0 0 .6rem .6rem;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.6);">
+        <iframe id="consecuencias-frame" src="" width="100%" height="900" frameborder="0" scrolling="yes" style="display:block;background:#8b3a0f;"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+function toggleConsecuencias(){
+  var wrap=document.getElementById('consecuencias-wrap');
+  var frame=document.getElementById('consecuencias-frame');
+  var btn=document.getElementById('btn-consecuencias');
+  if(wrap.style.display==='none'){
+    if(!frame.getAttribute('data-loaded')){
+      frame.src='consecuencias.html';
+      frame.setAttribute('data-loaded','1');
+    }
+    wrap.style.display='block';
+    btn.textContent='✕ CERRAR';
+    setTimeout(function(){ wrap.scrollIntoView({behavior:'smooth',block:'start'}); }, 150);
+  } else {
+    wrap.style.display='none';
+    btn.textContent='🌍 VER CONSECUENCIAS COMPLETAS';
+  }
+}
+</script>
+
+
+
 
 <style>
 .live-dot {
@@ -1418,6 +1491,8 @@
     </div>
   </div>
 </section>
+
+<!-- ══ CONSECUENCIAS DEL IMPACTO — PESTAÑAS ══ -->
 
 <!-- ══ FOOTER ══ -->
 <footer>
@@ -2016,9 +2091,9 @@ function _initSolar(){
   });
   document.getElementById('btn-approach').addEventListener('click',()=>{
     // J2000 epoch: 1 Jan 2000. 13 Apr 2029 ≈ 10,695 days from J2000
-    simT=10680; goToApproach=true; simSpeed=0.1;
-    document.getElementById('speed-slider').value=0.1;
-    document.getElementById('speed-val').textContent='0.1×';
+    simT=10680; goToApproach=true; simSpeed=0.5;
+    document.getElementById('speed-slider').value=0.5;
+    document.getElementById('speed-val').textContent='0.5×';
   });
   function setSpeed(v){
     simSpeed=Math.max(0,Math.min(5,Math.round(v*10)/10));

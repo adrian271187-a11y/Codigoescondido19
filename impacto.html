@@ -7,30 +7,51 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-html,body{width:100%;height:100%;background:#762c00;overflow:hidden;}
+html,body{width:100%;height:100%;background:#a84020;overflow:hidden;}
 #c{position:fixed;inset:0;width:100%;height:100%;cursor:grab;}
 #c.drag{cursor:grabbing;}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;}
+/* HUD overlay: scanlines sutiles */
+body::after{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0px,rgba(0,0,0,0) 2px,rgba(0,0,0,.04) 2px,rgba(0,0,0,.04) 4px);
+  mix-blend-mode:multiply;}
+/* Viñeta perimetral */
+body::before{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);}
 
 nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;
-  padding:.65rem 1.4rem;background:linear-gradient(to bottom,rgba(30,10,0,.97),rgba(30,10,0,.6),transparent);}
-.nl{font-family:'Cinzel',serif;font-size:clamp(.7rem,2.5vw,.95rem);letter-spacing:.18em;color:#ffcc00;font-weight:700;}
-.nr{display:flex;gap:1rem;}
-.nr a{font-family:'Cinzel',serif;font-size:clamp(.6rem,1.8vw,.75rem);letter-spacing:.1em;color:#cc9966;text-decoration:none;text-transform:uppercase;transition:color .3s;}
-.nr a:hover{color:#ffcc00;}
+  padding:.6rem 1.5rem;
+  background:linear-gradient(to right,rgba(60,20,0,.97),rgba(80,30,0,.95),rgba(60,20,0,.97));
+  border-bottom:1px solid rgba(255,120,0,.18);
+  backdrop-filter:blur(12px);}
+.nl{font-family:'Cinzel',serif;font-size:clamp(.68rem,2vw,.88rem);letter-spacing:.22em;color:#ffcc00;font-weight:700;
+  text-shadow:0 0 20px rgba(255,160,0,.5);}
+.nl span{color:rgba(255,180,0,.5);font-size:.85em;margin:0 .4em;}
+.nr{display:flex;gap:.8rem;align-items:center;}
+.nr a{font-family:'Cinzel',serif;font-size:clamp(.55rem,1.5vw,.7rem);letter-spacing:.12em;color:rgba(255,180,120,.7);
+  text-decoration:none;text-transform:uppercase;transition:all .25s;padding:.25rem .5rem;border-radius:2px;}
+.nr a:hover{color:#ffcc00;background:rgba(255,120,0,.1);}
+.nr-sep{color:rgba(255,120,0,.3);font-size:.7rem;}
 
 #fase-tit{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;width:92%;
-  font-family:'Cinzel',serif;font-size:clamp(1.6rem,6vw,3.4rem);font-weight:900;letter-spacing:.08em;
-  opacity:0;transition:opacity .5s;pointer-events:none;z-index:60;text-shadow:0 0 80px currentColor;}
-#fase-sub{position:fixed;top:calc(50% + 3.5rem);left:50%;transform:translateX(-50%);width:85%;text-align:center;
-  font-size:clamp(.75rem,2.5vw,.9rem);letter-spacing:.18em;color:#ffe8d0;
+  font-family:'Cinzel',serif;font-size:clamp(1.6rem,6vw,3.4rem);font-weight:900;letter-spacing:.1em;
+  opacity:0;transition:opacity .5s;pointer-events:none;z-index:60;
+  text-shadow:0 0 60px currentColor,0 0 120px currentColor,0 2px 4px rgba(0,0,0,.9);}
+#fase-sub{position:fixed;top:calc(50% + 3.8rem);left:50%;transform:translateX(-50%);width:min(85%,520px);text-align:center;
+  font-family:'Cinzel',serif;font-size:clamp(.68rem,2.2vw,.85rem);letter-spacing:.22em;
+  color:rgba(255,220,170,.85);background:rgba(0,0,0,.35);backdrop-filter:blur(4px);
+  border:1px solid rgba(255,120,0,.2);border-radius:2px;padding:.4rem .9rem;
   opacity:0;transition:opacity .5s;pointer-events:none;z-index:60;}
 
 #narrador{position:fixed;left:clamp(10px,1.5vw,18px);top:clamp(140px,18vh,180px);
-  text-align:left;width:min(230px,26vw);font-size:clamp(.74rem,1.5vw,.86rem);
-  color:#fff4e8;line-height:1.65;text-shadow:0 2px 14px rgba(0,0,0,1);
-  background:rgba(100,50,10,0.60);border-left:3px solid rgba(220,140,60,0.65);
-  padding:10px 13px;border-radius:0 8px 8px 0;
+  text-align:left;width:min(240px,27vw);font-size:clamp(.72rem,1.4vw,.84rem);
+  color:rgba(255,240,210,.92);line-height:1.75;
+  background:rgba(60,20,0,.72);
+  border:1px solid rgba(200,100,20,.3);
+  border-left:3px solid rgba(255,140,40,.8);
+  padding:12px 14px;border-radius:0 6px 6px 0;
+  backdrop-filter:blur(10px);
+  box-shadow:0 4px 24px rgba(0,0,0,.7),inset 0 0 20px rgba(80,30,0,.2);
   opacity:0;transition:opacity .7s;pointer-events:none;z-index:60;}
 
 #info-bab{position:fixed;left:0;right:0;bottom:clamp(5.5rem,12vh,7.5rem);
@@ -49,39 +70,55 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .ib-h{color:#ff4422;text-shadow:0 0 12px rgba(255,60,0,.7);}.ip-h{color:#ffdd00;text-shadow:0 0 12px rgba(255,220,0,.7);}
 
 #prog-wrap{position:fixed;bottom:clamp(55px,9vh,80px);left:50%;transform:translateX(-50%);
-  width:min(500px,88vw);opacity:0;transition:opacity .5s;pointer-events:none;z-index:60;}
-#prog-lbl{font-size:clamp(.55rem,1.5vw,.65rem);letter-spacing:.2em;color:#aa9977;margin-bottom:.5rem;text-align:center;text-transform:uppercase;}
-#prog-bar{height:2px;background:rgba(255,255,255,.1);position:relative;}
-#prog-fill{height:100%;background:linear-gradient(to right,#cc0000,#ff8800,#ffcc00);width:0%;transition:width .5s;}
+  width:min(540px,90vw);opacity:0;transition:opacity .5s;pointer-events:none;z-index:60;
+  background:rgba(60,20,0,.55);border:1px solid rgba(255,100,0,.18);border-radius:.4rem;
+  padding:.6rem .9rem .5rem;backdrop-filter:blur(8px);}
+#prog-lbl{font-family:'Cinzel',serif;font-size:clamp(.5rem,1.4vw,.6rem);letter-spacing:.25em;
+  color:rgba(255,180,80,.6);margin-bottom:.5rem;text-align:center;text-transform:uppercase;
+  display:flex;justify-content:space-between;align-items:center;}
+#prog-lbl-txt{flex:1;text-align:center;}
+#prog-pct{font-size:.62rem;color:#ff9944;font-weight:700;min-width:3ch;text-align:right;}
+#prog-bar{height:3px;background:rgba(255,255,255,.08);position:relative;border-radius:2px;overflow:visible;}
+#prog-fill{height:100%;background:linear-gradient(to right,#cc0000,#ff6600,#ffaa00,#ffdd44);width:0%;
+  transition:width .5s;border-radius:2px;box-shadow:0 0 8px rgba(255,120,0,.6);}
 .pd{position:absolute;top:50%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;border:2px solid;}
-#pd1{left:33%;border-color:#cc0000;}#pd2{left:66%;border-color:#ff8800;}#pd3{left:100%;border-color:#ffcc00;}
+#pd1{left:33%;border-color:#cc0000;box-shadow:0 0 6px #cc0000;}
+#pd2{left:66%;border-color:#ff8800;box-shadow:0 0 6px #ff8800;}
+#pd3{left:100%;border-color:#ffdd44;box-shadow:0 0 6px #ffdd44;}
 
 #btn{position:fixed;bottom:clamp(.8rem,2.5vh,1.4rem);left:50%;transform:translateX(-50%);
-  font-family:'Cinzel',serif;font-size:clamp(.82rem,2.2vw,1rem);letter-spacing:.18em;
-  background:linear-gradient(135deg,#4a0000,#9b1800,#cc2200);color:#fff;
-  border:1px solid rgba(255,80,0,.4);padding:clamp(.75rem,2vh,1rem) clamp(1.8rem,6vw,3.5rem);cursor:pointer;
+  font-family:'Cinzel',serif;font-size:clamp(.8rem,2vw,.95rem);letter-spacing:.2em;
+  background:linear-gradient(135deg,#3a0000 0%,#8a1200 40%,#cc2000 70%,#ff4400 100%);color:#fff;
+  border:1px solid rgba(255,100,0,.5);border-top:1px solid rgba(255,180,100,.3);
+  padding:clamp(.8rem,2vh,1.1rem) clamp(2rem,6vw,4rem);cursor:pointer;
   font-weight:700;text-transform:uppercase;z-index:100;white-space:nowrap;
-  box-shadow:0 0 50px rgba(200,40,0,.35);transition:all .3s;}
-#btn:hover{box-shadow:0 0 70px rgba(255,60,0,.6);letter-spacing:.23em;}
-#btn:disabled{opacity:.4;cursor:not-allowed;}
+  box-shadow:0 0 40px rgba(220,50,0,.4),0 0 80px rgba(180,30,0,.2),inset 0 1px 0 rgba(255,200,100,.15);
+  transition:all .3s;border-radius:2px;}
+#btn:hover{box-shadow:0 0 60px rgba(255,80,0,.7),0 0 120px rgba(200,40,0,.4);letter-spacing:.25em;
+  background:linear-gradient(135deg,#4a0000 0%,#aa1800 40%,#ee2800 70%,#ff6600 100%);}
+#btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none;}
 
 #sim-controls{
   position:fixed;bottom:clamp(.8rem,2.5vh,1.4rem);right:1.2rem;
-  display:none;gap:.5rem;z-index:101;
+  display:none;gap:.4rem;z-index:101;flex-direction:row;align-items:center;
 }
 #sim-controls button{
-  width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid rgba(255,120,0,.45);
-  background:rgba(30,8,0,.82);color:#ff9944;font-size:1.1rem;cursor:pointer;
+  width:2.5rem;height:2.5rem;border-radius:4px;
+  border:1px solid rgba(255,120,0,.35);
+  border-top:1px solid rgba(255,180,80,.2);
+  background:rgba(15,4,0,.88);color:#ff9944;font-size:1rem;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 0 18px rgba(200,60,0,.30);backdrop-filter:blur(6px);
-  transition:all .2s;
+  box-shadow:0 0 14px rgba(180,50,0,.25),inset 0 1px 0 rgba(255,150,50,.08);
+  backdrop-filter:blur(10px);transition:all .2s;
 }
 #sim-controls button:hover{
-  background:rgba(80,20,0,.92);border-color:rgba(255,160,0,.7);
-  box-shadow:0 0 28px rgba(255,80,0,.50);color:#ffcc88;transform:scale(1.1);
+  background:rgba(60,15,0,.95);border-color:rgba(255,150,0,.6);
+  box-shadow:0 0 22px rgba(255,80,0,.45),inset 0 1px 0 rgba(255,180,80,.15);
+  color:#ffcc88;transform:scale(1.08);
 }
-#btnPause{ font-size:1rem; }
-#btnRestart{ font-size:1.3rem; }
+#btnPause{ font-size:.95rem; }
+#btnRestart{ font-size:1.2rem; }
+#btnSpeed{ font-size:.75rem; font-family:'Cinzel',serif; letter-spacing:.04em; }
 
 /* ── PANEL RESUMEN FINAL ── */
 #resumen-panel{
@@ -147,10 +184,19 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 }
 .res-biblica span{color:#ff7733;font-size:1.1em;}
 
-#loading{position:fixed;inset:0;background:#762c00;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;z-index:300;transition:opacity .6s;}
-#loading p{font-family:'Cinzel',serif;color:#886644;font-size:clamp(.75rem,2vw,.9rem);letter-spacing:.3em;margin-top:1rem;text-transform:uppercase;}
-.spinner{width:40px;height:40px;border:2px solid rgba(255,180,0,.12);border-top:2px solid #ff8800;border-radius:50%;animation:spin 1s linear infinite;}
+#loading{position:fixed;inset:0;
+  background:radial-gradient(ellipse at center,#b05020 0%,#904020 50%,#602010 100%);
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;z-index:300;transition:opacity .8s;}
+#loading p{font-family:'Cinzel',serif;color:rgba(200,120,40,.7);font-size:clamp(.7rem,1.8vw,.85rem);
+  letter-spacing:.4em;margin-top:1.2rem;text-transform:uppercase;
+  text-shadow:0 0 20px rgba(255,100,0,.4);}
+.spinner{width:44px;height:44px;
+  border:1px solid rgba(255,180,0,.08);
+  border-top:2px solid rgba(255,120,0,.9);
+  border-right:1px solid rgba(255,80,0,.4);
+  border-radius:50%;animation:spin 1.2s cubic-bezier(.4,0,.6,1) infinite;
+  box-shadow:0 0 20px rgba(255,80,0,.3);}
 @keyframes spin{to{transform:rotate(360deg);}}
 
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:200;}
@@ -159,8 +205,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 #apophis-panel{
   position:fixed;top:2.6rem;left:50%;transform:translateX(-50%);
   z-index:90;width:min(96vw,900px);
-  background:linear-gradient(180deg,rgba(20,6,0,.72) 0%,rgba(20,6,0,.0) 100%);
-  border:none;padding:.35rem 0 .9rem;
+  background:linear-gradient(180deg,rgba(10,3,0,.85) 0%,rgba(10,3,0,.4) 60%,rgba(10,3,0,.0) 100%);
+  border:none;border-top:1px solid rgba(255,140,0,.12);
+  padding:.4rem 0 1.2rem;
   pointer-events:none;
   display:flex;flex-direction:column;align-items:center;gap:.18rem;
 }
@@ -199,13 +246,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 
   /* Panel de datos — oculto por defecto en móvil, se abre con botón */
   #apophis-panel{
-    top:2.6rem;width:100vw;padding:.25rem .4rem .4rem;
-    background:linear-gradient(180deg,rgba(10,3,0,.88) 0%,rgba(10,3,0,.0) 100%);
+    top:4rem;left:0;transform:none;width:100vw;padding:.3rem .4rem .5rem;
+    z-index:101;
+    background:linear-gradient(180deg,rgba(10,3,0,.7) 0%,rgba(10,3,0,.0) 100%);
     max-height:0;overflow:hidden;opacity:0!important;
     transition:max-height .35s ease,opacity .35s ease;
   }
   #apophis-panel.panel-visible{
-    max-height:120px;opacity:1!important;
+    max-height:200px;opacity:1!important;
   }
   #apophis-panel .ap-title{font-size:.62rem;letter-spacing:.1em;margin-bottom:.08rem;}
   #apophis-panel .ap-row{gap:.5rem;justify-content:space-around;flex-wrap:nowrap;}
@@ -247,7 +295,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
   .ih{font-size:.62rem!important;letter-spacing:.08em!important;margin-bottom:.2rem!important;}
 
   #btn{font-size:.72rem;padding:.7rem 2rem;letter-spacing:.12em;bottom:.5rem;}
-  #prog-wrap{bottom:3rem;width:92vw;}
+  #prog-wrap{bottom:3.6rem;width:92vw;}
+  #sim-controls{bottom:.5rem!important;right:.6rem;}
+  #btn-toggle-panel{top:7rem!important;right:.5rem!important;width:2rem;height:2rem;z-index:102!important;}
 }
 
 /* Botón toggle panel datos — solo visible en móvil */
@@ -352,15 +402,28 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
   <div id="resumen-inner"></div>
 </div>
 
+<!-- ── IFRAME CONSECUENCIAS FINAL ── -->
+<div id="consec-overlay" style="display:none;position:fixed;inset:0;z-index:210;background:rgba(10,2,0,0.96);backdrop-filter:blur(8px);flex-direction:column;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.2rem;background:rgba(80,20,0,.9);border-bottom:1px solid rgba(255,100,0,.3);">
+    <span style="font-family:'Cinzel',serif;font-size:clamp(.7rem,2vw,.95rem);letter-spacing:.2em;color:#ffcc44;text-shadow:0 0 20px rgba(255,160,0,.5);">🌍 CONSECUENCIAS GLOBALES — APOPHIS 2029</span>
+    <div style="display:flex;gap:.7rem;align-items:center;">
+      <button onclick="reiniciarDesdeConsec()" style="font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.12em;background:rgba(60,15,0,.9);border:1px solid rgba(255,100,0,.4);color:#ff9944;padding:.35rem .8rem;border-radius:3px;cursor:pointer;">↺ REINICIAR</button>
+      <button onclick="document.getElementById('consec-overlay').style.display='none'" style="font-family:'Cinzel',serif;font-size:.85rem;background:rgba(80,10,0,.85);border:1px solid #cc3300;color:#ff8844;width:2.2rem;height:2.2rem;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>
+    </div>
+  </div>
+  <iframe id="consec-frame" src="" style="flex:1;width:100%;border:none;" scrolling="yes"></iframe>
+</div>
+
 <div id="sim-controls">
   <button id="btnPause" title="Pausar" onclick="window.togglePause()">&#10074;&#10074;</button>
   <button id="btnRestart" title="Reiniciar" onclick="window.restartSim()">&#8635;</button>
+  <button id="btnSpeed" title="Velocidad" onclick="window.cycleSpeed()">1×</button>
 </div>
 
 <!-- Three.js + D3 + TopoJSON -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.165.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 (function(){
@@ -463,6 +526,187 @@ var TSUNAMI_TARGETS = [
   {name:'HAWAII',lon:-157,lat:21,eta:'3h',col:'#55bbff',casualties:'1.5M víctimas',oLat:-32.5425,oLon:-135.5789}
 ];
 
+// Países que quedan bajo el agua tras el tsunami — se ocultan de las etiquetas
+var SUBMERGED_NAMES = new Set([
+  // Pacífico
+  'AUSTRALIA','N.ZELANDA','INDONESIA','N.GUINEA','JAPÓN','FILIPINAS',
+  'CHILE','ARGENTINA','PERÚ','COLOMBIA','MÉXICO','ECUADOR',
+  'GUATEMALA','EL SALVADOR','HONDURAS','NICARAGUA','COSTA RICA','PANAMÁ','HAWAII',
+  'BOLIVIA','EE.UU.','URUGUAY',
+  // Atlántico / Caribe
+  'BRASIL','VENEZUELA','GUYANA','SURINAM','PARAGUAY',
+  'CUBA','HAITÍ','REP. DOM.','JAMAICA','TRINIDAD','BELICE',
+  // Índico / Asia
+  'INDIA','SRI LANKA','BANGLADESH','MYANMAR','TAILANDIA','VIETNAM',
+  'CHINA','COREA','TIMOR'
+]);
+var tsunamiDispatched=false; // se activa cuando inicia el tsunami
+
+// ── ZONAS SUMERGIDAS: polígonos geográficos proyectados sobre el canvas 2D ──
+var _floodApplied=false;
+var _origEarthTex=null;
+
+// Zonas inundadas: coordenadas en espacio de textura equirectangular (0-1 × 0-1)
+// Cada zona es un conjunto de puntos [lon(-180..180), lat(90..-90)] que forman un polígono
+var FLOOD_ZONES=[
+  // ── MÉXICO completo (Pacífico + interior afectado) ──
+  [[-118,32],[-110,24],[-96,16],[-90,14],[-86,16],[-90,18],[-95,19],
+   [-102,22],[-106,24],[-110,26],[-114,30],[-118,32]],
+  // ── GUATEMALA completo ──
+  [[-92,18],[-88,16],[-88,14],[-90,13],[-92,14],[-92,18]],
+  // ── EL SALVADOR completo ──
+  [[-90,14],[-88,14],[-87,13],[-88,13],[-90,13],[-90,14]],
+  // ── HONDURAS completo ──
+  [[-89,16],[-84,16],[-83,14],[-86,14],[-88,15],[-89,16]],
+  // ── NICARAGUA completo ──
+  [[-87,15],[-83,13],[-83,11],[-86,11],[-87,13],[-87,15]],
+  // ── COSTA RICA completo ──
+  [[-86,11],[-83,11],[-82,9],[-84,9],[-86,10],[-86,11]],
+  // ── PANAMÁ completo ──
+  [[-83,9],[-77,8],[-77,9],[-79,9],[-81,9],[-83,9]],
+  // ── COLOMBIA completo ──
+  [[-77,8],[-76,2],[-78,-2],[-74,-2],[-70,1],[-67,2],[-67,8],[-72,12],[-74,10],[-77,8]],
+  // ── ECUADOR completo ──
+  [[-80,-2],[-75,-2],[-75,-5],[-78,-5],[-80,-2]],
+  // ── PERÚ completo ──
+  [[-81,-3],[-70,-3],[-68,-10],[-68,-18],[-70,-18],[-75,-14],[-77,-8],[-80,-4],[-81,-3]],
+  // ── BOLIVIA completo ──
+  [[-70,-10],[-58,-10],[-58,-22],[-68,-22],[-70,-18],[-70,-10]],
+  // ── CHILE completo ──
+  [[-70,-18],[-66,-18],[-64,-24],[-64,-35],[-66,-42],[-68,-52],[-66,-56],
+   [-64,-52],[-66,-44],[-66,-36],[-68,-28],[-70,-22],[-70,-18]],
+  // ── ARGENTINA — toda la costa atlántica + interior afectado ──
+  [[-58,-22],[-50,-24],[-48,-28],[-48,-34],[-52,-38],[-56,-42],
+   [-60,-46],[-64,-50],[-68,-54],[-70,-56],[-72,-54],[-68,-50],
+   [-66,-46],[-64,-42],[-66,-38],[-68,-34],[-70,-28],[-70,-22],
+   [-66,-20],[-62,-22],[-58,-22]],
+  // ── AUSTRALIA completo ──
+  [[114,-22],[124,-16],[136,-12],[140,-14],[148,-20],[152,-28],[152,-36],
+   [146,-40],[136,-36],[126,-34],[118,-32],[114,-28],[114,-22]],
+  // ── INDONESIA completo ──
+  [[96,4],[100,2],[104,-2],[108,-8],[114,-8],[120,-8],[126,-6],[132,-2],[136,-4],
+   [134,-8],[128,-6],[122,-2],[116,-4],[110,-6],[106,-6],[102,-2],[98,2],[96,4]],
+  // ── FILIPINAS completo ──
+  [[118,8],[118,16],[120,20],[124,20],[126,16],[126,10],[122,6],[118,8]],
+  // ── JAPÓN completo ──
+  [[129,31],[131,34],[134,36],[136,38],[138,40],[140,44],[142,44],
+   [144,42],[142,38],[140,36],[138,34],[136,32],[134,32],[131,33],[129,31]],
+  // ── NUEVA GUINEA completo ──
+  [[130,-2],[134,-4],[138,-6],[142,-8],[148,-8],[150,-6],[148,-4],
+   [144,-4],[140,-4],[136,-4],[132,-2],[130,-2]],
+  // ── NUEVA ZELANDA completo ──
+  [[166,-46],[168,-42],[172,-38],[174,-36],[176,-38],[174,-42],
+   [172,-44],[170,-46],[168,-46],[166,-46]],
+  // ── HAWAII completo ──
+  [[-162,22],[-156,22],[-154,20],[-154,18],[-158,18],[-162,20],[-162,22]],
+  // ── EE.UU. — Costa Oeste (California, Oregon, Washington) ──
+  [[-124,49],[-122,48],[-122,46],[-124,44],[-124,42],[-122,38],
+   [-118,34],[-117,33],[-114,32],[-114,36],[-116,38],[-120,40],
+   [-122,44],[-122,47],[-124,49]],
+  // ── EE.UU. — Costa Este (Atlántico) ──
+  [[-82,25],[-80,25],[-76,34],[-74,40],[-72,41],[-70,42],
+   [-68,44],[-68,44],[-70,43],[-74,40],[-76,36],[-80,32],
+   [-82,28],[-82,25]],
+  // ── URUGUAY ──
+  [[-58,-30],[-53,-30],[-53,-33],[-56,-34],[-58,-33],[-58,-30]],
+  // ── BRASIL (costa atlántica) ──
+  [[-35,-4],[-35,-10],[-38,-14],[-39,-18],[-40,-20],[-41,-22],[-43,-23],
+   [-44,-23],[-46,-24],[-48,-26],[-50,-28],[-52,-32],[-52,-34],
+   [-50,-28],[-44,-23],[-40,-20],[-35,-10],[-35,-4]],
+  // ── VENEZUELA (costa caribe) ──
+  [[-73,12],[-68,12],[-64,11],[-60,11],[-60,8],[-64,10],[-68,10],[-73,10],[-73,12]],
+  // ── GUYANA / SURINAM (costa norte) ──
+  [[-60,8],[-53,6],[-52,4],[-56,4],[-60,6],[-60,8]],
+  // ── CUBA ──
+  [[-85,22],[-80,23],[-75,22],[-74,20],[-78,20],[-82,20],[-85,22]],
+  // ── HAITÍ / REP. DOM. ──
+  [[-74,20],[-70,20],[-68,19],[-70,18],[-74,18],[-74,20]],
+  // ── JAMAICA ──
+  [[-78,18],[-76,18],[-76,17],[-78,17],[-78,18]],
+  // ── TRINIDAD ──
+  [[-62,11],[-60,11],[-60,10],[-62,10],[-62,11]],
+  // ── BELICE (costa caribe) ──
+  [[-88,18],[-87,18],[-87,16],[-88,16],[-88,18]],
+  // ── INDIA (costa oeste) ──
+  [[68,24],[70,20],[72,18],[76,10],[80,8],[80,12],[76,14],[72,20],[68,24]],
+  // ── SRI LANKA ──
+  [[80,10],[82,10],[82,6],[80,6],[80,10]],
+  // ── BANGLADESH (costa) ──
+  [[88,22],[92,22],[92,20],[90,20],[88,22]],
+  // ── MYANMAR (costa) ──
+  [[92,22],[98,16],[98,14],[96,16],[92,20],[92,22]],
+  // ── TAILANDIA (costa oeste y golfo) ──
+  [[98,8],[100,6],[102,4],[104,2],[104,6],[102,8],[100,10],[98,8]],
+  // ── VIETNAM (costa este) ──
+  [[104,22],[108,18],[110,14],[108,10],[106,10],[108,14],[108,18],[104,22]],
+  // ── CHINA SUR (costa) ──
+  [[110,20],[114,22],[118,24],[120,26],[120,22],[116,20],[110,18],[110,20]],
+  // ── COREA DEL SUR (costa) ──
+  [[126,34],[128,36],[130,36],[130,34],[128,32],[126,34]],
+  // ── TIMOR ESTE ──
+  [[124,-8],[127,-8],[127,-10],[124,-10],[124,-8]],
+];
+
+function drawSubmergedWater(){
+  if(!tsunamiDispatched||!earthMesh||!earthMesh.material||!earthMesh.material.map) return;
+  if(_floodApplied) return;
+  var img=earthMesh.material.map.image;
+  // Compatible con HTMLImageElement e ImageBitmap (THREE r165+)
+  if(!img||(img.width||img.naturalWidth||0)<1) return;
+
+  _floodApplied=true;
+  _origEarthTex=earthMesh.material.map;
+
+  var W=2048,H=1024;
+  var tc=document.createElement('canvas');
+  tc.width=W; tc.height=H;
+  var tcx=tc.getContext('2d');
+
+  var oceanCol='rgb(14,46,78)'; // azul océano profundo por defecto
+  try{
+    tcx.drawImage(img,0,0,W,H);
+    // Muestrear Pacífico central (lon=-140, lat=-10)
+    var sx=Math.round((-140+180)/360*W);
+    var sy=Math.round((90-(-10))/180*H);
+    var sd=tcx.getImageData(sx,sy,1,1).data;
+    if(sd[2]>40) oceanCol='rgb('+sd[0]+','+sd[1]+','+sd[2]+')';
+  } catch(e){
+    // CORS u otro error — continuar con color por defecto
+    tcx.clearRect(0,0,W,H);
+    try{ tcx.drawImage(img,0,0,W,H); }catch(e2){}
+  }
+
+  FLOOD_ZONES.forEach(function(zone){
+    function poly(){
+      tcx.beginPath();
+      zone.forEach(function(ll,i){
+        var x=(ll[0]+180)/360*W;
+        var y=(90-ll[1])/180*H;
+        if(i===0) tcx.moveTo(x,y); else tcx.lineTo(x,y);
+      });
+      tcx.closePath();
+    }
+    // Borde muy difuminado para transición suave
+    tcx.filter='blur(40px)';
+    poly(); tcx.fillStyle=oceanCol; tcx.fill();
+    // Relleno medio
+    tcx.filter='blur(14px)';
+    poly(); tcx.fillStyle=oceanCol; tcx.fill();
+    // Interior sólido (3 pasadas para garantizar cobertura)
+    tcx.filter='blur(4px)';
+    poly(); tcx.fillStyle=oceanCol; tcx.fill();
+    tcx.filter='none';
+    poly(); tcx.fillStyle=oceanCol; tcx.fill();
+    poly(); tcx.fillStyle=oceanCol; tcx.fill();
+  });
+
+  var newTex=new THREE.CanvasTexture(tc);
+  newTex.anisotropy=4;
+  newTex.needsUpdate=true;
+  earthMesh.material.map=newTex;
+  earthMesh.material.needsUpdate=true;
+}
+
 var ALFA_TARGETS = [
   {name:'TURQUÍA',lon:35,lat:39,efecto:'⚠ Polvo y sismos',col:'#ffaa00',angle:112},
   {name:'SIRIA',lon:38,lat:35,efecto:'🔥 Onda de choque',col:'#ff5500',angle:152},
@@ -532,7 +776,7 @@ function buildEarth(){
   loader.crossOrigin='anonymous';
 
   // Texturas NASA / Solar System Scope (dominio público / CC BY 4.0)
-  var BASE='https://unpkg.com/three-globe/example/img/';
+  var BASE='https://cdn.jsdelivr.net/npm/three-globe/example/img/';
 
   // 1. Textura principal: Blue Marble (foto satélite NASA)
   loader.load(BASE+'earth-blue-marble.jpg',
@@ -595,7 +839,7 @@ function buildEarth(){
 // ── INICIAR THREE.JS ──
 function initThree(){
   THREE_scene=new THREE.Scene();
-  THREE_scene.background=new THREE.Color(0x762c00);
+  THREE_scene.background=new THREE.Color(0xa84020);
 
   // Luz ambiente suave (ilumina zonas en sombra sin aplanarlas)
   var ambLight=new THREE.AmbientLight(0x223344,0.55);
@@ -672,6 +916,12 @@ function globeViz(lon,lat,thr){ return isVisible(lon,lat,thr); }
 
 // ── ESTADO ──
 var t=0,fase=0,simOK=false;
+var showLabels=true;
+// ── ESTADOS ATMOSFÉRICOS ──
+var atmoPhase=0; // 0=normal 1=polvo 2=oscuro 3=aurora
+var atmoDust=0,atmoNight=0,atmoAurora=0,atmoLightning=0;
+var dustParticles=[],lightningBolts=[],auroraArcs=[];
+var atmoDustTarget=0,atmoNightTarget=0,atmoAuroraTarget=0;
 var rotLon=0,rotLat=0,tgtLon=0,tgtLat=0;
 var aphX=0,aphY=0,aphRot=0;
 var aphTrail=[];
@@ -723,6 +973,8 @@ function doFlash(d){
 function setP(p){
   var pct=Math.min(100,p);
   progFill.style.width=pct+'%';
+  var pctEl=document.getElementById('prog-pct');
+  if(pctEl) pctEl.textContent=Math.round(pct)+'%';
   var pd1El=document.getElementById('pd1'),pd2El=document.getElementById('pd2'),pd3El=document.getElementById('pd3');
   if(pd1El) pd1El.style.background=pct>=33?'#cc0000':'';
   if(pd2El) pd2El.style.background=pct>=66?'#ff8800':'';
@@ -919,6 +1171,286 @@ function mkFragMeteorito(cx,cy,count,speed){
     escombros[escombros.length-1].maxV=escombros[escombros.length-1].vida;
   }
 }
+// ── CONSECUENCIAS ATMOSFÉRICAS ──
+function lerp(a,b,t){return a+(b-a)*t;}
+var _atmoDt=0.004;
+function updateAtmo(){
+  atmoDust=lerp(atmoDust,atmoDustTarget,_atmoDt*2);
+  atmoNight=lerp(atmoNight,atmoNightTarget,_atmoDt*1.5);
+  atmoAurora=lerp(atmoAurora,atmoAuroraTarget,_atmoDt*1.8);
+}
+
+function drawDustCurtain(){
+  if(atmoDust<=0.01) return;
+  // Capas de polvo atmosférico sobre el globo
+  var cx2=CX,cy2=GY,r2=R*1.05;
+  // Nube de polvo que se expande
+  for(var i=0;i<3;i++){
+    var ang=t*0.08+i*2.1;
+    var ex=cx2+Math.cos(ang)*R*0.6*(0.3+i*0.3);
+    var ey=cy2+Math.sin(ang*0.7)*R*0.4*(0.3+i*0.2);
+    var er=R*(0.5+i*0.4)*atmoDust;
+    var dg=fctx.createRadialGradient(ex,ey,0,ex,ey,er);
+    var alpha=(0.18-i*0.04)*atmoDust;
+    dg.addColorStop(0,'rgba(140,80,20,'+alpha+')');
+    dg.addColorStop(0.5,'rgba(100,55,10,'+(alpha*0.6)+')');
+    dg.addColorStop(1,'rgba(80,40,5,0)');
+    fctx.beginPath(); fctx.arc(ex,ey,er,0,Math.PI*2);
+    fctx.fillStyle=dg; fctx.fill();
+  }
+  // Velo global de polvo
+  var vg=fctx.createRadialGradient(cx2,cy2,R*0.6,cx2,cy2,R*1.3);
+  vg.addColorStop(0,'rgba(120,65,10,0)');
+  vg.addColorStop(0.6,'rgba(100,55,8,'+(0.12*atmoDust)+')');
+  vg.addColorStop(1,'rgba(60,30,5,'+(0.25*atmoDust)+')');
+  fctx.beginPath(); fctx.arc(cx2,cy2,R*1.3,0,Math.PI*2);
+  fctx.fillStyle=vg; fctx.fill();
+}
+
+function drawNightVeil(){
+  if(atmoNight<=0.01) return;
+  // Oscurecimiento solar — velo oscuro-naranja sobre el globo
+  var vg=fctx.createRadialGradient(CX,GY,R*0.3,CX,GY,R*1.5);
+  var na=atmoNight*0.55;
+  vg.addColorStop(0,'rgba(20,8,0,'+na+')');
+  vg.addColorStop(0.5,'rgba(10,4,0,'+(na*0.8)+')');
+  vg.addColorStop(0.85,'rgba(50,20,0,'+(na*0.6)+')');
+  vg.addColorStop(1,'rgba(80,30,0,'+(na*0.4)+')');
+  fctx.beginPath(); fctx.arc(CX,GY,R*1.5,0,Math.PI*2);
+  fctx.fillStyle=vg; fctx.fill();
+  // Borde anaranjado tipo puesta de sol permanente
+  var sg=fctx.createRadialGradient(CX,GY,R*0.9,CX,GY,R*1.15);
+  sg.addColorStop(0,'rgba(0,0,0,0)');
+  sg.addColorStop(0.6,'rgba(180,70,0,'+(atmoNight*0.3)+')');
+  sg.addColorStop(1,'rgba(220,100,0,'+(atmoNight*0.5)+')');
+  fctx.beginPath(); fctx.arc(CX,GY,R*1.15,0,Math.PI*2);
+  fctx.fillStyle=sg; fctx.fill();
+}
+
+// ── TORMENTA GEOMAGNÉTICA CATASTRÓFICA POST-IMPACTO ──
+// Tras impactos de esta magnitud el campo magnético colapsa:
+// auroras rojas/violetas cubren latitudes bajas, bandas caóticas, pulsaciones globales
+var _auroraT=0, _auroraRays=[];
+// Bandas de tormenta: cada una es un arco horizontal que cruza el globo
+var _auroraBands=[];
+function _initAuroraBands(){
+  _auroraBands=[];
+  // 10 bandas caóticas a distintas latitudes (no solo en los polos)
+  var latitudes=[-0.80,-0.55,-0.30,-0.08,0.15,0.38,0.60,0.78,-0.44,0.44];
+  var hues=[0,280,145,300,155,290,138,8,165,270];
+  latitudes.forEach(function(latFrac,idx){
+    var cy=GY - latFrac*R;
+    // Ancho visible del arco según latitud (perspectiva esférica)
+    var cosLat=Math.sqrt(Math.max(0,1-latFrac*latFrac));
+    var rx=R*cosLat;
+    var ry=rx*0.22; // achatamiento por perspectiva
+    _auroraBands.push({
+      cy:cy, rx:rx, ry:ry,
+      hue: hues[idx],
+      phase: Math.random()*Math.PI*2,
+      speed: 0.3+Math.random()*0.5,
+      thick: R*(0.012+Math.random()*0.025),
+      bright: 0.6+Math.random()*0.4,
+      warp: Math.random()*Math.PI*2,  // deformación ondulante
+      warpSpeed: 0.15+Math.random()*0.3
+    });
+  });
+}
+
+function drawAuroraEffect(){
+  if(atmoAurora<=0.01) return;
+  _auroraT+=0.016;
+  var T=_auroraT;
+  if(_auroraBands.length===0) _initAuroraBands();
+
+  fctx.save();
+  fctx.beginPath(); fctx.arc(CX,GY,R*0.995,0,Math.PI*2); fctx.clip();
+
+  // ── CAPA BASE: Resplandor global de plasma ionizado ──
+  // Tras el impacto la atmósfera entera se ioniza — rojo/naranja en el limbo
+  var rimGrd=fctx.createRadialGradient(CX,GY,R*0.6,CX,GY,R*1.0);
+  rimGrd.addColorStop(0,'rgba(0,0,0,0)');
+  rimGrd.addColorStop(0.65,'rgba(0,0,0,0)');
+  rimGrd.addColorStop(0.80,'rgba(180,0,80,'+(0.015*atmoAurora)+')');
+  rimGrd.addColorStop(0.90,'rgba(255,30,0,'+(0.025*atmoAurora)+')');
+  rimGrd.addColorStop(0.97,'rgba(100,0,180,'+(0.018*atmoAurora)+')');
+  rimGrd.addColorStop(1,   'rgba(0,0,0,0)');
+  fctx.fillStyle=rimGrd;
+  fctx.beginPath(); fctx.arc(CX,GY,R,0,Math.PI*2); fctx.fill();
+
+  // ── CAPA PRINCIPAL: Bandas caóticas de aurora a múltiples latitudes ──
+  _auroraBands.forEach(function(b){
+    if(b.rx<R*0.08) return; // banda muy pequeña, saltar
+    var ph=T*b.speed+b.phase;
+    var wph=T*b.warpSpeed+b.warp;
+
+    // La banda pulsa en intensidad — tormenta caótica, no constante
+    var pulse=0.3+0.7*Math.abs(Math.sin(ph*0.7));
+    var alpha=(0.06+0.07*pulse)*atmoAurora*b.bright;
+    if(alpha<0.015) return;
+
+    // Color: rojo/violeta/verde dependiendo de altitud y estado
+    // Rojo dominante (oxígeno alto) + verde (oxígeno bajo) + violeta (nitrógeno)
+    var h=b.hue;
+    var hShift=Math.sin(ph*0.4)*18; // el color oscila levemente
+    var finalH=(h+hShift+360)%360;
+
+    // Dibujar la banda como un arco elíptico con ondulación
+    // Subdividimos el arco en segmentos para aplicar ondulación
+    var N=80;
+    var pts=[];
+    for(var i=0;i<=N;i++){
+      var ang=(i/N)*Math.PI*2;
+      // Ondulación radial: la banda no es perfectamente circular
+      var waveR=1 + 0.04*Math.sin(ang*3+wph) + 0.025*Math.sin(ang*7+ph);
+      var px=CX + Math.cos(ang)*b.rx*waveR;
+      // Ondulación vertical: la banda sube y baja
+      var waveY=b.ry*0.3*Math.sin(ang*4+wph*1.3);
+      var py=b.cy + Math.sin(ang)*b.ry*waveR + waveY;
+      pts.push([px,py]);
+    }
+
+    // Trazar la banda con gradiente de grosor variable
+    for(var j=0;j<N;j++){
+      var segPulse=0.5+0.5*Math.sin(ph+j*0.08);
+      var segAlpha=alpha*(0.5+0.5*segPulse);
+      if(segAlpha<0.01) continue;
+      fctx.lineWidth=b.thick*(0.4+0.9*segPulse);
+      fctx.strokeStyle='hsla('+finalH.toFixed(0)+',100%,60%,'+segAlpha.toFixed(3)+')';
+      fctx.shadowColor='hsla('+finalH.toFixed(0)+',100%,75%,0.25)';
+      fctx.shadowBlur=R*0.012;
+      fctx.beginPath();
+      fctx.moveTo(pts[j][0],pts[j][1]);
+      fctx.lineTo(pts[j+1][0],pts[j+1][1]);
+      fctx.stroke();
+    }
+    fctx.shadowBlur=0;
+
+    // Segunda pasada más delgada y brillante (núcleo luminoso de la banda)
+    fctx.lineWidth=b.thick*0.3;
+    fctx.strokeStyle='hsla('+finalH.toFixed(0)+',80%,88%,'+(alpha*0.4).toFixed(3)+')';
+    fctx.beginPath();
+    pts.forEach(function(pt,i){ i===0?fctx.moveTo(pt[0],pt[1]):fctx.lineTo(pt[0],pt[1]); });
+    fctx.stroke();
+  });
+
+  // ── CAPA SUPERIOR: Destellos de pulsación geomagnética ──
+  // Pulsos de luz que se expanden como ondas desde los polos magnéticos (desplazados)
+  var poleOffX=R*0.15*Math.sin(T*0.08); // los polos magnéticos se mueven con el impacto
+  var poles2=[{cx:CX+poleOffX,cy:GY-R*0.65},{cx:CX-poleOffX,cy:GY+R*0.65}];
+  poles2.forEach(function(pole){
+    for(var pi=0;pi<3;pi++){
+      var pPh=T*0.9+pi*2.1;
+      var pRadius=R*(0.15+0.45*((pPh%(Math.PI*2))/(Math.PI*2)));
+      var pAlpha=(0.18-pRadius/(R*0.5))*atmoAurora;
+      if(pAlpha<0.01) continue;
+      var pg=fctx.createRadialGradient(pole.cx,pole.cy,0,pole.cx,pole.cy,pRadius);
+      pg.addColorStop(0,'rgba(0,0,0,0)');
+      pg.addColorStop(0.7,'rgba(0,0,0,0)');
+      pg.addColorStop(0.88,'rgba(100,255,80,'+(pAlpha*0.5).toFixed(3)+')');
+      pg.addColorStop(0.95,'rgba(200,100,255,'+(pAlpha*0.4).toFixed(3)+')');
+      pg.addColorStop(1,'rgba(0,0,0,0)');
+      fctx.fillStyle=pg;
+      fctx.beginPath(); fctx.arc(pole.cx,pole.cy,pRadius,0,Math.PI*2); fctx.fill();
+    }
+  });
+
+  fctx.restore();
+}
+
+var _ltT=0,_ltBolts=[];
+
+// Genera árbol de rayo: segmentos con grosor decreciente y zigzag fractal
+// Basado en el algoritmo de subdivisión midpoint con jitter perpendicular
+function _ltSplit(x1,y1,x2,y2,depth,w,segs){
+  if(depth===0||w<0.18){ segs.push({x1:x1,y1:y1,x2:x2,y2:y2,w:w}); return; }
+  var len=Math.hypot(x2-x1,y2-y1);
+  // Vector perpendicular normalizado
+  var nx=(-(y2-y1))/len, ny=(x2-x1)/len;
+  // Jitter mayor en segmentos largos (aspecto natural)
+  var jitter=(Math.random()-.5)*len*(0.38+0.18*(5-depth)/5);
+  var mx=(x1+x2)/2+nx*jitter;
+  var my=(y1+y2)/2+ny*jitter;
+  _ltSplit(x1,y1,mx,my,depth-1,w*0.82,segs);
+  _ltSplit(mx,my,x2,y2,depth-1,w*0.82,segs);
+  // Rama lateral (probabilidad alta en profundidades altas)
+  if(depth>=3&&Math.random()<0.6){
+    var ang=(Math.random()<0.5?1:-1)*(0.4+Math.random()*0.6);
+    var cos=Math.cos(ang),sin=Math.sin(ang);
+    var ddx=((x2-x1)*cos-(y2-y1)*sin)*0.5;
+    var ddy=((x2-x1)*sin+(y2-y1)*cos)*0.5;
+    _ltSplit(mx,my,mx+ddx,my+ddy,depth-2,w*0.48,segs);
+  }
+}
+
+function spawnLightning(){
+  if(_ltBolts.length>5) return;
+  // Origen en el borde exterior del globo (nube de tormenta)
+  var ang=Math.random()*Math.PI*2;
+  var rO=R*(1.00+Math.random()*0.06);
+  var ox=CX+Math.cos(ang)*rO, oy=GY+Math.sin(ang)*rO*0.75;
+  // Destino: hacia el interior, en dirección al centro pero desviado
+  var inAng=ang+Math.PI+(Math.random()-.5)*0.7;
+  var dist=R*(0.38+Math.random()*0.42);
+  var ex=ox+Math.cos(inAng)*dist, ey=oy+Math.sin(inAng)*dist;
+  var segs=[];
+  _ltSplit(ox,oy,ex,ey,6,2.8,segs);
+  var maxLife=6+Math.floor(Math.random()*5);
+  _ltBolts.push({segs:segs,life:maxLife,maxLife:maxLife,ox:ox,oy:oy});
+}
+
+function _drawSegs(segs,alpha,col,blur,scale){
+  fctx.save();
+  fctx.globalAlpha=alpha; fctx.strokeStyle=col;
+  fctx.shadowColor=col; fctx.shadowBlur=blur;
+  fctx.lineCap='round'; fctx.lineJoin='round';
+  segs.forEach(function(s){
+    fctx.lineWidth=Math.max(0.3,s.w*scale);
+    fctx.beginPath(); fctx.moveTo(s.x1,s.y1); fctx.lineTo(s.x2,s.y2); fctx.stroke();
+  });
+  fctx.shadowBlur=0; fctx.restore();
+}
+
+function drawLightning(){
+  var intensity=Math.max(atmoDust,atmoAurora);
+  if(intensity<=0.12) return;
+  _ltT++;
+  if(_ltT%12===0&&intensity>0.18){
+    var n=1+Math.floor(intensity*1.4);
+    for(var k=0;k<n;k++) spawnLightning();
+  }
+  for(var i=_ltBolts.length-1;i>=0;i--){
+    var b=_ltBolts[i]; b.life--;
+    if(b.life<=0){_ltBolts.splice(i,1);continue;}
+    var fade=b.life/b.maxLife;
+    var a=fade*intensity;
+    // Flash difuso en el origen al nacer
+    if(b.life>b.maxLife-2){
+      fctx.save(); fctx.globalAlpha=a*0.28;
+      var fg=fctx.createRadialGradient(b.ox,b.oy,0,b.ox,b.oy,R*0.16);
+      fg.addColorStop(0,'rgba(200,220,255,0.9)'); fg.addColorStop(1,'rgba(100,160,255,0)');
+      fctx.fillStyle=fg;
+      fctx.beginPath(); fctx.arc(b.ox,b.oy,R*0.16,0,Math.PI*2); fctx.fill();
+      fctx.restore();
+    }
+    // 4 capas: halo amplio → glow → cuerpo → núcleo blanco
+    _drawSegs(b.segs, a*0.08, '#88aaff', 30, 5.0);  // halo exterior muy suave
+    _drawSegs(b.segs, a*0.25, '#aaccff', 14, 2.2);  // glow azul
+    _drawSegs(b.segs, a*0.75, '#cce0ff', 5,  1.0);  // cuerpo coloreado
+    _drawSegs(b.segs, a*0.95, '#ffffff',  2,  0.35); // núcleo blanco puro
+  }
+}
+
+function drawAtmoConsequences(){
+  updateAtmo();
+  drawNightVeil();
+  drawDustCurtain();
+  drawAuroraEffect();
+  drawLightning();
+  // Reset shadow para no contaminar el resto del canvas
+  fctx.shadowBlur=0; fctx.shadowColor='transparent'; fctx.globalAlpha=1;
+}
+
 function drawEscombros(){
   for(var i=escombros.length-1;i>=0;i--){
     var e=escombros[i];
@@ -955,7 +1487,7 @@ function drawEscombros(){
 
 // ── TSUNAMI ──
 function iniciarTsunami(){
-  showTsunami=true; tsunamiAge=0; tsunamiLines=[];
+  showTsunami=true; tsunamiAge=0; tsunamiLines=[]; tsunamiDispatched=true;
   var oLon=-135.5789,oLat=-32.5425;
   TSUNAMI_TARGETS.forEach(function(tt){
     tsunamiLines.push({oLon:oLon,oLat:oLat,lon:tt.lon,lat:tt.lat,
@@ -1595,8 +2127,9 @@ function drawBetaBlast(){
   var bx=pac[0],by=pac[1];
   if(!globeViz(-135.5789,-32.5425,0)) return;
   var holePhase=Math.min(betaBlastAge/55,1);
-  var holeDecay=betaBlastAge>80?Math.max(0,1-(betaBlastAge-80)/70):1;
-  var holeR=holePhase*R*0.20*holeDecay;
+  // Cráter oceánico permanente — no desaparece
+  var holeDecay=1;
+  var holeR=holePhase*R*0.22*holeDecay;
   if(holeR>2){
     fctx.save();
     var holeGrad=fctx.createRadialGradient(bx,by,0,bx,by,holeR);
@@ -1620,6 +2153,7 @@ function drawBetaBlast(){
     fctx.strokeStyle=bCols[bi]; fctx.lineWidth=bi<2?3.5:(bi<4?2.4:1.6);
     fctx.beginPath(); fctx.arc(bx,by,bRadius,0,Math.PI*2); fctx.stroke(); fctx.restore();
   }
+  // Vapor/columna inicial
   var steamA=Math.min(betaBlastAge/25,1)*Math.max(0,1-(betaBlastAge-45)/55);
   if(steamA>0){
     fctx.save(); fctx.globalAlpha=steamA*0.65;
@@ -1627,6 +2161,46 @@ function drawBetaBlast(){
     steamGrad.addColorStop(0,'rgba(255,255,255,0.95)'); steamGrad.addColorStop(0.4,'rgba(180,230,255,0.65)');
     steamGrad.addColorStop(1,'rgba(0,100,200,0)');
     fctx.beginPath(); fctx.arc(bx,by,R*0.14,0,Math.PI*2); fctx.fillStyle=steamGrad; fctx.fill(); fctx.restore();
+  }
+
+  // ── EFECTOS PERMANENTES: actividad tectónica y cráter oceánico ──
+  if(betaBlastAge>60){
+    var t2=betaBlastAge*0.018;
+    // Resplandor magmático pulsante en el cráter
+    var magmaPulse=0.55+0.45*Math.sin(t2*1.3);
+    var magmaG=fctx.createRadialGradient(bx,by,0,bx,by,R*0.16);
+    magmaG.addColorStop(0,'rgba(255,160,0,'+(0.72*magmaPulse)+')');
+    magmaG.addColorStop(0.3,'rgba(200,60,0,'+(0.55*magmaPulse)+')');
+    magmaG.addColorStop(0.65,'rgba(100,10,0,'+(0.3*magmaPulse)+')');
+    magmaG.addColorStop(1,'rgba(0,0,0,0)');
+    fctx.save(); fctx.globalAlpha=Math.min((betaBlastAge-60)/40,1);
+    fctx.beginPath(); fctx.arc(bx,by,R*0.16,0,Math.PI*2);
+    fctx.fillStyle=magmaG; fctx.fill(); fctx.restore();
+
+    // Anillos de fractura tectónica pulsantes
+    for(var ti=0;ti<4;ti++){
+      var tPhase=((betaBlastAge*0.4+ti*35)%140)/140;
+      var tR=R*(0.18+ti*0.09)*tPhase;
+      var tA=(1-tPhase)*0.45*Math.min((betaBlastAge-60)/60,1);
+      if(tA>0.01){
+        fctx.save(); fctx.globalAlpha=tA;
+        fctx.strokeStyle=ti<2?'rgba(255,100,0,1)':'rgba(255,200,50,1)';
+        fctx.lineWidth=ti<2?2.0:1.2;
+        fctx.shadowColor=fctx.strokeStyle; fctx.shadowBlur=8;
+        fctx.beginPath(); fctx.arc(bx,by,tR,0,Math.PI*2); fctx.stroke();
+        fctx.restore();
+      }
+    }
+
+    // Columna de vapor/gases permanente (sube del cráter)
+    var vaporA=(0.3+0.2*Math.sin(t2*0.7))*Math.min((betaBlastAge-60)/80,0.7);
+    fctx.save(); fctx.globalAlpha=vaporA;
+    var vaporG=fctx.createRadialGradient(bx,by,R*0.04,bx,by-R*0.08,R*0.18);
+    vaporG.addColorStop(0,'rgba(220,200,180,0.9)');
+    vaporG.addColorStop(0.4,'rgba(180,160,140,0.5)');
+    vaporG.addColorStop(1,'rgba(100,80,60,0)');
+    fctx.beginPath(); fctx.ellipse(bx,by-R*0.06,R*0.11,R*0.16,0,0,Math.PI*2);
+    fctx.fillStyle=vaporG; fctx.fill(); fctx.restore();
   }
 }
 
@@ -1720,9 +2294,11 @@ function drawAlfa(){
 
 // ── NOMBRES DE PAÍSES (overlay 2D) ──
 function drawCountryLabels(){
-  if(!earthGroup) return;
+  if(!earthGroup||!showLabels) return;
   var fs=Math.max(9,Math.round(R*0.038));
   PAIS_LABELS.forEach(function(p){
+    // Ocultar países que quedaron bajo el agua tras el tsunami
+    if(tsunamiDispatched && SUBMERGED_NAMES.has(p.name)) return;
     if(!isVisible(p.lon,p.lat,0.18)) return;
     var pt=proj([p.lon,p.lat]);
     if(!pt) return;
@@ -1776,10 +2352,17 @@ function iniciarSim(){
   fragA.active=false; fragB.active=false;
   fragA.startT=0; fragA.originX=0; fragA.originY=0;
   showBetaBlast=false; betaBlastAge=0;
+  atmoDust=0; atmoNight=0; atmoAurora=0;
+  atmoDustTarget=0; atmoNightTarget=0; atmoAuroraTarget=0;
+  _ltBolts=[]; _auroraT=0; _auroraRays=[]; _auroraBands=[];
   showTsunami=false; tsunamiAge=0; tsunamiLines=[];
   showAlfa=false; alfaAge=0; alfaLines=[];
   showCrateres=false; craterAge=0; escombros=[];
-  showBabDevastada=false; babDevAge=0; olasTsunami=[];
+  showBabDevastada=false; babDevAge=0; olasTsunami=[]; showLabels=true; tsunamiDispatched=false;
+  if(_floodApplied&&_origEarthTex&&earthMesh&&earthMesh.material){
+    earthMesh.material.map=_origEarthTex; earthMesh.material.needsUpdate=true;
+  }
+  _floodApplied=false; _origEarthTex=null;
 
   planear(.5,function(){ titulo('APROXIMACIÓN DETECTADA','Radar JPL confirma trayectoria de colisión','#ff8800',3200); });
   planear(1,function(){
@@ -1861,12 +2444,64 @@ function iniciarSim(){
     setP(80);
     ST(function(){ iniciarAlfa(); },1500);
   });
+  // ── PAÍSES VISIBLES hasta t=65 — narrar mientras se ven ──
   planear(52.5,function(){
     narrar('«...y su pie izquierdo sobre la tierra»  — Apocalipsis 10:2\n\n💥 Impacto en Babilonia — 880 megatones. Radio de destrucción: 1,200 km.',22000);
   });
-  planear(58.5,function(){ tgtLon=44.4211; tgtLat=32.5425; narrar('Iraq, Siria, Kuwait, Irán y Jordania devastados. La onda de choque y el calor extremo alcanzan hasta Turquía, Egipto y Pakistán.',20000); });
-  planear(64.5,function(){ narrar('Dos impactos simultáneos. El mundo tal como lo conocemos ha cambiado para siempre.',20000); });
-  planear(73.5,function(){
+  planear(56,function(){
+    tgtLon=44.4211; tgtLat=32.5425;
+    narrar('Iraq, Siria, Kuwait, Irán y Jordania devastados. La onda de choque y el calor extremo alcanzan hasta Turquía, Egipto y Pakistán.',20000);
+  });
+  planear(60,function(){
+    narrar('Dos impactos simultáneos: Pacífico Sur y Babilonia. 54 países afectados por tsunami. 9 por impacto directo. Miles de millones de víctimas.',22000);
+  });
+
+  // ── OCULTAR PAÍSES t=66 — transición atmosférica ──
+  planear(66,function(){
+    infoBab.style.opacity='0';
+    showLabels=false;
+    showTsunami=false;
+    showAlfa=false;
+    showCrateres=false;
+
+    titulo('🌍 EL PLANETA CAMBIA','La atmósfera no volverá a ser la misma','#ff8822',4000);
+    // Auto-rotación horizontal — forzar a ecuador y girar solo en Y
+    rotLat=0; tgtLat=0; rotLon=rotLon; tgtLon=rotLon;
+    (function atmoSpin(){
+      if(!showLabels&&simOK){
+        rotLat=0; tgtLat=0; // clavar latitud en 0 siempre
+        rotLon+=0.20; tgtLon=rotLon;
+      }
+      if(simOK&&!showLabels) spinFinalId=ST(atmoSpin,50);
+    })();
+  });
+
+  // ── FASES ATMOSFÉRICAS post-impacto (extendidas) ──
+  planear(70,function(){
+    atmoDustTarget=0.45;
+    titulo('☁️ CORTINA DE POLVO','Billones de toneladas eyectadas a la estratosfera','#cc8833',3500);
+    narrar('Nubes de polvo y escombros incandescentes envuelven la atmósfera. El cielo se tiñe de naranja y rojo en todo el planeta.',20000);
+  });
+  planear(78,function(){
+    atmoDustTarget=0.88; atmoNightTarget=0.55;
+    titulo('🌑 OSCURECIMIENTO SOLAR','La luz solar cae un 70% — Invierno de impacto','#aa6622',4000);
+    narrar('El polvo y el hollín bloquean el 60–80% de la luz solar. Temperaturas globales caen 8–15°C. Las cosechas mundiales colapsan.',22000);
+  });
+  planear(87,function(){
+    atmoNightTarget=0.9; atmoDustTarget=0.97; atmoAuroraTarget=0.75;
+    titulo('✨ AURORA GLOBAL','Campo magnético perturbado — auroras hasta el ecuador','#cc55ff',4000);
+    narrar('Tormentas eléctricas masivas rodean el globo. Auroras polares visibles hasta los trópicos. Los satélites y redes eléctricas colapsan globalmente.',22000);
+  });
+  planear(97,function(){
+    atmoNightTarget=0.78; atmoAuroraTarget=0.92;
+    titulo('⚡ TORMENTA PERMANENTE','El planeta queda envuelto en oscuridad y electricidad','#ff5500',4000);
+    narrar('El invierno de impacto comienza. Sin luz solar suficiente, la fotosíntesis se detiene. Los ecosistemas globales colapsan en cascada.',22000);
+  });
+  planear(107,function(){
+    narrar('«...los reyes de la tierra, y los grandes, los ricos, los capitanes, los poderosos, y todo siervo y todo libre, se escondieron en las cuevas» — Apocalipsis 6:15',24000);
+  });
+
+  planear(118,function(){
     setP(100);
     var autoT=0;
     (function spinFinal(){
@@ -1881,8 +2516,8 @@ function iniciarSim(){
     ST(function(){
       btnEl.style.display='block'; btnEl.disabled=false; btnEl.style.opacity='1';
       btnEl.textContent='↺ REINICIAR SIMULACIÓN'; btnEl.onclick=reiniciarSim;
-      mostrarResumenFinal();
-    },2200);
+      mostrarConsecuencias();
+    },2500);
   });
 }
 
@@ -1897,6 +2532,8 @@ function reiniciarSim(){
   progWrap.style.opacity='0';
   infoBab.style.opacity='0';
   narrEl.style.opacity='0'; narrEl.innerHTML='';
+  var consecOvl=document.getElementById('consec-overlay');
+  if(consecOvl) consecOvl.style.display='none';
   faseTit.style.opacity='0';
   faseSub.style.opacity='0';
   eventos=[];
@@ -1910,6 +2547,25 @@ function reiniciarSim(){
 }
 window.iniciar=iniciarSim;
 
+// ── MOSTRAR CONSECUENCIAS IFRAME ──
+function mostrarConsecuencias(){
+  var overlay=document.getElementById('consec-overlay');
+  var frame=document.getElementById('consec-frame');
+  if(!overlay||!frame) return;
+  if(!frame.getAttribute('data-loaded')){
+    frame.src='consecuencias.html';
+    frame.setAttribute('data-loaded','1');
+  }
+  overlay.style.display='flex';
+  overlay.style.animation='fadeInUp .8s ease';
+}
+function reiniciarDesdeConsec(){
+  var overlay=document.getElementById('consec-overlay');
+  if(overlay) overlay.style.display='none';
+  reiniciarSim();
+}
+window.reiniciarDesdeConsec=reiniciarDesdeConsec;
+
 // ── PLAY / PAUSA ──
 var paused=false;
 function togglePause(){
@@ -1920,8 +2576,11 @@ function togglePause(){
 }
 function restartSim(){
   paused=false;
+  _simSpeed=1; _speedIdx=0;
   var btn=document.getElementById('btnPause');
   if(btn){ btn.innerHTML='&#10074;&#10074;'; btn.title='Pausar'; }
+  var bs=document.getElementById('btnSpeed');
+  if(bs) bs.textContent='1×';
   reiniciarSim();
 }
 window.togglePause=togglePause;
@@ -2049,7 +2708,7 @@ function mostrarResumenFinal(){
   html+='<div class="res-section">🌍 Consecuencias Planetarias</div>';
   html+='<div class="res-grid">';
   var global=[
-    {name:'Invierno de Impacto',col:'#8888ff',desc:'El polvo y el hollín bloquean el 60–80% de la luz solar durante 6–18 meses. Temperaturas globales caen 8–15°C. Las cosechas mundiales colapsan completamente en el primer año.'},
+    {name:'Invierno de Impacto',col:'#cc55ff',desc:'El polvo y el hollín bloquean el 60–80% de la luz solar durante 6–18 meses. Temperaturas globales caen 8–15°C. Las cosechas mundiales colapsan completamente en el primer año.'},
     {name:'Hambruna Global',col:'#ff8844',desc:'La pérdida de cosechas y la destrucción de infraestructura de distribución alimentaria provoca hambruna masiva. Se estima que 1,500–2,000 millones de personas mueren en los 2 años siguientes al impacto.'},
     {name:'Colapso Económico',col:'#ffcc44',desc:'Los mercados financieros colapsan instantáneamente. Las cadenas de suministro globales se rompen. La moneda pierde significado. El mundo retrocede a economías de subsistencia regional.'},
     {name:'Pandemias Secundarias',col:'#aacc44',desc:'El hacinamiento de refugiados, la falta de agua potable y el colapso sanitario desatan epidemias de cólera, tifus y enfermedades respiratorias. Los sistemas de salud son inexistentes.'},
@@ -2060,6 +2719,31 @@ function mostrarResumenFinal(){
     html+='<div class="res-card" style="border-left-color:'+g.col+'">';
     html+='<div class="res-card-name" style="color:'+g.col+'">'+g.name+'</div>';
     html+='<div class="res-card-desc" style="color:#bbaa99">'+g.desc+'</div>';
+    html+='</div>';
+  });
+  html+='</div>';
+
+  // Consecuencias atmósfera y cielo
+  html+='<div class="res-section">🌫️ Consecuencias en la Atmósfera y el Cielo</div>';
+  html+='<div class="res-grid">';
+  var atmoData=[
+    {name:'🔥 Bola de Fuego Global',col:'#ff4400',desc:'En el momento del impacto, Apophis genera una bola de fuego de 1,000 km de diámetro visible desde todo el hemisferio. La temperatura en la atmósfera superior supera los 10,000°C localmente. El cielo nocturno se ilumina como un segundo Sol durante minutos en 3 continentes.'},
+    {name:'💨 Onda de Choque Atmosférica',col:'#ff7700',desc:'La onda de presión se propaga a través de la atmósfera a 1,500 km/h rodeando el planeta completo. Los sismógrafos detectan la perturbación atmosférica dando 3 vueltas completas a la Tierra. Ventanas rotas en un radio de 4,000 km. La ionosfera se perturba durante semanas.'},
+    {name:'☁️ Cortina de Polvo y Escombros',col:'#aa8855',desc:'Billones de toneladas de polvo, suelo pulverizado y fragmentos rocosos son eyectados a la estratosfera y mesosfera. Los ejecta suborbitales caen sobre toda la cuenca del Mediterráneo, Europa y Asia Central como una lluvia incandescente durante las primeras 6 horas.'},
+    {name:'🌑 Oscurecimiento Solar',col:'#553311',desc:'Entre 24 y 72 horas después del impacto, el cielo pasa de azul a gris ceniza en todo el planeta. El Sol aparece como un disco rojizo opaco. La luz solar útil cae un 60–80% durante los primeros 6 meses, provocando un "invierno de impacto" global que detiene la fotosíntesis.'},
+    {name:'🌈 Cielos Incandescentes',col:'#ff5522',desc:'El polvo atmosférico produce puestas de sol de color rojo sangre visibles en todo el mundo durante meses. Los atardeceres y amaneceres duran más de 2 horas. Las partículas finas actúan como prismas, creando halos solares, coronas y arcos de colores anómalos nunca antes registrados.'},
+    {name:'⚡ Tormentas Eléctricas Globales',col:'#ffcc00',desc:'La perturbación de la ionosfera y la carga estática de los ejecta generan tormentas eléctricas masivas en el hemisferio afectado. Rayos de hasta 10 veces la intensidad normal caen durante semanas. Los campos electromagnéticos inutilizan satélites y redes eléctricas a nivel global.'},
+    {name:'🟤 Lluvia Ácida de Nitrógeno',col:'#88cc44',desc:'Las temperaturas extremas de la bola de fuego fusionan nitrógeno y oxígeno atmosférico formando dióxido de nitrógeno (NO₂). Al enfriarse, este gas reacciona con el vapor de agua produciendo ácido nítrico. La lluvia ácida resultante destruye la capa de ozono y quema vegetación en un radio de 5,000 km.'},
+    {name:'🟢 Daño a la Capa de Ozono',col:'#88cc44',desc:'Los óxidos de nitrógeno generados por el impacto destruyen entre el 40–70% de la capa de ozono en el hemisferio afectado en cuestión de semanas. La radiación UV-B aumenta dramáticamente, causando quemaduras solares en minutos en zonas sin protección. La recuperación del ozono tomaría 10–20 años.'},
+    {name:'🌊 Vapor de Agua Oceánico',col:'#cc9944',desc:'El impacto en el Pacífico Sur evapora instantáneamente miles de km³ de agua marina que ascienden a la estratosfera. Este vapor forma nubes tormentosas megaestructurales de 15–20 km de altura visible desde el espacio. Las precipitaciones anómalas generan inundaciones continentales lejos del epicentro del tsunami.'},
+    {name:'🟠 Lluvia de Escombros Incandescentes',col:'#ff8833',desc:'Los fragmentos eyectados por ambos impactos reingresan a la atmósfera como meteoritos secundarios durante las primeras 12 horas. El cielo nocturno se llena de trazas luminosas en todo el planeta. Incendios espontáneos en bosques y ciudades a miles de kilómetros del impacto. El cielo parece estar "en llamas".'},
+    {name:'🌡️ Inversión Térmica Estratosférica',col:'#cc4400',desc:'El calor atrapado bajo la capa de polvo crea una inversión térmica masiva: la estratosfera se calienta mientras la superficie se enfría. Este patrón bloquea la convección normal, suprimiendo las lluvias en las zonas interiores del continente durante años. Los ecosistemas de interior colapsan por sequía extrema.'},
+    {name:'✨ Aurora Polar Global',col:'#cc55ff',desc:'La perturbación del campo magnético terrestre por los ejecta cargados eléctricamente genera auroras polares visibles incluso en el ecuador durante semanas. El espectáculo de luces verdes, rojas y violetas en el cielo nocturno contrasta con el horror en tierra. La magnetosfera queda alterada durante meses.'}
+  ];
+  atmoData.forEach(function(a){
+    html+='<div class="res-card" style="border-left-color:'+a.col+'">';
+    html+='<div class="res-card-name" style="color:'+a.col+'">'+a.name+'</div>';
+    html+='<div class="res-card-desc" style="color:#bbaa99">'+a.desc+'</div>';
     html+='</div>';
   });
   html+='</div>';
@@ -2079,10 +2763,20 @@ window.mostrarResumenFinal=mostrarResumenFinal;
 
 // ── RENDER LOOP ──
 var last=0;
+var _simSpeed=1;
+var _speedSteps=[1,2,4];
+var _speedIdx=0;
+window.cycleSpeed=function(){
+  _speedIdx=(_speedIdx+1)%_speedSteps.length;
+  _simSpeed=_speedSteps[_speedIdx];
+  var btn=document.getElementById('btnSpeed');
+  if(btn) btn.textContent=_simSpeed+'×';
+};
 function frame(now){
   requestAnimationFrame(frame);
   if(paused){ last=now; return; }
-  var dt=Math.min((now-last)/1000,.05); last=now;
+  var raw=Math.min((now-last)/1000,.05); last=now;
+  var dt=raw*_simSpeed;
   aphRot+=0.004;
 
   // Rotar globo suave
@@ -2273,12 +2967,13 @@ function frame(now){
     fctx.strokeStyle=o.col; fctx.lineWidth=o.lw; fctx.globalAlpha=o.op*.75; fctx.stroke(); fctx.globalAlpha=1;
   }
 
+  drawAtmoConsequences();
   drawEscombros();
   drawBetaBlast();
   drawBabDevastada();
-  drawTsunami();
   drawOlasTsunami();
-  drawAlfa();
+  drawSubmergedWater();
+  if(showLabels){ drawTsunami(); drawAlfa(); }
 
   // ── Brillos ──
   for(var i=0;i<brillos.length;i++){
