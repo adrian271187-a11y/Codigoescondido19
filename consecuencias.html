@@ -50,6 +50,13 @@
   .tab-panel.active{display:block;}
 
   .sec-title{font-family:'Cinzel',serif;font-size:.9rem;color:var(--naranja);letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid rgba(255,120,0,.4);padding-bottom:.5rem;margin:1.5rem 0 1.2rem;}
+  .accordion-btn{width:100%;display:flex;align-items:center;justify-content:space-between;font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.14em;color:var(--amarillo);font-weight:700;background:rgba(100,40,0,.45);border:1px solid rgba(255,130,0,.35);border-radius:.4rem;padding:.65rem 1rem;cursor:pointer;margin:.6rem 0 0;transition:background .2s;}
+  .accordion-btn:hover{background:rgba(140,55,0,.6);}
+  .accordion-btn .acc-arrow{font-size:.85rem;transition:transform .3s;}
+  .accordion-btn.open .acc-arrow{transform:rotate(180deg);}
+  .accordion-body{overflow:hidden;max-height:0;transition:max-height .45s ease;}
+  .accordion-body.open{max-height:9999px;}
+  .accordion-body .grid{margin:.8rem 0 1rem;}
 
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.9rem;}
 
@@ -111,18 +118,24 @@
   <!-- TSUNAMI -->
   <div id="tab-tsunami" class="tab-panel active">
     <div class="sec-title">🌊 Impacto Tsunami — Pacífico Sur (400 megatones)</div>
-    <div class="sec-title" style="font-size:.75rem;color:#ffaa44;margin-top:1.5rem;">🏝️ OCEANÍA E ISLAS DEL PACÍFICO</div>
-    <div class="grid" id="grid-oceania"></div>
-    <div class="sec-title" style="font-size:.75rem;color:#ffaa44;margin-top:1.5rem;">🌏 ASIA — OCÉANO ÍNDICO Y PACÍFICO</div>
-    <div class="grid" id="grid-asia"></div>
-    <div class="sec-title" style="font-size:.75rem;color:#ffaa44;margin-top:1.5rem;">🌎 AMÉRICA DEL SUR — PACÍFICO Y ATLÁNTICO</div>
-    <div class="grid" id="grid-sudamerica"></div>
-    <div class="sec-title" style="font-size:.75rem;color:#ffaa44;margin-top:1.5rem;">🌎 CENTROAMÉRICA Y MÉXICO</div>
-    <div class="grid" id="grid-centroamerica"></div>
-    <div class="sec-title" style="font-size:.75rem;color:#ffaa44;margin-top:1.5rem;">🌎 NORTE AMERICA</div>
-    <div class="grid" id="grid-norteamerica"></div>
-    <div class="sec-title" style="font-size:.75rem;color:#ffaa44;margin-top:1.5rem;">🏝️ CARIBE Y ATLÁNTICO</div>
-    <div class="grid" id="grid-caribe"></div>
+
+    <button class="accordion-btn open" onclick="toggleAcc(this)">🏝️ OCEANÍA E ISLAS DEL PACÍFICO <span class="acc-arrow">▼</span></button>
+    <div class="accordion-body open"><div class="grid" id="grid-oceania"></div></div>
+
+    <button class="accordion-btn" onclick="toggleAcc(this)">🌏 ASIA — OCÉANO ÍNDICO Y PACÍFICO <span class="acc-arrow">▼</span></button>
+    <div class="accordion-body"><div class="grid" id="grid-asia"></div></div>
+
+    <button class="accordion-btn" onclick="toggleAcc(this)">🌎 AMÉRICA DEL SUR <span class="acc-arrow">▼</span></button>
+    <div class="accordion-body"><div class="grid" id="grid-sudamerica"></div></div>
+
+    <button class="accordion-btn" onclick="toggleAcc(this)">🌎 CENTROAMÉRICA Y MÉXICO <span class="acc-arrow">▼</span></button>
+    <div class="accordion-body"><div class="grid" id="grid-centroamerica"></div></div>
+
+    <button class="accordion-btn" onclick="toggleAcc(this)">🌎 NORTEAMÉRICA <span class="acc-arrow">▼</span></button>
+    <div class="accordion-body"><div class="grid" id="grid-norteamerica"></div></div>
+
+    <button class="accordion-btn" onclick="toggleAcc(this)">🏝️ CARIBE Y ATLÁNTICO <span class="acc-arrow">▼</span></button>
+    <div class="accordion-body"><div class="grid" id="grid-caribe"></div></div>
   </div>
 
   <!-- DIRECTO -->
@@ -298,6 +311,12 @@ function buildAll(){
   babData.forEach(function(c){ gD.innerHTML+=buildCard(c,'bab'); });
   globalData.forEach(function(c){ gG.innerHTML+=buildCard(c,'glob'); });
   atmoData.forEach(function(c){ gA.innerHTML+=buildCard(c,'atmo'); });
+}
+
+function toggleAcc(btn){
+  btn.classList.toggle('open');
+  var body=btn.nextElementSibling;
+  body.classList.toggle('open');
 }
 
 function showTab(id){
