@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CE19 — Traductor</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lato:wght@400;700&display=swap');
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#1a0a00;color:#fff;font-family:'Lato',sans-serif;min-height:100vh;display:flex;flex-direction:column}
+
+    /* titlebar drag */
+    #titlebar{-webkit-app-region:drag;height:36px;background:#0d0500;border-bottom:1px solid rgba(255,204,64,.2);display:flex;align-items:center;justify-content:space-between;padding:0 1rem;flex-shrink:0}
+    .tbar-logo{font-family:'Cinzel',serif;font-weight:900;font-size:.82rem;letter-spacing:.2em;color:#ffcc40;-webkit-app-region:no-drag}
+    .tbar-ctrl{-webkit-app-region:no-drag;display:flex;gap:4px}
+    .wbtn{width:28px;height:24px;border:none;border-radius:3px;background:rgba(255,255,255,.08);color:#aaa;cursor:pointer;font-size:.75rem;display:flex;align-items:center;justify-content:center;transition:background .15s}
+    .wbtn:hover{background:rgba(255,255,255,.18)}
+    .wbtn.x:hover{background:#c42b1c;color:#fff}
+
+    /* main */
+    main{flex:1;padding:1.6rem 1.4rem;max-width:620px;width:100%;margin:0 auto}
+    h1{font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.25em;color:#ffcc40;text-align:center;margin-bottom:1.4rem;text-transform:uppercase}
+
+    /* tabla */
+    #alfa-tabla{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:.4rem;margin-bottom:1.6rem}
+    .alfa-cell{background:rgba(255,255,255,.05);border:1px solid rgba(255,204,64,.2);border-radius:6px;padding:.5rem .3rem;text-align:center;cursor:default}
+    .alfa-cell:hover{background:rgba(255,204,64,.1)}
+    .alfa-letra{display:block;font-family:'Cinzel',serif;font-weight:700;font-size:.95rem;color:#fff}
+    .alfa-num{display:block;font-size:.88rem;color:#ffcc40;font-weight:700}
+
+    /* input */
+    textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid rgba(255,204,64,.25);border-radius:8px;color:#fff;padding:.85rem 1rem;font-size:1rem;font-family:'Lato',sans-serif;outline:none;resize:vertical;min-height:88px;transition:border-color .2s}
+    textarea:focus{border-color:#ffcc40}
+    textarea::placeholder{color:#666}
+
+    /* resultado */
+    #result{display:none;margin-top:1rem;background:rgba(0,0,0,.3);border:1px solid rgba(255,204,64,.35);border-radius:8px;padding:1.2rem 1rem;text-align:center}
+    #result-desglose{font-size:.78rem;color:#888;margin-bottom:.6rem;line-height:1.6}
+    #result-num{font-family:'Cinzel',serif;font-size:3.8rem;font-weight:900;color:#ffcc40;line-height:1}
+    #result-red{font-size:.82rem;color:#aaa;margin-top:.5rem}
+
+    /* scroll */
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:#0d0500}
+    ::-webkit-scrollbar-thumb{background:rgba(255,204,64,.3);border-radius:3px}
+  </style>
+</head>
+<body>
+
+<div id="titlebar">
+  <span class="tbar-logo">CE·19 — Traductor</span>
+  <div class="tbar-ctrl">
+    <button class="wbtn" id="btn-min">─</button>
+    <button class="wbtn" id="btn-max">□</button>
+    <button class="wbtn x" id="btn-close">✕</button>
+  </div>
+</div>
+
+<main>
+  <h1>✦ Traductor Letra → Número ✦</h1>
+  <div id="alfa-tabla"></div>
+  <textarea id="input" placeholder="Escribe aquí… ej: JESUS" oninput="traducir()"></textarea>
+  <div id="result">
+    <div id="result-desglose"></div>
+    <div id="result-num"></div>
+    <div id="result-red"></div>
+  </div>
+</main>
+
+<script>
+const ALFABETO = [
+  {l:'CH',n:4},{l:'LL',n:14},
+  {l:'A',n:1},{l:'B',n:2},{l:'C',n:3},{l:'D',n:5},{l:'E',n:6},{l:'F',n:7},
+  {l:'G',n:8},{l:'H',n:9},{l:'I',n:10},{l:'J',n:11},{l:'K',n:12},{l:'L',n:13},
+  {l:'M',n:15},{l:'N',n:16},{l:'Ñ',n:17},{l:'O',n:18},{l:'P',n:19},{l:'Q',n:20},
+  {l:'R',n:21},{l:'S',n:22},{l:'T',n:23},{l:'U',n:24},{l:'V',n:25},{l:'W',n:26},
+  {l:'X',n:27},{l:'Y',n:28},{l:'Z',n:29}
+];
+const MAPA = {};
+ALFABETO.forEach(e => MAPA[e.l] = e.n);
+
+// Tabla
+const tabla = document.getElementById('alfa-tabla');
+ALFABETO.forEach(e => {
+  const c = document.createElement('div');
+  c.className = 'alfa-cell';
+  c.innerHTML = `<span class="alfa-letra">${e.l}</span><span class="alfa-num">${e.n}</span>`;
+  tabla.appendChild(c);
+});
+
+function traducir() {
+  const txt = document.getElementById('input').value.toUpperCase();
+  const res = document.getElementById('result');
+  if (!txt.trim()) { res.style.display = 'none'; return; }
+
+  let i = 0, partes = [], total = 0;
+  while (i < txt.length) {
+    const dos = txt.substring(i, i+2);
+    if (MAPA[dos] !== undefined) { partes.push({l:dos,n:MAPA[dos]}); total+=MAPA[dos]; i+=2; continue; }
+    const una = txt[i];
+    if (MAPA[una] !== undefined) { partes.push({l:una,n:MAPA[una]}); total+=MAPA[una]; }
+    else if (una === ' ') partes.push({l:' ',n:null});
+    i++;
+  }
+
+  const desglose = partes.map(p =>
+    p.n !== null
+      ? `<span style="color:#fff">${p.l}</span>=<span style="color:#ffcc40">${p.n}</span>`
+      : '&nbsp;'
+  ).join(' + ');
+
+  let n = total, pasos = [total];
+  while (n > 9 && n !== 11 && n !== 22 && n !== 33) {
+    n = String(n).split('').reduce((a,b) => a+parseInt(b), 0);
+    pasos.push(n);
+  }
+
+  document.getElementById('result-desglose').innerHTML = desglose;
+  document.getElementById('result-num').textContent = total;
+  document.getElementById('result-red').textContent = pasos.length > 1 ? 'Reducción: ' + pasos.join(' → ') : '';
+  res.style.display = 'block';
+}
+
+// Controles ventana
+if (window.electronAPI) {
+  document.getElementById('btn-min').onclick   = () => window.electronAPI.minimize();
+  document.getElementById('btn-max').onclick   = () => window.electronAPI.maximize();
+  document.getElementById('btn-close').onclick = () => window.electronAPI.close();
+}
+</script>
+</body>
+</html>

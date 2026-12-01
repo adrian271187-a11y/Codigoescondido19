@@ -1,0 +1,6 @@
+{
+  "appId": "com.codigoescondido19.traductor",
+  "appName": "CE19 Traductor",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
