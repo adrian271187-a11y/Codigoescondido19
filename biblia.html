@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biblia Decodificada — Código Escondido 19</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{
+  --negro:#7a2e1a;
+  --dorado:#ffcc40;
+  --dorado2:#ffe060;
+  --blanco:#ffffff;
+  --gris:#ffe8c0;
+  --rojo:#dc2626;
+  --panel:#8c3820;
+  --oscuro:#7a2e1a;
+  --cafe:#5c1e0e;
+  --violeta:#4a1060;
+}
+
+/* ── Reset y body ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: #3b1208;
+  color: #fff;
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .3rem .6rem;
+  padding: .5rem .8rem;
+  background: rgba(30,8,0,0.97);
+  backdrop-filter: blur(4px);
+}
+nav.navbar a {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.52rem, 2.2vw, 0.65rem);
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.3s;
+  white-space: nowrap;
+  font-weight: 600;
+  padding: .2rem .3rem;
+}
+nav.navbar a:hover { color: var(--dorado2); }
+nav.navbar a.active { color: var(--dorado); }
+@media(max-width:480px){
+  nav.navbar { gap:.25rem .5rem; padding:.4rem .5rem; }
+  nav.navbar a { font-size:.52rem; letter-spacing:.04em; }
+}
+
+/* ── Colores por dígito ── */
+.d0{color:#c8a070;}
+.d1{color:#8B4513;}
+.d2{color:#dc2626;}
+.d3{color:#ea6c00;}
+.d4{color:#d4a800;}
+.d5{color:#22a655;}
+.d6{color:#2563eb;}
+.d7{color:#c084fc;}
+.d8{color:#9ca3af;}
+.d9{color:#f0ead6;}
+
+/* ── Layout ── */
+.biblia-wrap{
+  display:flex;
+  min-height:calc(100vh - 70px);
+}
+
+/* ── Sidebar libros ── */
+.sidebar-libros{
+  width:230px;
+  min-width:200px;
+  background:var(--oscuro);
+  border-right:2px solid rgba(255,204,64,.2);
+  overflow-y:auto;
+  flex-shrink:0;
+  position:sticky;
+  top:0;
+  height:calc(100vh - 70px);
+}
+.sidebar-libros::-webkit-scrollbar{width:4px;}
+.sidebar-libros::-webkit-scrollbar-track{background:rgba(0,0,0,.2);}
+.sidebar-libros::-webkit-scrollbar-thumb{background:var(--dorado);border-radius:2px;}
+
+.testamento-titulo{
+  font-family:'Cinzel',serif;
+  font-size:.62rem;
+  letter-spacing:.2em;
+  color:var(--dorado);
+  padding:.9rem 1rem .4rem;
+  opacity:.7;
+  text-transform:uppercase;
+  border-bottom:1px solid rgba(255,204,64,.12);
+}
+.libro-btn{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:none;
+  border:none;
+  padding:.42rem 1rem;
+  font-family:'Lato',sans-serif;
+  font-size:.8rem;
+  color:var(--gris);
+  cursor:pointer;
+  transition:background .15s,color .15s;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.libro-btn:hover{background:rgba(255,204,64,.08);color:var(--dorado);}
+.libro-btn.activo{
+  background:rgba(255,204,64,.15);
+  color:var(--dorado);
+  border-left:3px solid var(--dorado);
+  font-weight:700;
+}
+
+/* ── Panel derecho ── */
+.biblia-main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+/* ── Controles ── */
+.biblia-controls{
+  background:var(--panel);
+  border-bottom:2px solid rgba(255,204,64,.2);
+  padding:.7rem 1.2rem;
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6rem;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.biblia-controls select,
+.biblia-controls input[type=number]{
+  background:rgba(0,0,0,.3);
+  border:1px solid rgba(255,204,64,.35);
+  color:var(--gris);
+  font-family:'Lato',sans-serif;
+  font-size:.85rem;
+  padding:.35rem .6rem;
+  border-radius:3px;
+}
+.biblia-controls select{max-width:200px;}
+.biblia-controls input[type=number]{width:72px;}
+.biblia-controls label{
+  font-family:'Lato',sans-serif;
+  font-size:.8rem;
+  color:var(--gris);
+  display:flex;
+  align-items:center;
+  gap:.35rem;
+  cursor:pointer;
+}
+.btn-cargar{
+  background:var(--dorado);
+  color:#3b1a0a;
+  border:none;
+  font-family:'Cinzel',serif;
+  font-size:.8rem;
+  font-weight:700;
+  padding:.38rem 1rem;
+  border-radius:3px;
+  cursor:pointer;
+  transition:background .15s;
+}
+.btn-cargar:hover{background:var(--dorado2);}
+
+/* ── Contenido bíblico ── */
+.biblia-content{
+  flex:1;
+  overflow-y:auto;
+  padding:1.5rem 1.8rem;
+  background:#3a1208;
+}
+.biblia-content::-webkit-scrollbar{width:6px;}
+.biblia-content::-webkit-scrollbar-track{background:rgba(0,0,0,.2);}
+.biblia-content::-webkit-scrollbar-thumb{background:var(--dorado);border-radius:3px;}
+
+.capitulo-titulo{
+  font-family:'Cinzel',serif;
+  color:var(--dorado);
+  font-size:1.1rem;
+  margin-bottom:1.2rem;
+  letter-spacing:.08em;
+  border-bottom:1px solid rgba(255,204,64,.2);
+  padding-bottom:.5rem;
+}
+
+.versiculo{
+  margin-bottom:.85rem;
+  line-height:1.9;
+}
+.vers-num{
+  font-family:'Cinzel',serif;
+  color:var(--dorado);
+  font-size:.72rem;
+  font-weight:700;
+  margin-right:.5rem;
+  opacity:.75;
+  vertical-align:super;
+}
+
+/* palabra: texto original en gris claro encima */
+.palabra-wrap{
+  display:inline-block;
+  text-align:center;
+  margin:0 .18em;
+  vertical-align:bottom;
+  line-height:1;
+}
+.palabra-label{
+  display:block;
+  font-family:'Lato',sans-serif;
+  font-size:1rem;
+  color:rgba(255,232,192,.6);
+  letter-spacing:.03em;
+  line-height:1.3;
+  margin-bottom:.15em;
+}
+.palabra-numero{
+  display:block;
+  font-family:'Lato',sans-serif;
+  font-size:1.65rem;
+  font-weight:700;
+  letter-spacing:.05em;
+}
+
+/* palabras sin letra (puntuación, espacios) */
+.palabra-pura{
+  display:inline;
+  font-family:'Lato',sans-serif;
+  font-size:.95rem;
+  color:rgba(255,232,192,.65);
+}
+
+/* ── Leyenda ── */
+.leyenda-wrap{
+  background:var(--panel);
+  border-top:2px solid rgba(255,204,64,.2);
+  padding:.7rem 1.2rem;
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem .9rem;
+  align-items:center;
+}
+.leyenda-item{
+  display:flex;
+  align-items:center;
+  gap:.35rem;
+  font-family:'Lato',sans-serif;
+  font-size:.72rem;
+  color:var(--gris);
+}
+.leyenda-dot{
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+
+/* ── Estado vacío / cargando ── */
+.estado-vacio{
+  text-align:center;
+  padding:4rem 2rem;
+  color:rgba(255,232,192,.35);
+  font-family:'Cinzel',serif;
+  font-size:1rem;
+  letter-spacing:.1em;
+}
+.spinner{
+  display:inline-block;
+  width:28px;height:28px;
+  border:3px solid rgba(255,204,64,.2);
+  border-top-color:var(--dorado);
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  margin-bottom:1rem;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ── Mobile ── */
+@media(max-width:700px){
+  .biblia-wrap{flex-direction:column;}
+  .sidebar-libros{
+    width:100%;
+    height:200px;
+    position:static;
+    display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    overflow-y:hidden;
+    border-right:none;
+    border-bottom:2px solid rgba(255,204,64,.2);
+  }
+  .testamento-titulo{display:none;}
+  .libro-btn{
+    padding:.5rem .9rem;
+    white-space:nowrap;
+    font-size:.75rem;
+    border-left:none!important;
+    border-bottom:3px solid transparent;
+  }
+  .libro-btn.activo{border-bottom-color:var(--dorado)!important;border-left:none!important;}
+  .biblia-content{padding:1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <a href="index.html" style="color:var(--dorado);font-weight:700;">⌂ Inicio</a>
+  <a href="ensenanzas.html">Enseñanzas</a>
+  <a href="estudios.html">Estudios</a>
+  <a href="biblia.html" class="active">📖 Biblia</a>
+  <a href="index.html#herramientas">Herramientas</a>
+  <a href="index.html#youtube">YouTube</a>
+  <a href="index.html#redes">Redes</a>
+  <a href="index.html#descargar">Descargar</a>
+</nav>
+
+<!-- HERO -->
+<section style="background:var(--oscuro);padding:4rem 2rem 1.5rem;text-align:center;border-bottom:2px solid rgba(255,204,64,.2);">
+  <div class="container">
+    <div class="section-label">Código Escondido 19</div>
+    <h1 style="font-size:clamp(1.5rem,4vw,2.4rem);margin-bottom:.5rem;">Biblia Decodificada</h1>
+    <p style="color:var(--gris);max-width:52ch;margin:0 auto;font-size:.92rem;line-height:1.6;">
+      Reina Valera 1960 — cada letra convertida a su número del Alfabeto Español Codificado, con colores según su significado bíblico.
+    </p>
+  </div>
+</section>
+
+<!-- DECODER -->
+<div class="biblia-wrap">
+
+  <!-- Sidebar libros -->
+  <div class="sidebar-libros" id="sidebar-libros"></div>
+
+  <!-- Panel derecho -->
+  <div class="biblia-main">
+
+    <!-- Controles -->
+    <div class="biblia-controls">
+      <select id="sel-libro" aria-label="Libro"></select>
+      <label>Cap.
+        <input type="number" id="inp-cap" value="1" min="1" max="150">
+      </label>
+      <button class="btn-cargar" onclick="cargarCapitulo()">Cargar →</button>
+      <label style="margin-left:auto;">
+        <input type="checkbox" id="chk-labels" checked>
+        Mostrar letras
+      </label>
+    </div>
+
+    <!-- Contenido -->
+    <div class="biblia-content" id="biblia-content">
+      <div class="estado-vacio">Selecciona un libro y capítulo para comenzar</div>
+    </div>
+
+    <!-- Leyenda -->
+    <div class="leyenda-wrap">
+      <span style="font-family:'Cinzel',serif;font-size:.7rem;color:var(--dorado);letter-spacing:.1em;margin-right:.4rem;">COLORES:</span>
+      <div class="leyenda-item"><div class="leyenda-dot" style="background:#3b1a0a;border:1px solid #6b3a2a;"></div> 0</div>
+      <div class="leyenda-item"><div class="leyenda-dot" style="background:#8B4513;"></div> 1</div>
+      <div class="leyenda-item"><div class="leyenda-dot" style="background:#dc2626;"></div> 2</div>
+      <div class="leyenda-item"><div class="leyenda-dot" style="background:#ea6c00;"></div> 3</div>
+      <div class="leyenda-item"><div class="leyenda-dot" style="background:#d4a800;"></div> 4</div>
+      <div class="leyenda-item"><div class="leyenda-dot" style="background:#22a655;"></div> 5</div>
+      <div class="leyenda-item"><div class="leyenda-dot" style="background:#2563eb;"></div> 6</div>
+      <div class="leyenda-item"><div class="leyenda-dot" style="background:#c084fc;"></div> 7</div>
+      <div class="leyenda-item"><div class="leyenda-dot" style="background:#9ca3af;"></div> 8</div>
+      <div class="leyenda-item"><div class="leyenda-dot" style="background:#f0ead6;border:1px solid rgba(255,232,192,.3);"></div> 9</div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p><strong>Código Escondido 19</strong> &nbsp;·&nbsp; Decodificando la Verdad &nbsp;·&nbsp; #EspírituSanto #Jesucristo #ÚltimosTiempos</p>
+</footer>
+
+<script src="biblia_rvr1960.js"></script>
+<script>
+// ═══════════════════════════════════════════════
+//  ALFABETO ESPAÑOL CODIFICADO
+// ═══════════════════════════════════════════════
+const DIGRAPH = { 'CH': 4, 'LL': 14 };
+const LETTER  = {
+  'A':1,'B':2,'C':3,'D':5,'E':6,'F':7,'G':8,'H':9,'I':10,
+  'J':11,'K':12,'L':13,'M':15,'N':16,'Ñ':17,'O':18,'P':19,
+  'Q':20,'R':21,'S':22,'T':23,'U':24,'V':25,'W':26,'X':27,'Y':28,'Z':29
+};
+
+function normalizar(ch){
+  const m={'Á':'A','É':'E','Í':'I','Ó':'O','Ú':'U','Ü':'U'};
+  return m[ch] || ch;
+}
+
+function decodificarPalabra(word){
+  // Devuelve array de {char, num} por cada letra/dígrafo
+  const up = [...word.toUpperCase()].map(c => {
+    if (c === 'Á') return 'A';
+    if (c === 'É') return 'E';
+    if (c === 'Í') return 'I';
+    if (c === 'Ó') return 'O';
+    if (c === 'Ú' || c === 'Ü') return 'U';
+    return c;
+  }).join('');
+
+  const result = [];
+  let i = 0;
+  while (i < up.length) {
+    const two = up.slice(i, i+2);
+    if (DIGRAPH[two] !== undefined) {
+      result.push({ orig: word.slice(i, i+2), num: DIGRAPH[two] });
+      i += 2;
+    } else {
+      const c = up[i];
+      const n = LETTER[c];
+      if (n !== undefined) {
+        result.push({ orig: word[i], num: n });
+      }
+      // caracteres no-letra se ignoran en el número
+      i++;
+    }
+  }
+  return result;
+}
+
+function digitSpans(num) {
+  return String(num).split('').map(d => `<span class="d${d}">${d}</span>`).join('');
+}
+
+function renderPalabra(token, mostrarLabel) {
+  // Separar letras de puntuación inicial y final
+  const m = token.match(/^([^A-Za-záéíóúüñÁÉÍÓÚÜÑ]*)([\wÀ-ɏ]+)([^A-Za-záéíóúüñÁÉÍÓÚÜÑ]*)$/u);
+  if (!m) {
+    // Sin letras → pura puntuación
+    return `<span class="palabra-pura">${escHtml(token)} </span>`;
+  }
+  const [, pre, palabra, post] = m;
+  const partes = decodificarPalabra(palabra);
+  if (!partes.length) {
+    return `<span class="palabra-pura">${escHtml(token)} </span>`;
+  }
+
+  const numHtml = partes.map(p => digitSpans(p.num)).join('<span style="color:rgba(255,232,192,.25);font-size:.7em;">·</span>');
+
+  let labelHtml = '';
+  if (mostrarLabel) {
+    labelHtml = `<span class="palabra-label">${escHtml(pre + palabra + post)}</span>`;
+  }
+
+  return `<span class="palabra-wrap">${labelHtml}<span class="palabra-numero">${numHtml}</span></span> `;
+}
+
+function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function calcTotal(texto) {
+  let total = 0;
+  const tokens = texto.split(/\s+/).filter(Boolean);
+  tokens.forEach(token => {
+    const m = token.match(/^([^A-Za-záéíóúüñÁÉÍÓÚÜÑ]*)([\wÀ-ɏ]+)([^A-Za-záéíóúüñÁÉÍÓÚÜÑ]*)$/u);
+    if (m) {
+      decodificarPalabra(m[2]).forEach(p => { total += p.num; });
+    }
+  });
+  return total;
+}
+
+function renderVersiculo(num, texto, mostrarLabel) {
+  const tokens = texto.split(/\s+/).filter(Boolean);
+  const partes = tokens.map(t => renderPalabra(t, mostrarLabel)).join('');
+
+  // Total y reducción
+  const total = calcTotal(texto);
+  let n = total;
+  const pasos = [total];
+  while (n > 9 && n !== 11 && n !== 22 && n !== 33) {
+    n = String(n).split('').reduce((a,b) => a + parseInt(b), 0);
+    pasos.push(n);
+  }
+  const reducHtml = pasos.length > 1
+    ? `<span style="font-size:.75rem;color:rgba(255,232,192,.4);margin-left:.6rem;">${pasos.map(p=>digitSpans(p)).join('<span style="color:rgba(255,232,192,.25)"> → </span>')}</span>`
+    : '';
+
+  const totalHtml = `<div style="text-align:right;margin-top:.4rem;padding:.3rem .4rem;border-top:1px solid rgba(255,204,64,.1);">
+    <span style="font-size:.6rem;letter-spacing:.12em;color:rgba(255,232,192,.35);">TOTAL </span>
+    <span style="font-size:1.3rem;font-weight:700;">${digitSpans(total)}</span>
+    ${reducHtml}
+  </div>`;
+
+  return `<div class="versiculo" style="margin-bottom:1.5rem;padding-bottom:.5rem;border-bottom:1px solid rgba(255,204,64,.07);"><sup class="vers-num">${num}</sup>${partes}${totalHtml}</div>`;
+}
+
+// ═══════════════════════════════════════════════
+//  LIBROS RVR1960
+// ═══════════════════════════════════════════════
+const LIBROS = [
+  // AT
+  {id:1,  n:'Génesis',       caps:50},  {id:2, n:'Éxodo',           caps:40},
+  {id:3,  n:'Levítico',      caps:27},  {id:4, n:'Números',         caps:36},
+  {id:5,  n:'Deuteronomio',  caps:34},  {id:6, n:'Josué',           caps:24},
+  {id:7,  n:'Jueces',        caps:21},  {id:8, n:'Rut',             caps:4},
+  {id:9,  n:'1 Samuel',      caps:31},  {id:10,n:'2 Samuel',        caps:24},
+  {id:11, n:'1 Reyes',       caps:22},  {id:12,n:'2 Reyes',         caps:25},
+  {id:13, n:'1 Crónicas',    caps:29},  {id:14,n:'2 Crónicas',      caps:36},
+  {id:15, n:'Esdras',        caps:10},  {id:16,n:'Nehemías',        caps:13},
+  {id:17, n:'Ester',         caps:10},  {id:18,n:'Job',             caps:42},
+  {id:19, n:'Salmos',        caps:150}, {id:20,n:'Proverbios',      caps:31},
+  {id:21, n:'Eclesiastés',   caps:12},  {id:22,n:'Cantares',        caps:8},
+  {id:23, n:'Isaías',        caps:66},  {id:24,n:'Jeremías',        caps:52},
+  {id:25, n:'Lamentaciones', caps:5},   {id:26,n:'Ezequiel',        caps:48},
+  {id:27, n:'Daniel',        caps:12},  {id:28,n:'Oseas',           caps:14},
+  {id:29, n:'Joel',          caps:3},   {id:30,n:'Amós',            caps:9},
+  {id:31, n:'Abdías',        caps:1},   {id:32,n:'Jonás',           caps:4},
+  {id:33, n:'Miqueas',       caps:7},   {id:34,n:'Nahúm',           caps:3},
+  {id:35, n:'Habacuc',       caps:3},   {id:36,n:'Sofonías',        caps:3},
+  {id:37, n:'Hageo',         caps:2},   {id:38,n:'Zacarías',        caps:14},
+  {id:39, n:'Malaquías',     caps:4},
+  // NT
+  {id:40, n:'Mateo',         caps:28},  {id:41,n:'Marcos',          caps:16},
+  {id:42, n:'Lucas',         caps:24},  {id:43,n:'Juan',            caps:21},
+  {id:44, n:'Hechos',        caps:28},  {id:45,n:'Romanos',         caps:16},
+  {id:46, n:'1 Corintios',   caps:16},  {id:47,n:'2 Corintios',     caps:13},
+  {id:48, n:'Gálatas',       caps:6},   {id:49,n:'Efesios',         caps:6},
+  {id:50, n:'Filipenses',    caps:4},   {id:51,n:'Colosenses',      caps:4},
+  {id:52, n:'1 Tesalonicenses',caps:5}, {id:53,n:'2 Tesalonicenses',caps:3},
+  {id:54, n:'1 Timoteo',     caps:6},   {id:55,n:'2 Timoteo',       caps:4},
+  {id:56, n:'Tito',          caps:3},   {id:57,n:'Filemón',         caps:1},
+  {id:58, n:'Hebreos',       caps:13},  {id:59,n:'Santiago',        caps:5},
+  {id:60, n:'1 Pedro',       caps:5},   {id:61,n:'2 Pedro',         caps:3},
+  {id:62, n:'1 Juan',        caps:5},   {id:63,n:'2 Juan',          caps:1},
+  {id:64, n:'3 Juan',        caps:1},   {id:65,n:'Judas',           caps:1},
+  {id:66, n:'Apocalipsis',   caps:22},
+];
+
+let libroActivo = LIBROS[39]; // Juan (índice 39 → id=40, Mateo)
+// mejor default: Juan
+libroActivo = LIBROS.find(l=>l.id===43);
+
+// ── Build sidebar ──
+function buildSidebar(){
+  const sb = document.getElementById('sidebar-libros');
+  const at = LIBROS.filter(l=>l.id<=39);
+  const nt = LIBROS.filter(l=>l.id>=40);
+
+  function seccion(label, lista){
+    const t = document.createElement('div');
+    t.className='testamento-titulo';
+    t.textContent=label;
+    sb.appendChild(t);
+    lista.forEach(lib=>{
+      const btn=document.createElement('button');
+      btn.className='libro-btn';
+      btn.textContent=lib.n;
+      btn.dataset.id=lib.id;
+      btn.onclick=()=>selLibro(lib);
+      sb.appendChild(btn);
+    });
+  }
+  seccion('Antiguo Testamento', at);
+  seccion('Nuevo Testamento', nt);
+  marcarLibroActivo();
+}
+
+function marcarLibroActivo(){
+  document.querySelectorAll('.libro-btn').forEach(b=>{
+    b.classList.toggle('activo', +b.dataset.id === libroActivo.id);
+  });
+}
+
+function selLibro(lib){
+  libroActivo = lib;
+  document.getElementById('inp-cap').value = 1;
+  document.getElementById('inp-cap').max = lib.caps;
+  marcarLibroActivo();
+  // Scroll sidebar al libro activo
+  const btn = document.querySelector(`.libro-btn[data-id="${lib.id}"]`);
+  if(btn) btn.scrollIntoView({block:'nearest'});
+  cargarCapitulo();
+}
+
+// ── Build select ──
+function buildSelect(){
+  const sel = document.getElementById('sel-libro');
+  LIBROS.forEach(lib=>{
+    const opt=document.createElement('option');
+    opt.value=lib.id;
+    opt.textContent=lib.n;
+    sel.appendChild(opt);
+  });
+  sel.value = libroActivo.id;
+  sel.onchange=()=>{
+    const lib=LIBROS.find(l=>l.id===+sel.value);
+    if(lib) selLibro(lib);
+  };
+}
+
+// ── Cargar capítulo ──
+function cargarCapitulo(){
+  const cap = +document.getElementById('inp-cap').value || 1;
+  const mostrarLabel = document.getElementById('chk-labels').checked;
+  const content = document.getElementById('biblia-content');
+
+  content.innerHTML=`<div class="estado-vacio"><div class="spinner"></div><br>Cargando ${libroActivo.n} ${cap}…</div>`;
+
+  document.getElementById('sel-libro').value = libroActivo.id;
+
+  try {
+    const libroData = BIBLIA[libroActivo.id];
+    if(!libroData) throw new Error('Libro no encontrado');
+    const versiculos = libroData[cap];
+    if(!versiculos || !versiculos.length) throw new Error('Capítulo no encontrado');
+
+    let html = `<div class="capitulo-titulo">${libroActivo.n} — Capítulo ${cap}</div>`;
+    versiculos.forEach((texto, i)=>{
+      html += renderVersiculo(i+1, texto, mostrarLabel);
+    });
+    content.innerHTML = html;
+  } catch(e){
+    content.innerHTML=`<div class="estado-vacio">No se pudo cargar el capítulo.<br><small style="font-size:.75rem;opacity:.6;">${e.message}</small></div>`;
+  }
+}
+
+// ── Toggle labels ──
+document.getElementById('chk-labels').addEventListener('change', ()=>{
+  // Re-render si hay contenido
+  const content=document.getElementById('biblia-content');
+  if(content.querySelector('.versiculo')) cargarCapitulo();
+});
+
+
+// ── Init ──
+buildSidebar();
+buildSelect();
+// Cargar Juan 1 por defecto
+cargarCapitulo();
+</script>
+</body>
+</html>

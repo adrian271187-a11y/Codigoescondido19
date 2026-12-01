@@ -20,8 +20,13 @@
     #ui a:hover { opacity:1; }
     #titulo {
       font-family:'Cinzel',serif; color:#fff;
-      font-size:clamp(.75rem,2vw,1rem); letter-spacing:.18em;
+      font-size:clamp(.55rem,2vw,1rem); letter-spacing:.08em;
       text-shadow:0 2px 8px rgba(0,0,0,.6);
+      text-align:center;
+    }
+    @media(max-width:480px){
+      #titulo { font-size:.6rem; letter-spacing:.04em; }
+      #ui a { font-size:.7rem; }
     }
     #panel {
       position:fixed; bottom:0; left:0; right:0; z-index:10;
@@ -362,7 +367,7 @@ function drawLabels() {
     ctx.fillRect(W*.5 - W*.38, ty - fontSize - 6, W*.76, fontSize + 18);
     ctx.fillStyle = '#ff7700';
     ctx.shadowColor = '#ff9500'; ctx.shadowBlur = 28;
-    ctx.fillText('✝  Te bautizo en el nombre del Padre, del Hijo y del Espíritu Santo ✝', W*.5, ty);
+    ctx.fillText('✝  Te bautizo en nombre de Jesucristo  ✝', W*.5, ty);
     ctx.restore();
   }
 

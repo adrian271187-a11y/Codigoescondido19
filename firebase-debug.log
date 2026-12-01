@@ -1,0 +1,43 @@
+[debug] [2026-12-01T21:23:53.349Z] ----------------------------------------------------------------------
+[debug] [2026-12-01T21:23:53.361Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\ADRIAN\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy
+[debug] [2026-12-01T21:23:53.361Z] CLI Version:   15.36.0
+[debug] [2026-12-01T21:23:53.361Z] Platform:      win32
+[debug] [2026-12-01T21:23:53.361Z] Node Version:  v24.19.0
+[debug] [2026-12-01T21:23:53.362Z] Detected Agent: unknown
+[debug] [2026-12-01T21:23:53.362Z] Time:          Tue Dec 01 2026 15:23:53 GMT-0600 (hora estándar central)
+[debug] [2026-12-01T21:23:53.362Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-01T21:24:06.580Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-01T21:24:06.580Z] > authorizing via signed-in user (adrian271187@gmail.com)
+[debug] [2026-12-01T21:24:06.580Z] [iam] checking project codigoescondido19 for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-12-01T21:24:06.609Z] Checked if tokens are valid: false, expires at: 1796091768160
+[debug] [2026-12-01T21:24:06.609Z] Checked if tokens are valid: false, expires at: 1796091768160
+[debug] [2026-12-01T21:24:06.609Z] > refreshing access token with scopes: []
+[debug] [2026-12-01T21:24:06.612Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-01T21:24:06.612Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-01T21:24:06.904Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-12-01T21:24:06.910Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-01T21:24:07.023Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/codigoescondido19:testIamPermissions [none]
+[debug] [2026-12-01T21:24:07.023Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/codigoescondido19:testIamPermissions  x-goog-user-project=codigoescondido19
+[debug] [2026-12-01T21:24:07.024Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/codigoescondido19:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-12-01T21:24:07.274Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/codigoescondido19:testIamPermissions 200
+[debug] [2026-12-01T21:24:07.274Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/codigoescondido19:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-12-01T21:24:07.277Z] Checked if tokens are valid: true, expires at: 1796163845910
+[debug] [2026-12-01T21:24:07.277Z] Checked if tokens are valid: true, expires at: 1796163845910
+[debug] [2026-12-01T21:24:07.277Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/codigoescondido19 [none]
+[debug] [2026-12-01T21:24:07.614Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/codigoescondido19 200
+[debug] [2026-12-01T21:24:07.614Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/codigoescondido19 {"projectId":"codigoescondido19","projectNumber":"372872540999","displayName":"CodigoEscondido19","name":"projects/codigoescondido19","resources":{"hostingSite":"codigoescondido19"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_eebdc0d8-b418-4204-b805-12fc7b957d87"}
+[info] 
+[info] === Deploying to 'codigoescondido19'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-12-01T21:24:07.631Z] Checked if tokens are valid: true, expires at: 1796163845910
+[debug] [2026-12-01T21:24:07.631Z] Checked if tokens are valid: true, expires at: 1796163845910
+[debug] [2026-12-01T21:24:07.632Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/codigoescondido19/sites/codigoescondido19 [none]
+[debug] [2026-12-01T21:24:08.218Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/codigoescondido19/sites/codigoescondido19 200
+[debug] [2026-12-01T21:24:08.218Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/codigoescondido19/sites/codigoescondido19 {"name":"projects/codigoescondido19/sites/codigoescondido19","defaultUrl":"https://codigoescondido19.web.app","type":"DEFAULT_SITE"}
+[debug] [2026-12-01T21:24:08.226Z] Checked if tokens are valid: true, expires at: 1796163845910
+[debug] [2026-12-01T21:24:08.226Z] Checked if tokens are valid: true, expires at: 1796163845910
+[debug] [2026-12-01T21:24:08.228Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/codigoescondido19/sites/codigoescondido19/versions [none]
+[debug] [2026-12-01T21:24:08.229Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/codigoescondido19/sites/codigoescondido19/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-12-01T21:24:08.709Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/codigoescondido19/sites/codigoescondido19/versions 200
