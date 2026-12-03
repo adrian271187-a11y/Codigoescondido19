@@ -5,7 +5,7 @@ let win;
 function createWindow() {
   win = new BrowserWindow({
     width: 600, height: 680, minWidth: 360, minHeight: 480,
-    frame: false, backgroundColor: '#1a0a00',
+    frame: false, backgroundColor: '#e85d04',
     icon: path.join(__dirname, 'icon.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
