@@ -48,7 +48,8 @@ jobs:
         run: |
           cd CE19-Traductor-app/traductor-ce19/android-cap
           npm install
-          npx cap add android || true
+          rm -rf android
+          npx cap add android
           npx cap sync android
           cd android
           chmod +x gradlew
