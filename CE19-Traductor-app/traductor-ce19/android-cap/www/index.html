@@ -67,8 +67,7 @@
   </div>
 </main>
 
-<script src="capacitor.js"></script>
-  <script>
+<script>
 const ALFABETO = [
   {l:'CH',n:4},{l:'LL',n:14},
   {l:'A',n:1},{l:'B',n:2},{l:'C',n:3},{l:'D',n:5},{l:'E',n:6},{l:'F',n:7},
@@ -141,23 +140,14 @@ function traducir() {
   res.style.display = 'block';
 }
 
-// Controles ventana
-if (window.electronAPI) {
-  if (window.electronAPI) {
-    document.getElementById('btn-min').onclick   = () => window.electronAPI.minimize();
-    document.getElementById('btn-max').onclick   = () => window.electronAPI.maximize();
-    document.getElementById('btn-close').onclick = () => window.electronAPI.close();
-  } else {
-    // Android: hide min/max, show only close button that calls App.exitApp()
-    document.getElementById('btn-min').style.display = 'none';
-    document.getElementById('btn-max').style.display = 'none';
-    document.getElementById('btn-close').onclick = () => {
-      if (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.App) {
-        Capacitor.Plugins.App.exitApp();
-      }
-    };
+// Controles ventana — Android: solo botón cerrar
+document.getElementById('btn-min').style.display = 'none';
+document.getElementById('btn-max').style.display = 'none';
+document.getElementById('btn-close').onclick = () => {
+  if (window.Capacitor) {
+    Capacitor.Plugins.App.exitApp();
   }
-}
+};
 </script>
 </body>
 </html>
