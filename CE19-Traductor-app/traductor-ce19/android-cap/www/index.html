@@ -7,42 +7,42 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lato:wght@400;700&display=swap');
     *{box-sizing:border-box;margin:0;padding:0}
-    body{background:#1a0a00;color:#fff;font-family:'Lato',sans-serif;min-height:100vh;display:flex;flex-direction:column}
+    body{background:#e85d04;color:#fff;font-family:'Lato',sans-serif;min-height:100vh;display:flex;flex-direction:column}
 
-    /* titlebar drag */
-    #titlebar{-webkit-app-region:drag;height:36px;background:#0d0500;border-bottom:1px solid rgba(255,204,64,.2);display:flex;align-items:center;justify-content:space-between;padding:0 1rem;flex-shrink:0}
-    .tbar-logo{font-family:'Cinzel',serif;font-weight:900;font-size:.82rem;letter-spacing:.2em;color:#ffcc40;-webkit-app-region:no-drag}
+    /* titlebar */
+    #titlebar{-webkit-app-region:drag;height:38px;background:#c44d00;border-bottom:1px solid rgba(255,204,64,.15);display:flex;align-items:center;justify-content:space-between;padding:0 1rem;flex-shrink:0}
+    .tbar-logo{font-family:'Cinzel',serif;font-weight:900;font-size:.8rem;letter-spacing:.22em;color:#e3b341;-webkit-app-region:no-drag}
     .tbar-ctrl{-webkit-app-region:no-drag;display:flex;gap:4px}
-    .wbtn{width:28px;height:24px;border:none;border-radius:3px;background:rgba(255,255,255,.08);color:#aaa;cursor:pointer;font-size:.75rem;display:flex;align-items:center;justify-content:center;transition:background .15s}
-    .wbtn:hover{background:rgba(255,255,255,.18)}
-    .wbtn.x:hover{background:#c42b1c;color:#fff}
+    .wbtn{width:26px;height:22px;border:none;border-radius:4px;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:background .15s}
+    .wbtn:hover{background:rgba(255,255,255,.35);color:#fff}
+    .wbtn.x:hover{background:#da3633;color:#fff}
 
     /* main */
-    main{flex:1;padding:1.6rem 1.4rem;max-width:620px;width:100%;margin:0 auto}
-    h1{font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.25em;color:#ffcc40;text-align:center;margin-bottom:1.4rem;text-transform:uppercase}
+    main{flex:1;padding:1.8rem 1.6rem;max-width:640px;width:100%;margin:0 auto}
+    h1{font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.3em;color:#e3b341;text-align:center;margin-bottom:1.6rem;text-transform:uppercase;opacity:.9}
 
     /* tabla */
-    #alfa-tabla{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:.4rem;margin-bottom:1.6rem}
-    .alfa-cell{background:rgba(255,255,255,.05);border:1px solid rgba(255,204,64,.2);border-radius:6px;padding:.5rem .3rem;text-align:center;cursor:default}
-    .alfa-cell:hover{background:rgba(255,204,64,.1)}
-    .alfa-letra{display:block;font-family:'Cinzel',serif;font-weight:700;font-size:.95rem;color:#fff}
-    .alfa-num{display:block;font-size:.88rem;color:#ffcc40;font-weight:700}
+    #alfa-tabla{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:5px;margin-bottom:1.8rem}
+    .alfa-cell{border-radius:8px;padding:.6rem .3rem;text-align:center;cursor:default;transition:transform .12s,filter .12s}
+    .alfa-cell:hover{transform:translateY(-2px);filter:brightness(1.2)}
+    .alfa-letra{display:block;font-family:'Cinzel',serif;font-weight:700;font-size:.92rem;color:#f0f6fc;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+    .alfa-num{display:block;font-size:.85rem;font-weight:700;margin-top:2px}
 
     /* input */
-    textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid rgba(255,204,64,.25);border-radius:8px;color:#fff;padding:.85rem 1rem;font-size:1rem;font-family:'Lato',sans-serif;outline:none;resize:vertical;min-height:88px;transition:border-color .2s}
-    textarea:focus{border-color:#ffcc40}
-    textarea::placeholder{color:#666}
+    textarea{width:100%;background:#7c2d12;border:1px solid rgba(255,204,64,.3);border-radius:8px;color:#e6edf3;padding:.9rem 1rem;font-size:1rem;font-family:'Lato',sans-serif;outline:none;resize:vertical;min-height:90px;transition:border-color .2s}
+    textarea:focus{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+    textarea::placeholder{color:rgba(255,255,255,.45)}
 
     /* resultado */
-    #result{display:none;margin-top:1rem;background:rgba(0,0,0,.3);border:1px solid rgba(255,204,64,.35);border-radius:8px;padding:1.2rem 1rem;text-align:center}
-    #result-desglose{font-size:.78rem;color:#888;margin-bottom:.6rem;line-height:1.6}
-    #result-num{font-family:'Cinzel',serif;font-size:3.8rem;font-weight:900;color:#ffcc40;line-height:1}
-    #result-red{font-size:.82rem;color:#aaa;margin-top:.5rem}
+    #result{display:none;margin-top:1rem;background:#f5f5f5;border:1px solid rgba(0,0,0,.1);border-radius:10px;padding:1.4rem 1rem;text-align:center}
+    #result-desglose{font-size:1.15rem;font-weight:700;color:#222;margin-bottom:.7rem;line-height:2}
+    #result-num{font-family:'Cinzel',serif;font-size:5.5rem;font-weight:900;color:#e3b341;line-height:1;text-shadow:0 2px 12px rgba(227,179,65,.3)}
+    #result-red{font-size:1.15rem;font-weight:700;color:#333;margin-top:.5rem}
 
     /* scroll */
     ::-webkit-scrollbar{width:5px}
-    ::-webkit-scrollbar-track{background:#0d0500}
-    ::-webkit-scrollbar-thumb{background:rgba(255,204,64,.3);border-radius:3px}
+    ::-webkit-scrollbar-track{background:#e85d04}
+    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.4);border-radius:3px}
   </style>
 </head>
 <body>
@@ -79,12 +79,25 @@ const ALFABETO = [
 const MAPA = {};
 ALFABETO.forEach(e => MAPA[e.l] = e.n);
 
+// Colores bíblicos por reducción de dígito
+// Fondo = oscuro del color bíblico
+const COLOR_BG  = {0:'#7a6200',1:'#5c3010',2:'#7f1d1d',3:'#7c2d12',4:'#713f00',5:'#14532d',6:'#145214',7:'#7c2d12',8:'#5c3010',9:'#7a6200'};
+// Borde = el color bíblico real
+const COLOR_BRD = {0:'#FFD700',1:'#C8956C',2:'#EF4444',3:'#F97316',4:'#FACC15',5:'#22C55E',6:'#3B82F6',7:'#C084FC',8:'#9CA3AF',9:'#F5F5F5'};
+// Número = el color bíblico real (visible y brillante)
+const COLOR_NUM = {0:'#FFD700',1:'#C8956C',2:'#EF4444',3:'#F97316',4:'#FACC15',5:'#22C55E',6:'#3B82F6',7:'#C084FC',8:'#9CA3AF',9:'#F5F5F5'};
+function digito(n){let d=n;while(d>9){d=String(d).split('').reduce((a,b)=>a+parseInt(b),0);}return d;}
+
 // Tabla
 const tabla = document.getElementById('alfa-tabla');
 ALFABETO.forEach(e => {
+  const d = digito(e.n);
   const c = document.createElement('div');
   c.className = 'alfa-cell';
-  c.innerHTML = `<span class="alfa-letra">${e.l}</span><span class="alfa-num">${e.n}</span>`;
+  c.style.background = COLOR_BG[d];
+  c.style.border = `2px solid ${COLOR_BRD[d]}`;
+  const numHtml = String(e.n).split('').map(d2 => `<span style="color:${COLOR_NUM[parseInt(d2)]}">${d2}</span>`).join('');
+  c.innerHTML = `<span class="alfa-letra">${e.l}</span><span class="alfa-num">${numHtml}</span>`;
   tabla.appendChild(c);
 });
 
@@ -103,11 +116,15 @@ function traducir() {
     i++;
   }
 
+  function colorNum(num) {
+    return String(num).split('').map(d2 => `<span style="color:${COLOR_NUM[parseInt(d2)]}">${d2}</span>`).join('');
+  }
+
   const desglose = partes.map(p =>
     p.n !== null
-      ? `<span style="color:#fff">${p.l}</span>=<span style="color:#ffcc40">${p.n}</span>`
+      ? `<span style="color:#222;font-weight:800;font-size:1.15rem">${p.l}</span>=<span style="font-weight:800;font-size:1.15rem">${colorNum(p.n)}</span>`
       : '&nbsp;'
-  ).join(' + ');
+  ).join(' <span style="color:#aaa">+</span> ');
 
   let n = total, pasos = [total];
   while (n > 9 && n !== 11 && n !== 22 && n !== 33) {
@@ -116,8 +133,10 @@ function traducir() {
   }
 
   document.getElementById('result-desglose').innerHTML = desglose;
-  document.getElementById('result-num').textContent = total;
-  document.getElementById('result-red').textContent = pasos.length > 1 ? 'Reducción: ' + pasos.join(' → ') : '';
+  document.getElementById('result-num').innerHTML = colorNum(total);
+  document.getElementById('result-red').innerHTML = pasos.length > 1
+    ? 'Reducción: ' + pasos.map(colorNum).join(' <span style="color:#aaa">→</span> ')
+    : '';
   res.style.display = 'block';
 }
 
