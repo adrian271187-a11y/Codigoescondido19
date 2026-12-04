@@ -360,6 +360,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
   <div class="nr">
     <a href="index.html">Inicio</a>
     <a href="apophis.html">Apophis 2029</a>
+    <span class="nr-sep">|</span>
+    <a href="informe-apophis.html">Informe Apophis</a>
   </div>
 </nav>
 
@@ -528,10 +530,17 @@ var TSUNAMI_TARGETS = [
 
 // Países que quedan bajo el agua tras el tsunami — se ocultan de las etiquetas
 var SUBMERGED_NAMES = new Set([
+  // Pacífico
   'AUSTRALIA','N.ZELANDA','INDONESIA','N.GUINEA','JAPÓN','FILIPINAS',
   'CHILE','ARGENTINA','PERÚ','COLOMBIA','MÉXICO','ECUADOR',
   'GUATEMALA','EL SALVADOR','HONDURAS','NICARAGUA','COSTA RICA','PANAMÁ','HAWAII',
-  'BOLIVIA','EE.UU.'
+  'BOLIVIA','EE.UU.','URUGUAY',
+  // Atlántico / Caribe
+  'BRASIL','VENEZUELA','GUYANA','SURINAM','PARAGUAY',
+  'CUBA','HAITÍ','REP. DOM.','JAMAICA','TRINIDAD','BELICE',
+  // Índico / Asia
+  'INDIA','SRI LANKA','BANGLADESH','MYANMAR','TAILANDIA','VIETNAM',
+  'CHINA','COREA','TIMOR'
 ]);
 var tsunamiDispatched=false; // se activa cuando inicia el tsunami
 
@@ -600,6 +609,44 @@ var FLOOD_ZONES=[
   [[-82,25],[-80,25],[-76,34],[-74,40],[-72,41],[-70,42],
    [-68,44],[-68,44],[-70,43],[-74,40],[-76,36],[-80,32],
    [-82,28],[-82,25]],
+  // ── URUGUAY ──
+  [[-58,-30],[-53,-30],[-53,-33],[-56,-34],[-58,-33],[-58,-30]],
+  // ── BRASIL (costa atlántica) ──
+  [[-35,-4],[-35,-10],[-38,-14],[-39,-18],[-40,-20],[-41,-22],[-43,-23],
+   [-44,-23],[-46,-24],[-48,-26],[-50,-28],[-52,-32],[-52,-34],
+   [-50,-28],[-44,-23],[-40,-20],[-35,-10],[-35,-4]],
+  // ── VENEZUELA (costa caribe) ──
+  [[-73,12],[-68,12],[-64,11],[-60,11],[-60,8],[-64,10],[-68,10],[-73,10],[-73,12]],
+  // ── GUYANA / SURINAM (costa norte) ──
+  [[-60,8],[-53,6],[-52,4],[-56,4],[-60,6],[-60,8]],
+  // ── CUBA ──
+  [[-85,22],[-80,23],[-75,22],[-74,20],[-78,20],[-82,20],[-85,22]],
+  // ── HAITÍ / REP. DOM. ──
+  [[-74,20],[-70,20],[-68,19],[-70,18],[-74,18],[-74,20]],
+  // ── JAMAICA ──
+  [[-78,18],[-76,18],[-76,17],[-78,17],[-78,18]],
+  // ── TRINIDAD ──
+  [[-62,11],[-60,11],[-60,10],[-62,10],[-62,11]],
+  // ── BELICE (costa caribe) ──
+  [[-88,18],[-87,18],[-87,16],[-88,16],[-88,18]],
+  // ── INDIA (costa oeste) ──
+  [[68,24],[70,20],[72,18],[76,10],[80,8],[80,12],[76,14],[72,20],[68,24]],
+  // ── SRI LANKA ──
+  [[80,10],[82,10],[82,6],[80,6],[80,10]],
+  // ── BANGLADESH (costa) ──
+  [[88,22],[92,22],[92,20],[90,20],[88,22]],
+  // ── MYANMAR (costa) ──
+  [[92,22],[98,16],[98,14],[96,16],[92,20],[92,22]],
+  // ── TAILANDIA (costa oeste y golfo) ──
+  [[98,8],[100,6],[102,4],[104,2],[104,6],[102,8],[100,10],[98,8]],
+  // ── VIETNAM (costa este) ──
+  [[104,22],[108,18],[110,14],[108,10],[106,10],[108,14],[108,18],[104,22]],
+  // ── CHINA SUR (costa) ──
+  [[110,20],[114,22],[118,24],[120,26],[120,22],[116,20],[110,18],[110,20]],
+  // ── COREA DEL SUR (costa) ──
+  [[126,34],[128,36],[130,36],[130,34],[128,32],[126,34]],
+  // ── TIMOR ESTE ──
+  [[124,-8],[127,-8],[127,-10],[124,-10],[124,-8]],
 ];
 
 function drawSubmergedWater(){
@@ -1339,7 +1386,7 @@ function _ltSplit(x1,y1,x2,y2,depth,w,segs){
 }
 
 function spawnLightning(){
-  if(_ltBolts.length>5) return;
+  if(_ltBolts.length>3) return;
   // Origen en el borde exterior del globo (nube de tormenta)
   var ang=Math.random()*Math.PI*2;
   var rO=R*(1.00+Math.random()*0.06);
@@ -1349,7 +1396,7 @@ function spawnLightning(){
   var dist=R*(0.38+Math.random()*0.42);
   var ex=ox+Math.cos(inAng)*dist, ey=oy+Math.sin(inAng)*dist;
   var segs=[];
-  _ltSplit(ox,oy,ex,ey,6,2.8,segs);
+  _ltSplit(ox,oy,ex,ey,4,2.8,segs);
   var maxLife=6+Math.floor(Math.random()*5);
   _ltBolts.push({segs:segs,life:maxLife,maxLife:maxLife,ox:ox,oy:oy});
 }
@@ -1357,13 +1404,12 @@ function spawnLightning(){
 function _drawSegs(segs,alpha,col,blur,scale){
   fctx.save();
   fctx.globalAlpha=alpha; fctx.strokeStyle=col;
-  fctx.shadowColor=col; fctx.shadowBlur=blur;
   fctx.lineCap='round'; fctx.lineJoin='round';
   segs.forEach(function(s){
     fctx.lineWidth=Math.max(0.3,s.w*scale);
     fctx.beginPath(); fctx.moveTo(s.x1,s.y1); fctx.lineTo(s.x2,s.y2); fctx.stroke();
   });
-  fctx.shadowBlur=0; fctx.restore();
+  fctx.restore();
 }
 
 function drawLightning(){
@@ -1388,11 +1434,10 @@ function drawLightning(){
       fctx.beginPath(); fctx.arc(b.ox,b.oy,R*0.16,0,Math.PI*2); fctx.fill();
       fctx.restore();
     }
-    // 4 capas: halo amplio → glow → cuerpo → núcleo blanco
-    _drawSegs(b.segs, a*0.08, '#88aaff', 30, 5.0);  // halo exterior muy suave
-    _drawSegs(b.segs, a*0.25, '#aaccff', 14, 2.2);  // glow azul
-    _drawSegs(b.segs, a*0.75, '#cce0ff', 5,  1.0);  // cuerpo coloreado
-    _drawSegs(b.segs, a*0.95, '#ffffff',  2,  0.35); // núcleo blanco puro
+    // 3 capas sin shadowBlur: halo grueso → glow → núcleo
+    _drawSegs(b.segs, a*0.12, '#88aaff', 0, 6.0);   // halo exterior (línea ancha)
+    _drawSegs(b.segs, a*0.35, '#aaccff', 0, 2.5);   // glow azul
+    _drawSegs(b.segs, a*0.92, '#ffffff',  0, 0.4);   // núcleo blanco puro
   }
 }
 
@@ -1489,8 +1534,6 @@ function drawOlasTsunami(){
     var vX=curl*wW*0.55;         // desplazamiento de cresta hacia adelante
 
     fctx.save();
-    // Clip al globo
-    fctx.beginPath(); fctx.arc(CX,CY,R,0,Math.PI*2); fctx.clip();
 
     // ── Cuerpo principal de la ola ──
     fctx.globalAlpha=alpha*0.96;
@@ -1537,7 +1580,7 @@ function drawOlasTsunami(){
     // ── Spray / espuma en impacto ──
     if(curl>0.15){
       fctx.globalAlpha=alpha*curl*0.88;
-      var nSpray=Math.floor(18*curl);
+      var nSpray=Math.floor(6*curl);
       for(var s=0;s<nSpray;s++){
         var sx=cx+(Math.random()*2-1)*wW*0.85+vX*0.5;
         var sy=cy-wH*(0.75+Math.random()*0.65);
@@ -1569,7 +1612,7 @@ function drawOlasTsunami(){
       fctx.fillStyle=gFlood; fctx.fill();
       // Líneas de agua fluyendo
       fctx.globalAlpha=alpha*runup*0.45;
-      for(var r=0;r<5;r++){
+      for(var r=0;r<2;r++){
         var ra=Math.random()*Math.PI*2, rr=ruR*(0.3+Math.random()*0.6);
         fctx.beginPath();
         fctx.arc(cx,cy,rr,ra-0.3,ra+0.3);
@@ -1583,9 +1626,7 @@ function drawOlasTsunami(){
       fctx.font='bold '+Math.round(10*sc)+'px Cinzel,serif';
       fctx.textAlign='center';
       fctx.fillStyle='#ffffff';
-      fctx.shadowColor='rgba(0,80,255,0.95)'; fctx.shadowBlur=10;
       fctx.fillText('▲ 500 m',cx+vX*0.4,cy-wH*1.22);
-      fctx.shadowBlur=0;
     }
 
     fctx.restore();
@@ -2425,7 +2466,7 @@ function iniciarSim(){
     (function atmoSpin(){
       if(!showLabels&&simOK){
         rotLat=0; tgtLat=0; // clavar latitud en 0 siempre
-        rotLon+=0.20; tgtLon=rotLon;
+        rotLon+=1.40; tgtLon=rotLon;
       }
       if(simOK&&!showLabels) spinFinalId=ST(atmoSpin,50);
     })();
@@ -2735,7 +2776,7 @@ function frame(now){
   aphRot+=0.004;
 
   // Rotar globo suave
-  var lerpV=simOK?.025:.015;
+  var lerpV=simOK?.45:.18;
   rotLon+=(tgtLon-rotLon)*lerpV;
   rotLat+=(tgtLat-rotLat)*lerpV;
   if(!simOK&&!isDrag){ rotLon+=.04; tgtLon=rotLon; }

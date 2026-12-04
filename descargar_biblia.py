@@ -1,4 +1,4 @@
-﻿import json, urllib.request, time
+import json, urllib.request, time
 
 LIBROS = {
   1:50,2:40,3:27,4:36,5:34,6:24,7:21,8:4,9:31,10:24,
